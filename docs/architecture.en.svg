@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840pt" height="384pt" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc" xml:lang="en" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif">
+  <title id="title">FolioArc review architecture</title>
+  <desc id="desc">The local board opens manuscripts and file groups. Manuscript selections go to an existing chat or configured clients. The author compares and accepts a proposal before the source and history are updated. New file groups use working copies.</desc>
+  <rect width="1120" height="512" rx="18" fill="#fff"/>
+  <g id="source" transform="translate(24 24)">
+    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h16l8 8v22H5zM21 2v9h8M11 17h12M11 23h8"/></g>
+    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Manuscript</text>
+    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">LaTeX · Markdown</text>
+    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Linked source file</text>
+  </g>
+  <g id="files" transform="translate(24 188)">
+    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 28V6h11l4 5h14v5M2 28l5-12h27l-5 12z"/></g>
+    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">File group</text>
+    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">DOCX · PDF · CSV · SVG</text>
+    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Export working copies</text>
+  </g>
+  <g id="chat" transform="translate(820 24)">
+    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H17l-7 6zM9 12h16M9 18h9"/></g>
+    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Existing chat</text>
+    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">MCP · stdio</text>
+    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Ticket-scoped selection</text>
+  </g>
+  <g id="clients" transform="translate(820 188)">
+    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="30" height="25" rx="3"/><path d="M2 11h30M8 16l4 4-4 4M17 24h7"/></g>
+    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Local clients</text>
+    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Codex · Claude Code</text>
+    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Antigravity</text>
+  </g>
+  <g id="local-board" transform="translate(368 24)">
+    <rect width="384" height="302" rx="15" fill="white" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M0 15Q0 0 15 0H369Q384 0 384 15V62H0Z" fill="#174a70"/>
+    <g transform="translate(21 13)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 5h10l5 3 5-3h10v23H21l-5 3-5-3H1zM16 8v23M6 13h5M6 19h5M21 13h5M21 19h5"/></g>
+    <text x="70" y="40" font-size="25" font-weight="650" text-anchor="start" fill="#fff">Local review board</text>
+    <g fill="#fff"><circle cx="326" cy="31" r="3"/><circle cx="339" cy="31" r="3"/><circle cx="352" cy="31" r="3"/></g>
+    <g id="selected-passage">
+      <rect x="22" y="82" width="154" height="145" rx="6" fill="#fbfcfe" stroke="#b3c7d6" stroke-width="1.5"/>
+      <path d="M40 104h78" stroke="#142f46" stroke-linecap="round" stroke-width="7"/>
+      <rect x="33" y="140" width="132" height="35" rx="4" fill="#cbdfef"/>
+      <path d="M40 125h116M40 150h116M40 165h84M40 189h116M40 204h52" stroke="#668399" stroke-width="4" stroke-linecap="round"/>
+      <path d="M145 161l24 17-12 2-5 11z" fill="#174a70" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+    <g id="proposals">
+      <rect x="197" y="82" width="165" height="65" rx="8" fill="#eaf2f8" stroke="#174a70" stroke-width="1.5"/>
+      <rect x="197" y="162" width="165" height="65" rx="8" fill="#fff" stroke="#b3c7d6" stroke-width="1.5"/>
+      <text x="221" y="122" font-size="19" font-weight="650" text-anchor="middle" fill="#142f46">A</text><text x="221" y="202" font-size="19" font-weight="650" text-anchor="middle" fill="#142f46">B</text>
+      <path d="M246 107h98M246 122h71M246 187h75M246 202h98" fill="none" stroke="#668399" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="192" y="274" font-size="23" font-weight="600" text-anchor="middle" fill="#142f46">Select · Annotate · Compare</text>
+  </g>
+  <g id="open-source" fill="#174a70">
+    <path d="M300 93L356 93" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M354 87L366 93 354 99Z"/>
+  </g>
+  <g id="open-copies" fill="#174a70">
+    <path d="M300 257L356 257" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M354 251L366 257 354 263Z"/>
+  </g>
+  <g id="issue-ticket" fill="#174a70">
+    <path d="M753 78L809 78" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M807 72L819 78 807 84Z"/>
+  </g>
+  <g id="submit-proposals" fill="#174a70">
+    <path d="M820 108L764 108" stroke="#174a70" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M766 114L754 108 766 102Z"/>
+  </g>
+  <g id="dispatch" fill="#174a70">
+    <path d="M753 242L809 242" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M807 236L819 242 807 248Z"/>
+  </g>
+  <g id="return-proposals" fill="#174a70">
+    <path d="M820 272L764 272" stroke="#174a70" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M766 278L754 272 766 266Z"/>
+  </g>
+  <g id="preview" fill="#174a70">
+    <path d="M560 327L560 384" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M554 382L560 394 566 382Z"/>
+  </g>
+  <text x="578" y="367" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Proposed edit</text>
+  <g id="author-approval" transform="translate(393 395)">
+    <rect width="334" height="94" rx="13" fill="#174a70"/>
+    <g transform="translate(24 30)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="17" cy="17" r="14"/><path d="M10 17l5 5 9-10"/></g>
+    <text x="194" y="55" font-size="25" font-weight="650" text-anchor="middle" fill="white">Author approval</text>
+  </g>
+  <g id="write-source" fill="#174a70">
+    <path d="M393 442L337 442" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M339 448L327 442 339 436Z"/>
+  </g>
+  <g id="capture-change" fill="#174a70">
+    <path d="M727 442L783 442" stroke="#174a70" stroke-width="2.5"/>
+    <path d="M781 436L793 442 781 448Z"/>
+  </g>
+  <g id="save" transform="translate(24 395)">
+    <rect width="302" height="94" rx="13" fill="#eaf2f8" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(19 30)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h21l7 7v21H3zM10 3v10h13V3M10 31V20h14v11M18 7v2"/></g>
+    <text x="68" y="40" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Update source</text>
+    <text x="68" y="70" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Save edit and backup</text>
+  </g>
+  <g id="history" transform="translate(794 395)">
+    <rect width="302" height="94" rx="13" fill="#eaf2f8" stroke="#b3c7d6" stroke-width="1.5"/>
+    <g transform="translate(19 30)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16a14 14 0 1 1 3 10M3 6v10h10M17 10v9l6 3"/></g>
+    <text x="68" y="40" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Version history</text>
+    <text x="68" y="70" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Undo, redo, restore</text>
+  </g>
+</svg>

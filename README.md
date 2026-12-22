@@ -4,6 +4,8 @@
 
 [**下载 Windows x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64.zip)　·　[快速接入 MCP](docs/INTEGRATIONS.md)　·　[中文手册](folioarc/references/使用手册.md)　·　[English](README.en.md)
 
+[第一次使用](#第一次使用) · [系统架构](#系统架构) · [从对话调用](#从对话调用) · [多文件审阅](#在同一页处理多种文件) · [项目目录](#项目目录) · [从源码运行](#从源码运行)
+
 ![研序的左右对照视图。左边是原稿，右边是手动修订版，侧栏可提交批注。](docs/compare.png)
 
 ## 第一次使用
@@ -18,6 +20,14 @@
 | ![合成稿阅读界面](docs/tex-first.png) | ![选中一句后出现的操作菜单](docs/select.png) |
 | **改前改后对照** | **历史版本与恢复** |
 | ![两版正文](docs/compare.png) | ![按版本查看修改来源](docs/history.png) |
+
+## 系统架构
+
+![主稿与文件组共用本地看板。原对话和本机客户端返回候选，作者确认后更新主稿并记录历史。](docs/architecture.zh.svg)
+
+从中间的看板开始读。向右有两条可选路径，虚线表示返回的候选。**交给原对话**可以接着已有讨论改稿，**直接派发**可以让多个客户端分别给出方案。向下是采纳流程，作者确认后，看板备份原文、写入修改并记录历史。
+
+[放大架构图](docs/architecture.zh.svg) · [查看 MCP 交接时序](docs/INTEGRATIONS.md#交接时序) · [定位源码](#项目目录)
 
 ## 从对话调用
 
@@ -40,6 +50,33 @@
 | 表格、图件、文献 | 查看表格内容、比较图件、点开引文定位题录，选择本地文献或发起联网查询。 |
 
 主稿保存会修改对应源文件。新建文件组使用工作副本，可在「查看来源」核对路径，再导出指定版本。模型和联网查询按操作使用外部服务。分享稿件前请检查授权范围。
+
+## 项目目录
+
+- [`FolioArc.cmd`](FolioArc.cmd) 和 [`FolioArc.command`](FolioArc.command) · 桌面启动入口
+- [`folioarc/`](folioarc/) · 应用与智能体技能
+  - [`SKILL.md`](folioarc/SKILL.md) 和 [`agents/`](folioarc/agents/) · 技能说明与客户端元数据
+  - [`scripts/`](folioarc/scripts/) · 看板界面、本地服务、智能体接入与版本管理
+  - [`assets/example/`](folioarc/assets/example/) · 可离线练习的多章节 LaTeX 样稿
+  - [`references/`](folioarc/references/) · Markdown 与 HTML 使用手册
+- [`docs/`](docs/) · 接入指南、架构图和操作截图
+- [`tools/`](tools/) · 运行环境安装、手册生成与发布检查
+- [`tests/`](tests/) 和 [`.github/workflows/`](.github/workflows/) · 自动化测试与跨平台验证
+- [`licenses/`](licenses/) 和 [第三方声明](THIRD_PARTY_NOTICES.md) · 依赖许可
+
+<details>
+<summary>按功能查找源码</summary>
+
+| 想了解的功能 | 从这里开始 |
+| --- | --- |
+| 打开文稿与启动本地服务 | [launcher.py](folioarc/scripts/launcher.py) → [official.py](folioarc/scripts/official.py) |
+| 看板布局与主题 | [folio_workbench.html](folioarc/scripts/folio_workbench.html) · [folio_tokens.css](folioarc/scripts/folio_tokens.css) |
+| 添加文件组与管理工作副本 | [files_panel.js](folioarc/scripts/files_panel.js) · [filehub.py](folioarc/scripts/filehub.py) · [studio.py](folioarc/scripts/studio.py) |
+| 配置 MCP 与交接选文 | [connect.py](folioarc/scripts/connect.py) · [bridge.py](folioarc/scripts/bridge.py) |
+| 从看板调用智能体 | [providers.py](folioarc/scripts/providers.py) · [adapters.py](folioarc/scripts/adapters.py) |
+| 预览、采纳与版本恢复 | [proposal_server.py](folioarc/scripts/proposal_server.py) · [revisions.py](folioarc/scripts/revisions.py) · [timeline.py](folioarc/scripts/timeline.py) |
+
+</details>
 
 ## 从源码运行
 

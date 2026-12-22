@@ -4,6 +4,8 @@ Read a manuscript, attach comments to passages and compare independent edits in 
 
 [**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64.zip) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
 
+[Start a review](#start-a-review) · [Architecture](#architecture) · [Connect a conversation](#connect-a-conversation) · [Supporting documents](#work-with-supporting-documents) · [Repository map](#repository-map) · [From source](#from-source)
+
 ![Two revisions of a synthetic manuscript in FolioArc](docs/compare.png)
 
 ### Start a review
@@ -12,6 +14,14 @@ Read a manuscript, attach comments to passages and compare independent edits in 
 2. Select text, write a comment or link related passages. Use the pending list to review multiple comments.
 3. Review the selected context and choose your configured agents. Compare alternatives as they arrive. You can accept an early result and keep later proposals for reference.
 4. Approve the preview to write an edit. Use Ctrl+Z to undo, Ctrl+Y to redo and **存为版本** to keep a milestone.
+
+### Architecture
+
+![Manuscripts and file groups share the local board. The author compares returned proposals and approves an edit before the source and version history are updated.](docs/architecture.en.svg)
+
+Start at the board in the center. The two routes on the right let you continue a discussion in an existing chat or request independent edits from several clients. Dashed arrows carry proposals back to the board. Once you approve an edit, FolioArc backs up the original, writes the change and records it in the version history.
+
+[Open full-size diagram](docs/architecture.en.svg) · [MCP handoff sequence (Chinese)](docs/INTEGRATIONS.md#交接时序) · [Find the code](#repository-map)
 
 ### Connect a conversation
 
@@ -22,6 +32,33 @@ For direct generation from the board, use **配置本机** to register a local, 
 ### Work with supporting documents
 
 Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and Markdown, compare versions, edit Markdown, inspect tables and images, navigate PDFs or use Word tracked changes. Native Word operations require desktop Word on Windows. New file groups use working copies. Export the selected version to share it. Saving the primary manuscript can update its source.
+
+### Repository map
+
+- [`FolioArc.cmd`](FolioArc.cmd) and [`FolioArc.command`](FolioArc.command) · Desktop entry points
+- [`folioarc/`](folioarc/) · Application and agent skill
+  - [`SKILL.md`](folioarc/SKILL.md) and [`agents/`](folioarc/agents/) · Skill instructions and client metadata
+  - [`scripts/`](folioarc/scripts/) · Review board, local server, agent connections and version history
+  - [`assets/example/`](folioarc/assets/example/) · Offline LaTeX manuscript with multiple chapters
+  - [`references/`](folioarc/references/) · Chinese manual in Markdown and HTML
+- [`docs/`](docs/) · Integration guide, architecture diagrams and screenshots
+- [`tools/`](tools/) · Runtime setup, manual generation and release checks
+- [`tests/`](tests/) and [`.github/workflows/`](.github/workflows/) · Automated tests and cross-platform checks
+- [`licenses/`](licenses/) and [third-party notices](THIRD_PARTY_NOTICES.md) · Dependency licenses
+
+<details>
+<summary>Find source files by feature</summary>
+
+| Feature | Entry points |
+| --- | --- |
+| Open a manuscript and start the local server | [launcher.py](folioarc/scripts/launcher.py) → [official.py](folioarc/scripts/official.py) |
+| Board layout and themes | [folio_workbench.html](folioarc/scripts/folio_workbench.html) · [folio_tokens.css](folioarc/scripts/folio_tokens.css) |
+| File groups and working copies | [files_panel.js](folioarc/scripts/files_panel.js) · [filehub.py](folioarc/scripts/filehub.py) · [studio.py](folioarc/scripts/studio.py) |
+| MCP configuration and selection handoff | [connect.py](folioarc/scripts/connect.py) · [bridge.py](folioarc/scripts/bridge.py) |
+| Direct agent requests | [providers.py](folioarc/scripts/providers.py) · [adapters.py](folioarc/scripts/adapters.py) |
+| Preview, approval and version recovery | [proposal_server.py](folioarc/scripts/proposal_server.py) · [revisions.py](folioarc/scripts/revisions.py) · [timeline.py](folioarc/scripts/timeline.py) |
+
+</details>
 
 ### From source
 

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840pt" height="429pt" viewBox="0 0 1120 572" role="img" aria-labelledby="title desc" xml:lang="zh" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif">
+  <title id="title">选文交给原对话后的 MCP 调用时序</title>
+  <desc id="desc">作者从看板复制交接指令并发给原对话。对话经 MCP 读取授权内容并提交候选。作者在看板预览、确认采纳，主稿和历史随之更新。</desc>
+  <rect width="1120" height="572" rx="18" fill="#fff"/>
+  <rect x="20" y="254" width="1080" height="184" rx="14" fill="#f1f6fa"/>
+  <g id="author">
+    <rect x="20" y="20" width="192" height="54" rx="10" fill="#eef4f9" stroke="#b3c7d6" stroke-width="1.5"/>
+    <text x="116" y="56" fill="#142f46" font-size="23" font-weight="650">作者</text>
+    <path d="M116 75V554" stroke="#95aec1" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="116" cy="554" r="4" fill="#95aec1"/>
+  </g>
+  <g id="board">
+    <rect x="316" y="20" width="192" height="54" rx="10" fill="#174a70" stroke="#174a70" stroke-width="1.5"/>
+    <text x="412" y="56" fill="#fff" font-size="23" font-weight="650">本地看板</text>
+    <path d="M412 75V554" stroke="#95aec1" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="412" cy="554" r="4" fill="#95aec1"/>
+  </g>
+  <g id="bridge">
+    <rect x="612" y="20" width="192" height="54" rx="10" fill="#eef4f9" stroke="#b3c7d6" stroke-width="1.5"/>
+    <text x="708" y="56" fill="#142f46" font-size="23" font-weight="650">MCP 服务</text>
+    <path d="M708 75V554" stroke="#95aec1" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="708" cy="554" r="4" fill="#95aec1"/>
+  </g>
+  <g id="chat">
+    <rect x="908" y="20" width="192" height="54" rx="10" fill="#eef4f9" stroke="#b3c7d6" stroke-width="1.5"/>
+    <text x="1004" y="56" fill="#142f46" font-size="23" font-weight="650">原对话</text>
+    <path d="M1004 75V554" stroke="#95aec1" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle cx="1004" cy="554" r="4" fill="#95aec1"/>
+  </g>
+  <g id="grant" fill="#174a70">
+
+    <text x="264" y="118" font-size="20" fill="#142f46">确认选文与上下文</text>
+    <path d="M116 130H402" stroke="#174a70" stroke-width="2"/>
+    <path d="M400 124L412 130 400 136Z"/>
+  </g>
+  <g id="ticket" fill="#174a70">
+
+    <text x="264" y="170" font-size="20" fill="#142f46">生成交接指令</text>
+    <path d="M412 182H126" stroke="#174a70" stroke-width="2" stroke-dasharray="7 4"/>
+    <path d="M128 176L116 182 128 188Z"/>
+  </g>
+  <g id="paste" fill="#174a70">
+<rect x="386" y="199" width="348" height="32" fill="white"/>
+    <text x="560" y="222" font-size="20" fill="#142f46">粘贴指令，交接码有效期 30 分钟</text>
+    <path d="M116 234H994" stroke="#174a70" stroke-width="2"/>
+    <path d="M992 228L1004 234 992 240Z"/>
+  </g>
+  <g id="read" fill="#174a70">
+
+    <text x="856" y="294" font-size="20" fill="#142f46" font-weight="600">folioarc_read</text>
+    <path d="M1004 306H718" stroke="#174a70" stroke-width="2"/>
+    <path d="M720 300L708 306 720 312Z"/>
+  </g>
+  <g id="check" fill="#174a70">
+
+    <text x="560" y="294" font-size="20" fill="#142f46">凭交接码请求选文</text>
+    <path d="M708 306H422" stroke="#174a70" stroke-width="2"/>
+    <path d="M424 300L412 306 424 312Z"/>
+  </g>
+  <g id="material" fill="#174a70">
+
+    <text x="560" y="350" font-size="20" fill="#142f46">返回获准材料</text>
+    <path d="M412 362H698" stroke="#174a70" stroke-width="2" stroke-dasharray="7 4"/>
+    <path d="M696 356L708 362 696 368Z"/>
+  </g>
+  <g id="context" fill="#174a70">
+
+    <text x="856" y="350" font-size="20" fill="#142f46">选文、要求与上下文</text>
+    <path d="M708 362H994" stroke="#174a70" stroke-width="2" stroke-dasharray="7 4"/>
+    <path d="M992 356L1004 362 992 368Z"/>
+  </g>
+  <g id="submit" fill="#174a70">
+
+    <text x="856" y="406" font-size="20" fill="#142f46" font-weight="600">folioarc_submit</text>
+    <path d="M1004 418H718" stroke="#174a70" stroke-width="2"/>
+    <path d="M720 412L708 418 720 424Z"/>
+  </g>
+  <g id="propose" fill="#174a70">
+
+    <text x="560" y="406" font-size="20" fill="#142f46">提交本轮候选</text>
+    <path d="M708 418H422" stroke="#174a70" stroke-width="2"/>
+    <path d="M424 412L412 418 424 424Z"/>
+  </g>
+  <g id="compare" fill="#174a70">
+
+    <text x="264" y="474" font-size="20" fill="#142f46">展示原文与候选</text>
+    <path d="M412 486H126" stroke="#174a70" stroke-width="2" stroke-dasharray="7 4"/>
+    <path d="M128 480L116 486 128 492Z"/>
+  </g>
+  <g id="approve" fill="#174a70">
+
+    <text x="264" y="526" font-size="20" fill="#142f46">确认采纳</text>
+    <path d="M116 538H402" stroke="#174a70" stroke-width="2"/>
+    <path d="M400 532L412 538 400 544Z"/>
+  </g>
+  <g id="save">
+    <rect x="470" y="470" width="204" height="67" rx="10" fill="#eaf2f8" stroke="#b3c7d6" stroke-width="1.5"/>
+    <text x="572" y="511" font-size="20" font-weight="600" fill="#142f46">更新主稿与历史</text>
+    <path d="M412 538H440V504H460" fill="none" stroke="#174a70" stroke-width="2"/>
+    <path d="M458 498L470 504 458 510Z" fill="#174a70"/>
+  </g>
+</svg>
