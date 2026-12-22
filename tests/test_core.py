@@ -1,0 +1,200 @@
+"""Synthetic, disposable manuscripts only. No credentials, uploads or agent turns."""
+import unittest, os, json, sys, tempfile, io, zipfile, shutil, time
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'folioarc/scripts'))
+tmp=tempfile.TemporaryDirectory()
+os.environ['FOLIOARC_HOME']=str(Path(tmp.name)/'state')
+os.environ['CODEX_HOME']=str(Path(tmp.name)/'codex')
+from settings import SPACE,bind,load
+import migrate, bridge, connect, platform_io
+from timeline import History
+from revisions import Review
+from adapters import result
+
+class TestBoard(unittest.TestCase):
+    def setUp(self):
+        self.dir=tempfile.TemporaryDirectory(dir=tmp.name)
+        self.addCleanup(self.dir.cleanup)
+        self.base=Path(self.dir.name).resolve()
+        self.folder=self.base/'稿 件'
+        self.folder.mkdir()
+        self.a=self.folder/'A.md'
+        self.b=self.folder/'B.md'
+        self.a.write_bytes(b'We tested 3 samples [1].')
+        self.b.write_bytes(b'Other project data')
+        self.h=History([self.a,self.b],self.base/'history')
+        self.h.capture('start')
+
+    def test_undo_branch_external(self):
+        h=self.h
+        orig=self.a.read_bytes()
+        v=h.commit(1,{'0':b'a'},'edit')
+        h.commit(v['id'],h.target('undo',1),'undo',dict(action='undo',n=1))
+        self.assertEqual(self.a.read_bytes(),orig)
+        h.commit(1,h.target('redo',2),'redo',dict(action='redo',n=2))
+        h.commit(2,h.target('undo',1),'undo',dict(action='undo',n=1))
+        self.assertEqual(len(h.versions()),2)
+        v=h.commit(1,{'0':b'branch'},'branch')
+        self.assertEqual(v['parent'],1)
+        self.assertEqual(h.get(h.versions()[1]['files']['0']),b'a')
+        self.a.write_bytes(b'extern')
+        with self.assertRaises(ValueError):h.commit(v['id'],{'0':b'clobber'},'edit')
+        self.assertEqual(self.a.read_bytes(),b'extern')
+
+    def test_multiple_rollback(self):
+        old=self.a.read_bytes()
+        def failure(k,b):
+            if k=='1':raise OSError('simulated')
+            self.a.write_bytes(b)
+        with self.assertRaises(OSError):self.h.commit(1,{'0':b'new','1':b'new'},'edit',writer=failure)
+        self.assertEqual(self.a.read_bytes(),old)
+        self.assertEqual(self.h.current()['id'],1)
+
+    def test_migration(self):
+        old=self.base/'old'
+        sub=old/'desks'/'fixture'
+        h=self.h
+        h.commit(1,{'0':b'x'},'a')
+        h.commit(2,h.target('undo',1),'undo',dict(action='undo',n=1))
+        shutil.copytree(h.home,sub)
+        (sub/'fixture.drafts.json').write_text('{"stamp":5,"items":[]}')
+        to=self.base/'new'
+        self.assertEqual(migrate.migrate(old,to)['copied'],1)
+        self.assertEqual(migrate.migrate(old,to)['same'],1)
+        again=History([self.a,self.b],to/'desks'/'fixture')
+        self.assertEqual(again.controls()['redo'],2)
+        self.assertEqual(again.current()['id'],1)
+        next((sub/'objects').iterdir()).write_bytes(b'bad')
+        with self.assertRaises(ValueError):migrate.migrate(old,self.base/'broken')
+
+    def test_handoff(self):
+        r=Review(self.folder,self.base/'review',mode='markdown',main_file='A.md',allowed_files=['A.md'])
+        t=r.create({'before':self.a.read_text(),'request':'shorter'})
+        g=bridge.Grants(r,lambda t:None)
+        grant=g.issue(t,'http://127.0.0.1:1/')
+        self.assertEqual(g.access(dict(grant,action='read'))['context'],{})
+        self.assertEqual(g.access(dict(grant,action='comments'))['comments'],[])
+        other=g.issue(t,'http://127.0.0.1:1/')
+        g.access(dict(other,action='cancel'))
+        with self.assertRaises(ValueError):g.access(dict(other,action='read'))
+        self.assertNotIn('Other',str(g.access(dict(grant,action='read'))))
+        with self.assertRaises(ValueError):g.access(dict(ticket='bad',action='read'))
+        payload=dict(grant,action='submit',agent='mock',options=[dict(after='Tested 3 samples [1].',why='short',title='A',recommended=True)])
+        g.access(payload)
+        self.assertTrue(g.access(payload)['duplicate'])
+        self.assertEqual(len(r.read(t['id'])['options']),1)
+        self.assertEqual(self.a.read_text(),t['before'])
+        self.a.write_bytes(b'outside change')
+        with self.assertRaises(ValueError):g.access(dict(grant,action='read'))
+
+    def test_late_results_and_scope(self):
+        r=Review(self.folder,self.base/'review',mode='markdown',main_file='A.md',allowed_files=['A.md'])
+        t=r.create({'before':self.a.read_text(),'request':'preserve numerals'})
+        task=r.action('generate',dict(id=t['id'],rev=t['rev'],profiles=[dict(provider='A'),dict(provider='B')]))
+        def add(agent,text):
+            return r.submit(t['id'],dict(agent=agent,round=1,base=t['base'],options=[
+                dict(title=agent,after=text,why='synthetic regression')]),job=task['job'])
+        first=add('A','We assessed 3 samples [1].')
+        d=dict(id=t['id'],rev=first['rev'],option=first['options'][0]['id'])
+        r.preview(d)
+        self.assertEqual(self.a.read_text(),'We tested 3 samples [1].')
+        r.merge(d)
+        late=add('B','We examined 3 samples [1].')
+        self.assertTrue(late['options'][1]['blocked'])
+        self.assertEqual(self.a.read_text(),'We assessed 3 samples [1].')
+        self.assertEqual(bridge.scope_for(dict(t,prefix='x'*77),[]),{})
+        self.assertEqual(bridge.scope_for(dict(t,prefix='x'*77),['neighbors'])['prefix'],'x'*40)
+        with self.assertRaises(ValueError):bridge.scope_for(t,['all'])
+
+    def test_protocol(self):
+        def call(m,**p):return bridge.rpc({'jsonrpc':'2.0','id':1,'method':m,'params':p},self.folder)['result']
+        self.assertEqual(call('initialize')['serverInfo']['version'],'3.0.0')
+        self.assertEqual(len(call('tools/list')['tools']),6)
+        self.assertTrue(call('tools/call',name='folioarc_open',arguments={'file':'../outside.md'})['isError'])
+        self.assertTrue(call('tools/call',name='folioarc_merge',arguments={})['isError'])
+        self.assertEqual(result(b'{"type":"result","structured_output":{"options":[]}}')['options'],[])
+
+    def test_connectors(self):
+        home=self.base/'client'
+        for n in connect.locations(home):
+            dest,_,apply=connect.prepare(n,self.folder,home=home)
+            apply()
+            original=dest.read_bytes()
+            connect.prepare(n,self.folder,home=home)[2]()
+            self.assertEqual(dest.read_bytes(),original)
+            connect.prepare(n,None,remove=True,home=home)[2]()
+            self.assertNotIn(b'bridge.py',dest.read_bytes())
+
+    def test_cancel(self):
+        import threading
+        flag=platform_io.local_task.stop=threading.Event()
+        threading.Timer(.25,flag.set).start()
+        start=time.monotonic()
+        try:
+            with self.assertRaises(ValueError):platform_io.isolated([sys.executable,'-c','import time;time.sleep(9)'],self.base,b'x',4)
+            self.assertLess(time.monotonic()-start,3)
+        finally:platform_io.local_task.stop=None
+
+    def test_pdf(self):
+        from reportlab.pdfgen.canvas import Canvas
+        from pypdf import PdfReader,PdfWriter
+        import pdf_backend as pdf
+        from files2 import pdf as render
+        f=io.BytesIO()
+        c=Canvas(f,pagesize=(420,600))
+        c.drawString(41,380,"Figure 1: response")
+        c.save()
+        for angle in (0,90,180,270):
+            writer=PdfWriter(clone_from=PdfReader(io.BytesIO(f.getvalue())))
+            p=writer.pages[0]
+            p.cropbox.lower_left=(14,36)
+            p.cropbox.upper_right=(378,570)
+            p.rotate(angle)
+            out=io.BytesIO()
+            writer.write(out)
+            data=out.getvalue()
+            with pdf.open(stream=data) as doc:
+                pg=doc[0]
+                x,y,r,s,*_=pg.get_text('blocks')[0]
+                image=pg.get_pixmap().im
+                self.assertLess(image.crop((int(x),int(y),int(r)+1,int(s)+1)).convert('L').getextrema()[0],160)
+                pg.add_text_annot((x,y),'review')
+                self.assertEqual(PdfReader(io.BytesIO(doc.tobytes())).pages[0]['/Annots'][0].get_object()['/Contents'],'review')
+            self.assertTrue(render(data,scale=1)[0]['img'].startswith('data:image/png'))
+
+    def test_groups(self):
+        from filehub import Groups
+        g=Groups(self.base/'group',None)
+        k=g.bind([self.a,self.b])
+        s=g.handle({'act':'state','group':k})
+        self.assertEqual(len(s['files']),2)
+        with self.assertRaises(ValueError):Groups(self.base/'other',None).handle({'act':'state','group':k})
+        self.assertEqual(g.bind([self.a,self.b]),k)
+        self.assertEqual(len(g.keys()),1)
+        from filehub import open_group
+        with self.assertRaisesRegex(ValueError,'其他项目'):open_group(k)
+        self.assertTrue(all(Path(item['source'])!=Path(item['path']) for item in s['files'].values()))
+        g.cache[k].group_owner.close()
+        again=open_group(k)
+        again.group_owner.close()
+
+    def test_migration_managed_copies(self):
+        old=self.base/'old'
+        folder=old/'desks'/'book'
+        p=folder/'copies'/'0'/'part.md';p.parent.mkdir(parents=True)
+        p.write_bytes(b'first')
+        h=History([p],folder);h.capture('start');h.commit(1,{'0':b'second'},'edit')
+        target=self.base/'target'
+        self.assertEqual(migrate.migrate(old,target)['copied'],1)
+        self.assertEqual(migrate.migrate(old,target)['same'],1)
+        moved=target/'desks'/'book'
+        copy=moved/'copies'/'0'/'part.md'
+        now=History([copy],moved)
+        now.commit(2,now.target('undo',1),'undo',dict(action='undo',n=1))
+        self.assertEqual(p.read_bytes(),b'second')
+        self.assertEqual(copy.read_bytes(),b'first')
+
+
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+*.log
+*.env
+.DS_Store
+dist/
+build/
+*.zip
+*.tar.gz
+*.pem
+*.key
+.playwright-cli/
+/runtime/
+/.folioarc-setup-*/

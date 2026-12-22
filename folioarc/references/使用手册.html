@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolioArc · 研序 | 离线操作指南</title>
+<style>
+body{margin:0;background:#faf9f6;color:#1c1b19;font:16px/1.8 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:26px 5vw 80px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #dedcd6;padding-bottom:12px;color:#234e70}
+h1{font-size:clamp(26px,3.1vw,42px);line-height:1.3}h2{font-size:22px;color:#234e70;margin-top:2em}
+button{cursor:pointer;border:1px solid #b7bfca;color:#234e70;background:transparent;padding:8px 14px;border-radius:7px;font:inherit;font-size:14px}
+button[aria-pressed=true]{background:#234e70;color:#fff}#caption{min-height:2em;color:#234e70}
+img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background:white}section{max-width:790px;margin:auto}a{color:#234e70}
+</style>
+<main><header><strong>FolioArc · 研序</strong><span>v3.0.0　 / 　离线操作指南</span></header>
+<h1>从选中一句话，到回看每一次修改</h1>
+<nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
+<img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
+<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a></p>
+<section><h2>第一次打开</h2>
+<p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动联网下载并核对 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
+<h2>主稿和多份资料</h2>
+<p>单独打开 Markdown 或 LaTeX 进入主稿。左侧文件夹图标或 Alt+4 打开同页文件栏。点「打开文件」，按 Ctrl 或 Shift 多选。第一个下拉框切换文件组，第二个切换工作文件。点「归档」查看原项目文件。点正文图标或 Alt+1 返回主稿。旧 Studio.cmd 和本机 /studio 链接也进入同一张看板。</p>
+<p>- 「当前主稿」与正文共用来源和版本。主稿的确认保存会写对应源文件。新建文件组在独立工作副本上审阅。点「查看来源」核对路径，完成后用「导出」保存所需版本。切回主稿不会自动覆盖源文件。迁移的旧文件组沿用原来的副本或源文件关系。</p>
+<p>- 文件组内的版本按组记录。恢复整版前核对文件清单。需在另一个项目使用同一组文件时，先停止原看板，避免并发覆盖。不要把互不相关的材料并入同一组。</p>
+<p>- 同一页换文件会保留各文件未提交的意见。关闭标签之前请保存批注。编辑中先保存或取消，再换文件。</p>
+<h2>选文、批注和建议</h2>
+<p>在正文划选一句或连续多段，菜单提供选区批注、关联选句、AI 分析和翻译选文。批注保存到本地项目。需要关联依据时先选证据，再选要改的文字，明确指出目标。点「待办」定位和多选。跨文件、公式和表格无法精确替换时，参考候选手动核对。Markdown 可直接编辑全文。</p>
+<p>在智能体设置中选「配置本机」。检测后选择要使用的本地命令行程序。列表为空时用文件选择器。安装程序与登录账户由使用者提供。登录失败时先保存意见，可离线继续审阅。点开候选请求，选择智能体、模型和强度。勾选允许发送的材料，再确认。常规任务使用独立上下文。通过「交给原对话」将本轮授权码送到已接入的客户端。接入说明见 ../../docs/INTEGRATIONS.md。</p>
+<p>将数字、公式、引文和限定语与原文比较。先返回的方案可先采纳，预览完整替换内容后再写入。迟到的方案只能供对照。关闭当前交接不会撤回已被第三方接收的文本。</p>
+<h2>对照与历史</h2>
+<p>阅读、修订、对照、双语在当前页面切换。对照状态选择 A 和 B，随时交换。若暂无译文，需配置智能体并授权翻译。Ctrl+K 打开命令面板，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 或 Ctrl+Shift+Z 重做。编辑器内优先处理输入栈。日常修改保留草稿步骤，用「存为版本」创建里程碑。历史版本中可查看全部操作、对照和恢复整版。撤销后继续编辑将形成分支。</p>
+<h2>文件类型与扩展</h2>
+<p>- Word 的 DOCX 可预览段落、表格和修订。选「Word 原生编辑」在副本上修改，保存并关闭 Word 后返回看板核对差异，再决定是否导入。Word 校样和旧格式转换依赖 Windows 桌面 Word。XLSX、PPTX 按可识别对象读取和编辑。</p>
+<p>- PDF 可逐页阅读并定位文字，源文匹配需要相应原稿。扫描件可按需安装 OCR。实际排版、扫描误差与复杂公式需要人工复核。批注导出后请重开确认。</p>
+<p>- CSV、TSV、SVG、位图及参考资料在文件栏选择。按对象类型查看和导出。位图替换、源数据重绘和手动文本候选分别核对。引文卡可定位题录，选择本地文献或发起联网查询。题录命中不能证明一句话得到原文支持。</p>
+<p>- Windows 首次安装完成后，本地阅读、批注和版本管理可离线使用。可选 OCR 从 PyPI 安装，大小取决于平台，可能达数百 MB。各包和模型按其自身许可使用。Pandoc、Office、完整 TeX、第三方模型另行提供。联网前确认资料允许发送。</p>
+<h2>升级、退出与备份</h2>
+<p>保存旧版草稿并停止旧服务。启动器选「导入旧版项目」，选择包含 projects、md_sessions 或 desks 的旧状态目录。导入程序复制并核对数据库、版本对象、工作副本与已写盘草稿。冲突不覆盖。仅存在浏览器的内容需先在旧版保存。移动原始项目后需重新核实绑定。</p>
+<p>Windows 默认状态位于本机应用数据目录下的 FolioArc/folioarc。可用 FOLIOARC_HOME 指定独立父目录。备份时保留原资料和状态目录，停止服务后再复制。移动软件之前先移除旧连接器，移动后重新登记。关闭标签不会自动停止本地服务，可从 folioarc/Stop.cmd 停止当前项目。分享时只发送经过复查的导出文件。</p>
+<p>遇到页面更新提示时先复制未保存内容，再刷新。不要反复确认保存。正文与候选版本不一致时重新定位选段。恢复范围有疑问时先导出两版再核对。</p></section></main>
+<script>
+const steps=[['01　打开主稿','tex-first','解压后启动 FolioArc，选择离线样稿。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
+const nav=document.querySelector('nav'),img=document.querySelector('img');
+steps.forEach(([name,file,text],i)=>{const b=document.createElement('button');b.textContent=name;nav.append(b);
+ b.onclick=()=>{for(const n of nav.children)n.setAttribute('aria-pressed',String(b===n));img.src='../../docs/'+file+'.png';img.alt=name;document.getElementById('caption').textContent=text};if(!i)b.click()})
+</script></html>

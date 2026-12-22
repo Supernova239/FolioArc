@@ -1,0 +1,111 @@
+/* FolioArc · 研序 3.0.0 — Batch Todo Queue Modal */
+#ra-todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--fl-radius-sm);
+  padding: 5px 10px;
+  background: var(--fl-surface);
+  color: var(--fl-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--fl-border-strong);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#ra-todo:hover, #ra-todo:focus-visible { border-color: var(--fl-accent); color: var(--fl-accent); }
+#ra-todo b {
+  font-size: 11px;
+  line-height: 18px;
+  min-width: 18px;
+  padding: 0 5px;
+  color: var(--fl-accent-ink);
+  border-radius: 99px;
+  background: var(--fl-accent);
+}
+#ra-todo .todo-needs { font-size: 11px; color: var(--fl-warn-ink); }
+
+#ra-dialog .todo-work {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+  max-height: calc(87vh - 62px);
+  min-width: 0;
+}
+#ra-dialog .todo-work #ra-todo-warning[hidden] { display: block !important; visibility: hidden; height: 0; padding: 0; }
+#ra-dialog .todo-toolbar { justify-content: space-between; }
+#ra-dialog .todo-search {
+  flex: 1 1 165px;
+  border: 1px solid var(--fl-border-strong);
+  background: var(--fl-canvas);
+  color: var(--fl-ink);
+  border-radius: var(--fl-radius-sm);
+  padding: 7px 10px;
+  min-width: 0;
+}
+#ra-dialog .todo-current,
+#ra-dialog button.todo-current:disabled {
+  background: var(--fl-accent-soft);
+  color: var(--fl-accent);
+  opacity: 1;
+  border-color: var(--fl-accent);
+}
+#ra-dialog .todo-list {
+  min-height: 86px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+#ra-dialog .todo-one {
+  display: grid;
+  gap: 8px;
+  padding: 13px 15px;
+  background: var(--fl-canvas);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-sm);
+  min-width: 0;
+}
+#ra-dialog .todo-one:has(input:checked) {
+  border-color: var(--fl-accent);
+  box-shadow: inset 3px 0 var(--fl-accent);
+}
+#ra-dialog .todo-pick { cursor: pointer; flex-wrap: wrap; }
+#ra-dialog input[type="checkbox"] { accent-color: var(--fl-accent); flex-shrink: 0; width: 16px; height: 16px; }
+#ra-dialog .todo-review { color: var(--fl-warn-ink); font-size: 12px; }
+#ra-dialog .todo-state { margin-left: auto; color: var(--fl-accent); font-size: 12px; }
+#ra-dialog .todo-note { border-left: 2px solid var(--fl-border-strong); padding-left: 10px; color: var(--fl-muted); font-size: 12.5px; }
+#ra-dialog .todo-comment, #ra-dialog .todo-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+#ra-dialog .todo-comment { font-size: 14px; line-height: 1.6; color: var(--fl-ink); }
+#ra-dialog .todo-work textarea { min-height: 48px; height: 53px; }
+#ra-dialog .todo-actions > strong { margin-right: auto; }
+#ra-dialog .todo-context select { max-width: 250px; }
+.todo-preview details {
+  padding: 10px 12px;
+  background: var(--fl-canvas);
+  margin-bottom: 4px;
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-sm);
+}
+#ra-dialog .todo-preview summary { font-size: 13.5px; }
+.todo-material {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  max-height: 235px;
+  overflow: auto;
+}
+#ra-dialog .todo-route > .ra-row { display: grid; grid-template-columns: 1fr minmax(155px, 40%); margin-bottom: 5px; }
+#ra-dialog .todo-route span { overflow-wrap: anywhere; }
+
+@media (max-width: 800px), (max-height: 630px) {
+  #ra-dialog .todo-work { display: flex; max-height: none; }
+  #ra-dialog .todo-list { overflow: visible; }
+  #ra-dialog .todo-actions { position: sticky; bottom: 0; background: var(--fl-surface); padding: 8px; }
+}

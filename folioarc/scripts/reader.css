@@ -1,0 +1,147 @@
+/* FolioArc · 研序 3.0.0 — Academic Reading Layer (Theme-Aware, Night-Safe Figures) */
+#reader-scroll .ra-reading,
+#reader-scroll .ra-reading *,
+#reader-scroll .ra-reading .ra-items li::marker,
+#reader-scroll .ra-tex,
+#ra-panel .ra-quote,
+#ra-panel .ra-prose,
+#ra-dialog .ra-quote,
+#ra-dialog .ra-prose {
+  color: var(--fl-ink);
+}
+
+#reader-scroll .ra-reading {
+  font-family: var(--fl-body-font);
+  font-size: var(--fl-body-fs);
+  line-height: var(--fl-body-lh);
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-break: strict;
+  font-variant-numeric: lining-nums;
+}
+
+.ra-body-view .ra-reading h1 {
+  font-family: var(--fl-font-ui);
+  font-size: 1.42em;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+  margin: 0 auto 12px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--fl-ink);
+  text-wrap: balance;
+}
+.ra-body-view .ra-reading p {
+  margin: 0 0 8px;
+  line-height: inherit;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.ra-body-view .ra-reading p:last-child { margin-bottom: 0; }
+.ra-body-view .ra-reading code { font-size: 0.91em; font-family: var(--fl-font-mono); }
+.ra-body-view .ra-reading strong { font-weight: 700; }
+.ra-body-view .ra-reading .ra-items { list-style: decimal; padding-inline-start: 1.7em; margin: 10px 0; }
+.ra-body-view .ra-reading .ra-items li { margin-block: 8px; }
+.ra-body-view .ra-reading .ra-items li::marker { font-weight: 700; }
+
+.ra-reading math,
+.ra-ui math {
+  font-family: "Cambria Math", "STIX Two Math", math;
+  font-size: 1.04em;
+  letter-spacing: normal;
+  word-spacing: normal;
+  white-space: normal;
+  color: var(--fl-ink);
+}
+.ra-reading math[display="block"] {
+  display: block math;
+  min-width: max-content;
+  padding: 6px 0;
+}
+.ra-reading mtd[columnalign="right"] { text-align: right; padding-right: 2px; }
+.ra-reading mtd[columnalign="left"] { text-align: left; padding-left: 2px; }
+
+.ra-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 12px 0 16px;
+  padding: 8px 0 8px 1.6em;
+  gap: 0.55em;
+}
+.ra-equation > div { overflow-x: auto; min-width: 0; padding: 4px 0; scrollbar-width: thin; }
+.ra-equation > span { font-size: 0.96em; white-space: nowrap; text-align: right; color: var(--fl-muted); }
+
+/* Scientific Figures — never inverted in Night mode */
+.ra-body-view .inline-fig { margin: 14px 0 6px; padding: 0; border: 0; }
+.ra-body-view .inline-fig-label { display: none; }
+.ra-body-view .inline-fig img {
+  width: 100%;
+  max-height: none;
+  object-fit: contain;
+  height: auto;
+  background: var(--fl-fig-frame);
+  padding: var(--fl-fig-pad);
+  border-radius: var(--fl-radius-sm);
+  filter: var(--fl-fig-filter);
+}
+.ra-body-view .inline-fig img:hover { filter: none; }
+
+.ra-reading .ra-caption {
+  font: 13.5px/1.75 var(--fl-font-ui);
+  color: var(--fl-ink-2);
+  padding: 6px 0 10px;
+  text-align: justify;
+}
+.ra-caption b { white-space: nowrap; padding-right: 0.7em; color: var(--fl-ink); }
+
+/* Academic Three-Line Tables */
+.ra-reading .ra-paper-table { overflow-x: auto; max-width: 100%; padding: 0 0 6px; scrollbar-width: thin; }
+.ra-reading .ra-paper-table table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  border-top: 1.5px solid var(--fl-ink);
+  border-bottom: 1.5px solid var(--fl-ink);
+  font-size: 13px;
+  text-align: right;
+  color: var(--fl-ink);
+}
+.ra-paper-table th,
+.ra-paper-table td {
+  white-space: nowrap;
+  padding: 6px 8px;
+  font-family: var(--fl-font-ui);
+  word-break: normal;
+}
+.ra-paper-table th { font-weight: 600; text-align: center; background: var(--fl-canvas); color: var(--fl-ink); }
+.ra-paper-table thead { border-bottom: 1px solid var(--fl-border-strong); }
+.ra-paper-table td:first-child,
+.ra-paper-table td:nth-child(2) { text-align: left; }
+.ra-paper-table tr.rule { border-top: 1px solid var(--fl-border); }
+.ra-paper-table tbody tr:hover { background: var(--fl-subtle); }
+.ra-reading p.ra-table-note { font: 12.5px/1.7 var(--fl-font-ui); color: var(--fl-muted); margin-top: 6px; }
+
+.ra-reading .ra-refs { list-style: none; margin: 12px 0; padding: 0; }
+.ra-refs li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.93em; line-height: 1.6; overflow-wrap: anywhere; }
+.ra-refs li > span { flex-basis: 30px; flex-shrink: 0; color: var(--fl-muted); }
+
+.ra-unresolved { color: var(--fl-warn-ink); background: var(--fl-warn-bg); padding: 1px 4px; border-radius: 3px; }
+#reader-scroll .ra-tex {
+  font: calc(var(--fl-body-fs) - 2px)/1.72 var(--fl-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#view-review .ra-reading math[display="inline"],
+.ra-ui .ra-prose math,
+.ra-ui .ra-quote math {
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+@media (max-width: 720px) {
+  .ra-equation { padding-left: 0; }
+  .ra-body-view .ra-reading h1 { font-size: 1.24em; }
+  .ra-body-view .ra-reading p { text-align: left; }
+}

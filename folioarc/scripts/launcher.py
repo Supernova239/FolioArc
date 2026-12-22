@@ -1,0 +1,50 @@
+"""Small, offline native entry point. Delegates to the one review board."""
+import os,sys,subprocess,threading
+from pathlib import Path
+from settings import HERE,SPACE
+from version import VERSION
+
+def open_files(files):
+    paths=[Path(p).resolve(strict=True) for p in files]
+    if len(paths)==1 and paths[0].suffix.lower() in ('.md','.tex'):
+        import run
+        p=paths[0]
+        root=p.parent.parent if p.parent.name.lower() in ('latex','tex','manuscript') else p.parent
+        run.setup(['--root',str(root),'--main',p.relative_to(root).as_posix()])
+        return run.cmd('official.py','open')
+    from filehub import launch
+    return launch(paths)
+
+def main():
+    if sys.argv[1:]:return open_files(sys.argv[1:])
+    import tkinter as tk
+    from tkinter import filedialog,messagebox
+    w=tk.Tk();w.title("FolioArc · 研序")
+    w.configure(bg='#FAF9F6');w.resizable(False,False)
+    box=tk.Frame(w,bg='#FAF9F6',padx=34,pady=26);box.pack()
+    tk.Label(box,text="FolioArc  ·  研序",font=('Georgia',22,'bold'),fg='#234E70',bg='#FAF9F6').pack(anchor='w')
+    tk.Label(box,text="科研审阅   /   "+VERSION,fg='#63615B',bg='#FAF9F6').pack(anchor='w',pady=(0,18))
+    def start(args):
+        if args is None:return
+        p=subprocess.Popen([sys.executable,'-B','-X','utf8',*args],cwd=HERE,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        def wait():
+            out,_=p.communicate()
+            def done():
+                if p.returncode:messagebox.showerror('未能打开',out.decode('utf8','replace')[-400:])
+                elif args[0] not in ('connect.py','migrate.py','boot2.py'):w.destroy()
+            w.after(0,done)
+        threading.Thread(target=wait,daemon=True).start()
+    def choose():
+        files=filedialog.askopenfilenames(title='打开一份或多份文档')
+        if files:start(['launcher.py',*files])
+    def button(name,fn,primary=False):
+        tk.Button(box,text=name,command=fn,relief='flat',padx=16,pady=8,width=30,fg='white' if primary else '#234E70',bg='#234E70' if primary else '#EEEDE8').pack(fill='x',pady=3)
+    button('打开文件 · 可多选',choose,True)
+    if (SPACE/'active').is_file():button('继续上次审阅',lambda:start(['run.py','open']))
+    button('体验离线样稿',lambda:start(['run.py','demo']))
+    button('接入智能体',lambda:start(['connect.py']))
+    button('文档与 OCR 扩展',lambda:start(['boot2.py','--install']))
+    button('导入旧版项目',lambda:start(['migrate.py']))
+    w.mainloop()
+
+if __name__=='__main__':sys.exit(main())

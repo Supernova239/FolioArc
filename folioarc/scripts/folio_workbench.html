@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{{PAGE_TITLE}} · FolioArc · 研序</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('foliolab-theme');
+        if (!t || !/^(day|sepia|night)$/.test(t)) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var f = localStorage.getItem('foliolab-font');
+        if (f === 'sans' || f === 'serif') document.documentElement.setAttribute('data-body-font', f);
+        var d = localStorage.getItem('foliolab-density');
+        if (d === 'compact' || d === 'airy') document.documentElement.setAttribute('data-density', d);
+        var m = localStorage.getItem('foliolab-measure');
+        if (m === 'wide') document.documentElement.setAttribute('data-measure', 'wide');
+        var fs = Number(localStorage.getItem('foliolab-fs'));
+        if (fs >= 13 && fs <= 24) {
+          document.documentElement.style.setProperty('--fl-body-fs', fs + 'px');
+          document.documentElement.style.setProperty('--reader-fs', (fs - 2) + 'px');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- FOLIO_STYLES -->
+</head>
+<body>
+  <div class="fl-shell" id="fl-shell">
+    <!-- Left 48px Narrow Icon Rail -->
+    <nav class="fl-rail" aria-label="主导航">
+      <div class="fl-brand-mark" title="FolioArc · 研序">研</div>
+      <button type="button" class="fl-rail-btn is-active" data-view="review" title="正文审阅 (Alt+1)" aria-label="正文审阅">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg>
+      </button>
+      <button type="button" class="fl-rail-btn" data-view="figures" title="图件演进 (Alt+2)" aria-label="图件演进">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+        <span class="fl-rail-badge" id="fl-badge-figs"></span>
+      </button>
+      <button type="button" class="fl-rail-btn" data-view="history" title="历代脉络 (Alt+3)" aria-label="历代脉络">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+      <button type="button" class="fl-rail-btn" data-view="files" title="文件 · 多文件审阅与归档 (Alt+4)" aria-label="文件 · 多文件审阅与归档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <div class="fl-rail-sep"></div>
+      <button type="button" class="fl-rail-btn" id="fl-btn-toc" aria-pressed="true" title="展开/收起章节目录" aria-label="章节目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h14"/></svg>
+      </button>
+      <div class="fl-rail-spacer"></div>
+      <button type="button" class="fl-rail-btn" id="fl-btn-theme" title="切换阅读模式（白天 / 暖米黄 / 夜晚）" aria-label="切换阅读模式">
+        <svg id="fl-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button type="button" class="fl-rail-btn ra-focus" id="fl-btn-focus" aria-pressed="false" title="专注阅读 (Esc 退出)" aria-label="专注阅读">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+    </nav>
+
+    <!-- Main Right Column -->
+    <div class="fl-main">
+      <!-- Single 46px Topbar -->
+      <header class="fl-topbar">
+        <div class="fl-top-left">
+          <span class="fl-brand-label">FolioArc · 研序</span>
+          <span class="fl-top-slash">/</span>
+          <span id="tb-name">{{PAGE_TITLE}}</span>
+          <button type="button" class="fl-live-pill" id="fl-live-pill" title="本机实时同步与队列状态">
+            <span class="fl-live-dot"></span>
+            <span id="fl-live-text">实时</span>
+          </button>
+        </div>
+
+        <div class="fl-top-center">
+          <div id="spv2-toolbar" class="fl-seg" role="group" aria-label="阅读与对照模式"></div>
+        </div>
+
+        <div class="fl-top-right">
+          <div class="fl-history-actions" id="fl-history-actions"></div>
+          <button type="button" class="fl-icon-btn" id="fl-btn-search" aria-pressed="false" title="全文检索 (/)" aria-label="全文检索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="fl-text-btn" id="fl-btn-type" aria-expanded="false" title="阅读排版与字号">Aa</button>
+          <button type="button" class="fl-icon-btn" id="fl-btn-cmd" title="快捷命令面板 (Ctrl+K)" aria-label="快捷命令面板">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </button>
+          <button type="button" class="fl-icon-btn" id="btn-toggle-rail" aria-pressed="true" title="展开/收起右侧工作栏" aria-label="右侧工作栏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+          </button>
+          <button type="button" class="fl-icon-btn" id="fl-btn-more" aria-expanded="false" title="更多工具（编辑、批量任务、导出）" aria-label="更多工具">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Conditional A/B Compare Subbar (auto-shown only in marks/split modes) -->
+      <div class="fl-subbar" id="fl-ab-bar" hidden></div>
+
+      <!-- Conditional Full-Text Search Subbar -->
+      <div class="fl-subbar" id="fl-search-bar" hidden>
+        <input type="search" id="fl-search-input" placeholder="在当前文稿中检索…" style="width:min(320px,54vw)">
+        <span id="fl-search-cnt" style="min-width:44px;text-align:center;color:var(--fl-muted)"></span>
+        <button type="button" id="fl-search-prev" title="上一处">‹</button>
+        <button type="button" id="fl-search-next" title="下一处">›</button>
+        <button type="button" id="fl-search-close" title="关闭检索" aria-label="关闭检索">退出 <kbd>Esc</kbd></button>
+      </div>
+
+      <!-- Thin 2px Progress Track -->
+      <div class="fl-progress-track"><div class="fl-progress-fill" id="fl-progress-fill"></div></div>
+
+      <!-- Views Area -->
+      <div class="fl-views">
+        <!-- View 1: Manuscript Review -->
+        <section id="view-review" class="fl-view is-active" aria-label="正文审阅">
+          <aside class="fl-toc" id="outline-rail" aria-label="章节目录">
+            <div class="fl-toc-head">
+              <span>章节目录</span>
+              <span id="fl-toc-meta"></span>
+            </div>
+            <div class="fl-toc-list" id="fl-toc-list"></div>
+          </aside>
+
+          <div class="fl-reader-col">
+            <div id="reader-scroll">
+              <div id="paper-stream"></div>
+            </div>
+          </div>
+
+          <div class="fl-resizer" id="fl-resizer" title="拖动调节右侧栏宽度"></div>
+
+          <!-- Unified 4-in-1 Right Drawer -->
+          <aside class="fl-drawer" id="fl-drawer" aria-label="审阅工作区">
+            <div class="fl-drawer-tabs" role="tablist">
+              <button type="button" class="fl-drawer-tab is-active" role="tab" data-drawer-tab="comments" aria-selected="true">
+                批注 <span class="fl-tab-cnt" id="fl-cnt-comments">0</span>
+              </button>
+              <button type="button" class="fl-drawer-tab" role="tab" data-drawer-tab="ai" aria-selected="false">
+                AI 改稿 <span class="fl-tab-cnt" id="fl-cnt-ai"></span>
+              </button>
+              <button type="button" class="fl-drawer-tab" role="tab" data-drawer-tab="todo" aria-selected="false">
+                待办 <span class="fl-tab-cnt" id="fl-cnt-todo"></span>
+              </button>
+              <button type="button" class="fl-drawer-tab" role="tab" data-drawer-tab="version" aria-selected="false">
+                版本
+              </button>
+            </div>
+
+            <!-- Tab 1: Annotations -->
+            <div class="fl-drawer-pane is-active" id="folio-pane-comments">
+              <div id="inspector-rail">
+                <div class="fl-filter-row" id="fl-cmt-filters">
+                  <button type="button" class="fl-chip is-active" data-cmt-filter="all">全部</button>
+                  <button type="button" class="fl-chip" data-cmt-filter="doc">总评</button>
+                  <button type="button" class="fl-chip" data-cmt-filter="chapter">本章</button>
+                  <button type="button" class="fl-chip" data-cmt-filter="section">本节</button>
+                  <button type="button" class="fl-chip" data-cmt-filter="applied">已执行</button>
+                  <button type="button" class="fl-btn-ghost" id="fl-btn-doc-cmt" style="margin-left:auto">+ 全文批注</button>
+                </div>
+
+                <div class="fl-composer" id="fl-composer">
+                  <div class="fl-composer-head">
+                    <span id="fl-composer-title">全文总评</span>
+                    <button type="button" class="fl-btn-ghost" id="fl-composer-reset">重置</button>
+                  </div>
+                  <div class="fl-composer-quote" id="fl-composer-quote" hidden></div>
+                  <div class="fl-intent-row" id="fl-intent-row">
+                    <button type="button" class="fl-chip" data-intent="重写">重写</button>
+                    <button type="button" class="fl-chip" data-intent="去AI味">去AI味</button>
+                    <button type="button" class="fl-chip" data-intent="核实数据">核实数据</button>
+                    <button type="button" class="fl-chip" data-intent="删减">删减</button>
+                    <button type="button" class="fl-chip" data-intent="补证据">补证据</button>
+                  </div>
+                  <textarea id="cmt-input" placeholder="输入批注意见…（Ctrl+Enter 快速保存）"></textarea>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <span id="fl-draft-state" style="font-size:11.5px;color:var(--fl-muted)">草稿自动同步</span>
+                    <button type="button" class="fl-btn fl-btn-primary" id="fl-btn-save-cmt">保存批注</button>
+                  </div>
+                </div>
+
+                <div class="fl-cmt-list" id="fl-cmt-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 2: AI Suggestions (suggestions.js mounts #ra-panel here) -->
+            <div class="fl-drawer-pane" id="folio-pane-ai"></div>
+
+            <!-- Tab 3: Batch Todo Queue -->
+            <div class="fl-drawer-pane" id="folio-pane-todo">
+              <div class="fl-ver-pane">
+                <div class="fl-pane-bar">
+                  <span class="fl-pane-sub">待办批注</span>
+                  <button type="button" class="fl-btn-ghost" id="fl-open-todo-modal">批量分配模型 ↗</button>
+                </div>
+                <div id="fl-todo-summary" class="fl-cmt-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Version Timeline -->
+            <div class="fl-drawer-pane" id="folio-pane-version">
+              <div class="fl-ver-pane">
+                <div class="fl-pane-bar">
+                  <span class="fl-pane-sub">版本快照</span>
+                  <button type="button" class="fl-btn-ghost" id="fl-ver-open-history">完整对照与路线 ↗</button>
+                </div>
+                <div id="fl-version-list" class="fl-ver-list">
+                  <div class="fl-empty">正在读取版本脉络…</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- View 2: Figures Evolution -->
+        <section id="view-figures" class="fl-view" aria-label="图件演进">
+          <div class="fl-page-scroll">
+            <div class="fl-page-wrap">
+              <h2 class="fl-page-title">
+                <span>图件演进</span>
+                <span id="fl-figs-meta" style="font-size:12.5px;font-weight:400;color:var(--fl-muted)"></span>
+              </h2>
+              <div class="fl-fig-grid">
+                <div class="fl-fig-list" id="fl-fig-list"></div>
+                <div class="fl-fig-stage" id="fl-fig-stage"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Revision History -->
+        <section id="view-history" class="fl-view" aria-label="历代脉络">
+          <div class="fl-page-scroll">
+            <div class="fl-page-wrap">
+              <h2 class="fl-page-title"><span>历代脉络与迭代记录</span></h2>
+              <div id="fl-history-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 4: Project Files & Archive -->
+        <section id="view-files" class="fl-view" aria-label="文件 · 多文件审阅与归档">
+          <div id="fa-files"></div><div class="fl-page-scroll" hidden>
+            <div class="fl-page-wrap">
+              <h2 class="fl-page-title"><span>项目文件与归档状态</span></h2>
+              <div id="fl-files-body"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Selection Action Pill -->
+  <div id="sel-pill" role="toolbar" aria-label="选区操作">
+    <button type="button" data-sel-comment="1">选区批注</button>
+    <button type="button" id="link-selection">关联批注</button>
+  </div>
+
+  <!-- Typography & Theme Popover -->
+  <div class="fl-popover" id="fl-type-popover" hidden>
+    <div class="fl-pop-row">
+      <span>阅读主题</span>
+      <div class="fl-pop-seg" id="fl-pop-theme">
+        <button type="button" data-set-theme="day">白天</button>
+        <button type="button" data-set-theme="sepia">暖米</button>
+        <button type="button" data-set-theme="night">夜晚</button>
+      </div>
+    </div>
+    <div class="fl-pop-row">
+      <span>正文字号</span>
+      <div class="fl-pop-seg">
+        <button type="button" id="fl-fs-dec">A−</button>
+        <button type="button" id="fl-fs-val" style="min-width:42px;cursor:default">17px</button>
+        <button type="button" id="fl-fs-inc">A+</button>
+      </div>
+    </div>
+    <div class="fl-pop-row">
+      <span>正文字体</span>
+      <div class="fl-pop-seg" id="fl-pop-font">
+        <button type="button" data-set-font="serif">衬线</button>
+        <button type="button" data-set-font="sans">无衬线</button>
+      </div>
+    </div>
+    <div class="fl-pop-row">
+      <span>行距</span>
+      <div class="fl-pop-seg" id="fl-pop-density">
+        <button type="button" data-set-density="compact">紧凑</button>
+        <button type="button" data-set-density="normal">标准</button>
+        <button type="button" data-set-density="airy">舒朗</button>
+      </div>
+    </div>
+    <div class="fl-pop-row">
+      <span>阅读版宽</span>
+      <div class="fl-pop-seg" id="fl-pop-measure">
+        <button type="button" data-set-measure="normal">标准</button>
+        <button type="button" data-set-measure="wide">宽幅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overflow Tools Menu (···) -->
+  <div class="fl-popover" id="fl-more-popover" hidden style="min-width:220px">
+    <button type="button" class="fl-menu-item" id="fl-menu-tex" hidden><span>切换排版 / TeX 源码</span><span class="fl-kbd">T</span></button>
+    <a class="fl-menu-item" id="fl-menu-pdf" href="/paper/latest.pdf" target="_blank" rel="noopener" hidden style="text-decoration:none"><span>查看单栏 PDF 校样</span><span>↗</span></a>
+    <button type="button" class="fl-menu-item" id="fl-menu-md-edit" hidden><span>Markdown 全文编辑</span><span></span></button>
+    <div class="fl-menu-sep" id="fl-menu-sep-doc" hidden></div>
+    <button type="button" class="fl-menu-item" id="fl-menu-batch"><span>批量任务（翻译 / 引用体检）</span><span></span></button>
+    <button type="button" class="fl-menu-item" id="fl-menu-history"><span>历史版本</span><span></span></button>
+    <button type="button" class="fl-menu-item" id="fl-menu-todo"><span>待办批注批量分发</span><span></span></button>
+    <div class="fl-menu-sep"></div>
+    <button type="button" class="fl-menu-item" id="fl-menu-export"><span>导出批注 / 脱敏审阅</span><span></span></button>
+    <button type="button" class="fl-menu-item" id="fl-menu-refresh"><span>立即同步磁盘文稿</span><span></span></button>
+  </div>
+
+  <!-- Ctrl+K Command Palette -->
+  <dialog id="fl-cmd-dialog" aria-label="快捷命令面板">
+    <div class="fl-cmd-search"><input type="text" class="fl-cmd-input" id="fl-cmd-input" placeholder="输入命令、章节名或切换主题…"><button type="button" class="fl-exit" id="fl-cmd-exit" aria-label="关闭命令面板" title="退出，不执行命令">退出 <kbd>Esc</kbd></button></div>
+    <div class="fl-cmd-list" id="fl-cmd-list"></div>
+  </dialog>
+
+  <!-- Export Comments Modal -->
+  <dialog id="fl-export-dialog" class="ra-ui" style="width:min(640px,92vw);padding:18px;border-radius:10px;border:1px solid var(--fl-border);background:var(--fl-surface);color:var(--fl-ink)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:15px">批注导出与复核</strong>
+      <button type="button" class="fl-btn" id="fl-export-close">关闭</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:12.5px;color:var(--fl-muted)">
+      批注实时保存至本机收件箱。可复制全部批注 JSON 或生成给智能体的简洁指令。
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="fl-btn fl-btn-primary" id="fl-copy-prompt">复制给智能体的处理指令</button>
+      <button type="button" class="fl-btn" id="fl-copy-json">复制批注 JSON</button>
+      <button type="button" class="fl-btn" id="fl-dl-json">下载 JSON 文件</button>
+    </div>
+    <pre id="fl-export-preview" style="max-height:42vh;overflow:auto;padding:10px;border-radius:6px;background:var(--fl-subtle);font:12px/1.55 var(--fl-font-mono);white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </dialog>
+
+  <!-- Toast Bar -->
+  <div id="fl-toast" hidden role="status"></div>
+
+  <!-- Compatibility anchor for suggestions.js & todo.js button mounting -->
+  <div class="fl-compat-hidden" aria-hidden="true">
+    <button type="button" id="btn-open-export">批注</button>
+  </div>
+
+  <script id="workbench-data" type="application/json">{{WORKBENCH_DATA}}</script>
+  <!-- FOLIO_SCRIPTS -->
+</body>
+</html>

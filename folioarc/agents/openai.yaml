@@ -1,0 +1,6 @@
+interface:
+  display_name: "FolioArc · 研序"
+  short_description: "在同一张科研审阅看板里选择正文、核对资料、比较候选和版本"
+  default_prompt: "用 $folioarc 打开我的稿件和附属资料，核对批注，给出两种表达并等我确认。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+tomlkit==0.15.3
+lxml==6.2.1
+Pillow==13.0.0
+pypdf==7.4.2
+pypdfium2==5.16.0
+pdfminer.six==20260107
+latex2mathml==3.81.1
+pywin32==312 ; sys_platform == "win32"
+matplotlib==3.11.2

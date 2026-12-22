@@ -1,0 +1,98 @@
+<style>
+
+*{box-sizing:border-box}
+:host{margin:0;color:var(--fl-ink);background:var(--fl-bg);font:14px/1.55 var(--fl-font-ui)}
+header{position:sticky;top:0;background:var(--fl-surface);z-index:10;border-bottom:1px solid var(--fl-border)}
+nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+nav{max-width:1520px;margin:auto;padding:7px 18px}
+nav#versions{background:var(--fl-bg);border-top:1px solid var(--fl-border);padding:5px 18px}
+.fl-seg-st{display:inline-flex;gap:2px;padding:3px;background:var(--fl-subtle);border:1px solid var(--fl-border);border-radius:7px}
+.fl-seg-st button{border:0;background:transparent;color:var(--fl-muted);padding:3px 11px;border-radius:5px;font-size:12.5px}
+.fl-seg-st button:hover{color:var(--fl-ink);background:var(--fl-hover)}
+.fl-seg-st button.on{background:var(--fl-surface);color:var(--fl-ink);font-weight:600;box-shadow:var(--fl-shadow-sm)}
+button,select,input,textarea{border:1px solid var(--fl-border);background:var(--fl-surface);border-radius:6px;padding:5px 9px;font:inherit;font-size:12.5px;color:var(--fl-ink);max-width:100%;transition:background .12s,border-color .12s,color .12s}
+button,select{cursor:pointer}
+header nav:first-child > button{border-color:transparent;background:transparent;color:var(--fl-ink-2)}
+header nav:first-child > button:hover{background:var(--fl-subtle);color:var(--fl-ink);border-color:transparent}
+nav#versions > button{border-color:transparent;background:transparent;color:var(--fl-ink-2)}
+nav#versions > button:hover{background:var(--fl-hover);color:var(--fl-ink);border-color:transparent}
+button:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+button.on,.main{background:var(--fl-accent)!important;color:var(--fl-accent-ink)!important;border-color:var(--fl-accent)!important}
+button.on:hover,.main:hover{background:var(--fl-accent-hover)!important;border-color:var(--fl-accent-hover)!important;color:var(--fl-accent-ink)!important}
+button:disabled{opacity:.42;cursor:default}
+select{max-width:20vw;text-overflow:ellipsis}
+b.brand{margin-right:10px;color:var(--fl-ink);font-size:14px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px}
+b.brand i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;background:var(--fl-accent-soft);color:var(--fl-accent);font-style:normal;font-size:13px}
+.push{margin-left:auto}
+small,#msg,.label{font:12px/1.5 var(--fl-font-ui);color:var(--fl-muted);overflow-wrap:anywhere}
+#msg{padding:4px 18px;background:var(--fl-subtle);color:var(--fl-muted);display:block;border-top:1px solid var(--fl-border)}
+#msg.err{background:var(--fl-warn-bg);color:var(--fl-warn-ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;max-width:1520px;gap:16px;margin:16px auto;padding:0 18px}
+article,aside,dialog{background:var(--fl-canvas);border:1px solid var(--fl-border);border-radius:10px}
+article{padding:28px clamp(16px,3.5vw,56px);min-height:78vh;overflow-wrap:anywhere}
+aside{align-self:start;padding:16px;background:var(--fl-surface);position:sticky;top:118px;max-height:calc(100vh - 134px);overflow:auto;overflow-wrap:anywhere}
+h3{margin:2px 0 11px;font-size:14px;font-weight:600;color:var(--fl-ink)}
+aside button{padding:5px 9px}
+section{padding:12px 0;border-top:1px solid var(--fl-border);margin-top:12px}
+textarea{width:100%;resize:vertical;min-height:80px;background:var(--fl-canvas)}
+#editor{height:58vh;font:15.5px/1.8 var(--fl-font-mono);color:var(--fl-ink);background:var(--fl-canvas)}
+dialog{width:min(840px,94vw);max-height:86vh;padding:22px;background:var(--fl-surface);color:var(--fl-ink);overflow-wrap:anywhere;box-shadow:var(--fl-shadow-md)}
+dialog::backdrop{background:var(--fl-backdrop)}
+#dc{float:right}
+#paper{color:var(--fl-ink);font:17px/1.88 var(--fl-body-font);max-width:780px;margin:0 auto}
+.para{padding:8px 10px;white-space:pre-wrap;min-width:0;position:relative;scroll-margin-top:145px;border-radius:6px}
+.para:hover,.selected{background:var(--fl-accent-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair{border-bottom:1px solid var(--fl-border)}
+.zh{font-size:15.5px;border-left:2px solid var(--fl-border-strong);padding-left:12px;margin-top:7px;color:var(--fl-ink-2)}
+ins{color:var(--fl-ins-ink);background:var(--fl-ins-bg);text-decoration:none;padding:0 2px;border-radius:3px}
+del{color:var(--fl-del-ink);background:var(--fl-del-bg);padding:0 2px;border-radius:3px}
+img{display:block;max-width:100%;max-height:70vh;margin:8px auto;background:var(--fl-fig-frame);padding:var(--fl-fig-pad);border-radius:6px;filter:var(--fl-fig-filter);transition:filter .15s}
+img:hover{filter:none}
+a,.ref{color:var(--fl-accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#paper h2{font:700 22px/1.45 var(--fl-font-ui);margin:6px 0;color:var(--fl-ink)}
+#paper h3{font:700 18px/1.45 var(--fl-font-ui);color:var(--fl-ink)}
+.route{padding:8px 15px;border-left:2px solid var(--fl-border-strong);margin-left:5px}
+.route:before{content:'●';color:var(--fl-accent);margin-left:-21px;margin-right:8px}
+.card{padding:11px 12px;background:var(--fl-subtle);border:1px solid var(--fl-border);border-radius:6px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--fl-ink)}
+.line input{min-width:0;flex:1;background:var(--fl-canvas)}
+#sel{max-height:130px;overflow:auto;font-size:13px}
+.alert{color:var(--fl-warn-ink)}
+.hidden,[hidden]{display:none!important}
+#versions{min-width:0}
+.chips{font:12.5px var(--fl-font-ui);display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--fl-muted);padding-bottom:8px;border-bottom:1px solid var(--fl-border)}
+.math{overflow:auto;color:var(--fl-ink)}
+#versions select{width:16vw}#versions #file{width:14vw}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.brand{display:none}button,select{padding:5px 7px;font-size:12.5px}.two{gap:10px}#paper{font-size:16px}}
+@media(max-width:620px){.two{display:block}.two .para:first-child{border-left:2px solid var(--fl-border-strong)}.two .para:last-child{border-left:2px solid var(--fl-accent)}.brand,.optional{display:none}nav{gap:4px;padding:6px 8px}main{margin-top:8px;padding:0 8px}#file{max-width:40vw}#versions select{width:28vw;max-width:28vw}article{padding:14px}#msg{max-height:42px;overflow:auto}.para{scroll-margin-top:180px}#paper{font-size:15.5px}}
+.para.fl-bilingual{display:grid;grid-template-columns:repeat(2,minmax(170px,1fr));overflow:auto;align-items:start;gap:14px}
+.fl-bilingual>.zh,.fl-bilingual>.fl-original{min-width:0;overflow-wrap:anywhere;margin:0;padding:4px 10px}
+.fl-bilingual>.zh{border-top:none;border-left:2px solid var(--fl-border-strong)}
+.fl-bilingual>.zh:before,.fl-bilingual>.fl-original:before{display:block;color:var(--fl-accent);font:600 12px system-ui;margin-bottom:8px}
+.fl-bilingual>.zh:before{content:'译文'}.fl-bilingual>.fl-original:before{content:'原文'}
+
+:host{height:100%;min-width:0;overflow:auto;display:block;background:var(--fl-canvas)}
+[hidden]{display:none!important}
+header{position:sticky;z-index:12;top:0;background:var(--fl-surface)}
+nav{gap:5px;padding:6px 10px;max-width:none}
+nav select{max-width:145px;min-width:45px;width:auto}
+#versions{border:0!important;background:none!important;padding:5px 10px!important}
+#msg:empty{display:none}
+main{gap:0;grid-template-columns:minmax(0,1fr) min(34%,var(--fl-drawer-w));padding:0;margin:0 auto;max-width:none}
+article,aside{border:0;border-radius:0}
+article{padding:20px;min-height:0}
+aside{position:sticky;top:106px;max-height:calc(100dvh - 114px);overflow:auto;border-left:1px solid var(--fl-border);background:var(--fl-surface)}
+main.no-pane{grid-template-columns:minmax(0,1fr)}
+#paper img{background:var(--fl-fig-frame);padding:var(--fl-fig-pad);filter:var(--fl-fig-filter);max-width:100%}
+button{white-space:nowrap}
+@media(max-width:900px){main{display:block}aside{position:static;max-height:none;border-top:1px solid var(--fl-border)}header{position:static}select{max-width:125px}article{padding:10px}}
+[hidden]{display:none!important}
+details{margin-top:12px}summary{cursor:pointer}
+#paper[aria-busy=true]{padding:22px;color:var(--fl-muted)}
+#fa-group,#file{max-width:155px;min-width:68px}
+@media(max-width:640px){#fa-group,#file{max-width:37%}nav{gap:3px;padding:5px 9px}nav button{padding:4px 6px}.push{display:none}}
+</style>
+<header><nav><button id="fa-choose">打开文件</button><select id="fa-group" aria-label="文件组"></select><select id="file" aria-label="工作文件"></select><span class="fl-seg-st"><button id="read">正文</button><button id="marks">修订</button><button id="split">对照</button><button id="bi">双语</button></span><span class="push"></span><button id="edit">全文编辑</button><button id="pending">待办批注</button><button id="out">导出</button><button id="undo">撤销</button><button id="redo">重做</button><button id="pin">存为版本</button><button id="hist">历史版本</button><button id="fa-toggle">审阅</button><button id="fa-archive">归档</button></nav>
+<nav id="versions" hidden>A<select id="a" aria-label="版本 A"></select><button id="swap">⇄</button>B<select id="b" aria-label="版本 B"></select><select id="filter" aria-label="筛选"><option>全部段落</option><option>仅变动</option><option>仅数值变化</option></select></nav><span id="msg">正在读取…</span></header><main><article><div class="chips" id="legend"></div><div id="paging" class="line"></div><div id="paper"></div><div id="draft" hidden><textarea id="editor"></textarea><div class="line"><button id="save" class="main">预览并保存</button><button id="cancel">取消</button>Ctrl + S</div></div></article>
+<aside><h3>审阅与修改</h3><div class="line"><input id="query" placeholder="查正文、图表、文献"><button id="find">查找</button></div><section><small id="who">点击正文段落或直接划选</small><div class="card" id="sel">尚未选取</div><div class="line"><button id="modify">编辑选段</button><button id="trans">校订译文</button><button id="link">定位源文</button></div></section><textarea id="request" placeholder="输入批注或给智能体的修改要求"></textarea><div class="line"><button id="note">保存批注</button><button id="analyze" class="main">多智能体分析</button></div><section id="jobs"></section><div class="line"><button id="setup">配置本机</button><button id="gloss">术语</button><button id="refs">文献核验</button></div><section id="choices"></section><details><summary id="fa-origin" class="label">文件位置</summary><div id="path" class="label"></div></details></aside></main>
+<dialog id="modal"><button id="dc">关闭</button><h3 id="dt"></h3><div id="db"></div></dialog>

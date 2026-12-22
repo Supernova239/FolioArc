@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+folioarc/scripts/vendor/LEDGER_SPEC.md whitespace=-blank-at-eol
