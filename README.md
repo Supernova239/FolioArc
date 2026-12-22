@@ -1,12 +1,12 @@
-# FolioArc · 研序
+# FolioArc
 
 在一张本地看板上阅读论文、关联批注、比较不同智能体的改写。每次采纳都由作者确认，改完可以撤销、重做或回到历史版本。
 
-[**下载 Windows x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64.zip)　·　[快速接入 MCP](docs/INTEGRATIONS.md)　·　[中文手册](folioarc/references/使用手册.md)　·　[English](README.en.md)
+[**下载 Windows x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64-r2.zip)　·　[快速接入 MCP](docs/INTEGRATIONS.md)　·　[中文手册](folioarc/references/使用手册.md)　·　[English](README.en.md)
 
 [第一次使用](#第一次使用) · [系统架构](#系统架构) · [从对话调用](#从对话调用) · [多文件审阅](#在同一页处理多种文件) · [项目目录](#项目目录) · [从源码运行](#从源码运行)
 
-![研序的左右对照视图。左边是原稿，右边是手动修订版，侧栏可提交批注。](docs/compare.png)
+![FolioArc 的左右对照视图。左边是原稿，右边是手动修订版，侧栏可提交批注。](docs/compare.png)
 
 ## 第一次使用
 
@@ -33,7 +33,7 @@
 
 启动器 → **接入智能体** → 选择客户端 → **选择项目并预览** → 确认。重启所选客户端后，可以直接用下面这句话打开文稿。
 
-> 用研序的 folioarc_open 打开 latex/main.tex。
+> 用 FolioArc 的 `folioarc_open` 打开 latex/main.tex。
 
 要把选文交给正在使用的对话，在看板的 AI 改稿请求中点「交给原对话」，将生成的指令粘贴到该对话。看板会收到候选，作者在预览后决定是否采纳。
 

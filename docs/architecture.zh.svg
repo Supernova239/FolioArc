@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840pt" height="384pt" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif">
-  <title id="title">研序的本地审阅架构</title>
+  <title id="title">FolioArc 的本地审阅架构</title>
   <desc id="desc">主稿和文件组共用本地看板。主稿选文可交给原对话或本机客户端，返回的候选由作者对照并确认采纳，随后保存主稿并记录历史。新文件组使用工作副本。</desc>
   <rect width="1120" height="512" rx="18" fill="#fff"/>
   <g id="source" transform="translate(24 24)">

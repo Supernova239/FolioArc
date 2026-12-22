@@ -55,7 +55,7 @@ def prepare(name,root,remove=False,home=None):
 def main():
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
-    window=tk.Tk(); window.title('研序 · 接入智能体')
+    window=tk.Tk(); window.title('FolioArc · 接入智能体')
     frame=ttk.Frame(window,padding=22);frame.pack()
     ttk.Label(frame,text="选择客户端，为调用范围指定项目目录").pack(anchor='w')
     name=ttk.Combobox(frame,values=list(locations(Path.home())),state='readonly',width=39)
@@ -66,11 +66,11 @@ def main():
         try:
             if folder:require(Path(folder).parent!=Path(folder),'请选择具体项目目录')
             path,preview,commit=prepare(name.get(),folder,remove)
-            if messagebox.askokcancel("仅变更研序配置",str(path)+'\n\n'+preview):
+            if messagebox.askokcancel("仅变更 FolioArc 配置",str(path)+'\n\n'+preview):
                 commit()
                 messagebox.showinfo("完成","重新启动所选客户端后刷新工具列表。")
         except Exception as e:messagebox.showerror("操作未完成",str(e))
     ttk.Button(frame,text="选择项目并预览",command=lambda:apply(False)).pack(fill='x')
-    ttk.Button(frame,text="移除研序接入",command=lambda:apply(True)).pack(fill='x',pady=6)
+    ttk.Button(frame,text="移除 FolioArc 接入",command=lambda:apply(True)).pack(fill='x',pady=6)
     window.mainloop()
 if __name__=='__main__':main()

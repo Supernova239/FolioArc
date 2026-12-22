@@ -1,4 +1,4 @@
-# FolioArc · 研序
+# FolioArc
 
 ## v3.0.0
 

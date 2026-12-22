@@ -19,10 +19,10 @@ def main():
     if sys.argv[1:]:return open_files(sys.argv[1:])
     import tkinter as tk
     from tkinter import filedialog,messagebox
-    w=tk.Tk();w.title("FolioArc · 研序")
+    w=tk.Tk();w.title("FolioArc")
     w.configure(bg='#FAF9F6');w.resizable(False,False)
     box=tk.Frame(w,bg='#FAF9F6',padx=34,pady=26);box.pack()
-    tk.Label(box,text="FolioArc  ·  研序",font=('Georgia',22,'bold'),fg='#234E70',bg='#FAF9F6').pack(anchor='w')
+    tk.Label(box,text="FolioArc",font=('Georgia',22,'bold'),fg='#234E70',bg='#FAF9F6').pack(anchor='w')
     tk.Label(box,text="科研审阅   /   "+VERSION,fg='#63615B',bg='#FAF9F6').pack(anchor='w',pady=(0,18))
     def start(args):
         if args is None:return

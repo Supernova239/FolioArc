@@ -1,11 +1,11 @@
 ---
 name: folioarc
-description: "使用 FolioArc 研序打开单篇论文、Markdown、LaTeX、多文件或 Office 和 PDF 资料，阅读授权批注、比较候选与修改历史。只通过看板确认采纳。"
+description: "使用 FolioArc 打开单篇论文、Markdown、LaTeX、多文件或 Office 和 PDF 资料，阅读授权批注、比较候选与修改历史。只通过看板确认采纳。"
 ---
 
-# FolioArc · 研序
+# FolioArc
 
-用户要求用研序打开文稿、审阅多份资料、核对批注或比较两版时使用。先确认用户指定的入口和项目规则。当前目录指本文件所在的 folioarc 文件夹。
+用户要求用 FolioArc 打开文稿、审阅多份资料、核对批注或比较两版时使用。先确认用户指定的入口和项目规则。当前目录指本文件所在的 folioarc 文件夹。
 
 - 已连接 MCP 时用 `folioarc_open`，file 是授权项目下的相对路径。批注必须由用户明确指定。交接码仅限当前对话和核准任务，使用 `folioarc_read` 查看选文、要求、许可上下文，`folioarc_comments` 查看相应批注。独立审阅不得共享未获准的旧候选。
 - 无 MCP 时，优先用相邻 runtime 下的 Python 执行 `scripts/launcher.py`，把用户指定的绝对路径逐项作为参数。若无便携运行库，使用已安装依赖的 Python 3.12。Windows 亦可调用上一级的 `FolioArc.cmd`。单个主稿与多文件审阅都进入同一主看板。

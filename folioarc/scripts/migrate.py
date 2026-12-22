@@ -112,6 +112,6 @@ if __name__=='__main__':
         if args.source:
             try:
                 r=migrate(args.source)
-                messagebox.showinfo('研序',f"导入 {r['copied']} 组，已有 {r['same']} 组，跳过冲突 {len(r['conflicts'])} 组。\n{r['browser']}")
+                messagebox.showinfo('FolioArc',f"导入 {r['copied']} 组，已有 {r['same']} 组，跳过冲突 {len(r['conflicts'])} 组。\n{r['browser']}")
             except Exception as exc:messagebox.showerror('迁移未完成',str(exc))
     else:print(json.dumps(migrate(args.source),ensure_ascii=False))

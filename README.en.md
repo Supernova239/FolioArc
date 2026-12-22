@@ -1,8 +1,8 @@
-# FolioArc · 研序
+# FolioArc
 
 Read a manuscript, attach comments to passages and compare independent edits in one local review board. The author approves proposed changes and can revisit earlier versions.
 
-[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64.zip) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
+[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64-r2.zip) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
 
 [Start a review](#start-a-review) · [Architecture](#architecture) · [Connect a conversation](#connect-a-conversation) · [Supporting documents](#work-with-supporting-documents) · [Repository map](#repository-map) · [From source](#from-source)
 
