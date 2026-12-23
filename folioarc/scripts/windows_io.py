@@ -58,42 +58,8 @@ def process_alive(pid):
     finally:
         close(h)
 
-def _escape_vbs(s):
-    return str(s).replace('"','""')
-
-def _spawn_via_schtasks(args,cwd,log_path):
-    """Run detached outside any restricted parent Job Object via current-user one-shot task."""
-    import tempfile,uuid
-    task_name='SPVPlus_Detached_'+uuid.uuid4().hex[:10]
-    cmd_line=subprocess.list2cmdline([str(x) for x in args])
-    log_s=str(log_path) if log_path else ''
-    vbs_dir=Path(tempfile.gettempdir())
-    vbs=vbs_dir/(task_name+'.vbs')
-    runner_cmd=f'cmd.exe /c cd /d "{cwd}" && {cmd_line}'+(f' >> "{log_s}" 2>&1' if log_s else '')
-    vbs.write_text('Set sh = CreateObject("WScript.Shell")\r\n'
-                   f'sh.Run "{_escape_vbs(runner_cmd)}", 0, False\r\n',encoding='utf-16')
-    try:
-        subprocess.run(['schtasks','/create','/tn',task_name,'/tr',f'wscript.exe //B //Nologo "{vbs}"',
-                        '/sc','ONCE','/st','00:00','/f'],
-                       stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,
-                       creationflags=subprocess.CREATE_NO_WINDOW,timeout=15,check=True)
-        subprocess.run(['schtasks','/run','/tn',task_name],
-                       stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,
-                       creationflags=subprocess.CREATE_NO_WINDOW,timeout=15,check=True)
-    finally:
-        def _cleanup():
-            import time
-            time.sleep(4)
-            subprocess.run(['schtasks','/delete','/tn',task_name,'/f'],
-                           stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
-                           creationflags=subprocess.CREATE_NO_WINDOW,timeout=10)
-            try:vbs.unlink(missing_ok=True)
-            except OSError:pass
-        threading.Thread(target=_cleanup,daemon=True).start()
-    return None
-
 def spawn_detached(args,cwd,log_path=None):
-    """Spawn a windowless process completely detached from the caller's console/Job Object."""
+    """Detach the console, preserving the exact project binding even in restricted jobs."""
     DETACHED=0x00000008
     NEW_GROUP=0x00000200
     BREAKAWAY=0x01000000
@@ -107,8 +73,13 @@ def spawn_detached(args,cwd,log_path=None):
                 cmd,cwd=cwd_s,stdin=subprocess.DEVNULL,
                 stdout=out_f or subprocess.DEVNULL,stderr=out_f or subprocess.DEVNULL,
                 creationflags=DETACHED|NEW_GROUP|BREAKAWAY|NO_WINDOW,close_fds=True)
-        except OSError:
-            return _spawn_via_schtasks(cmd,cwd_s,log_path)
+        except PermissionError:
+            # A protected parent job can disallow breakaway. Stay in that job and
+            # inherit FOLIOARC_HOME and SPVPLUS_ID instead of starting a new login.
+            return subprocess.Popen(
+                cmd,cwd=cwd_s,stdin=subprocess.DEVNULL,
+                stdout=out_f or subprocess.DEVNULL,stderr=out_f or subprocess.DEVNULL,
+                creationflags=DETACHED|NEW_GROUP|NO_WINDOW,close_fds=True)
     finally:
         if out_f:out_f.close()
 
