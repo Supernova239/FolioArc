@@ -8,7 +8,7 @@ $unpack="$Folder.unpack"
 if (Test-Path -LiteralPath $unpack) { throw 'Use a new extraction folder.' }
 [IO.Compression.ZipFile]::ExtractToDirectory($zip.FullName, $unpack)
 $root=Get-ChildItem -LiteralPath $unpack -Directory
-if (@($root).Count -ne 1 -or $root.Name -notmatch '^FolioArc-[0-9.]+$') {throw 'Unexpected archive structure'}
+if (@($root).Count -ne 1 -or $root.Name -ne 'FolioArc') {throw 'Unexpected archive structure'}
 [IO.Directory]::Move($root.FullName,$Folder)
 $entry=Join-Path $Folder 'FolioArc.cmd'
 $orig=@{}
