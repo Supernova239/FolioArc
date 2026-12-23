@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>FolioArc</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('foliolab-theme');
+        if (!t || !/^(day|sepia|night)$/.test(t)) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+/* FOLIO_TOKENS */
+/* FOLIO_UI */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fl-bg);
+  color: var(--fl-ink);
+  font: 14px/1.55 var(--fl-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+.hub-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.hub-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 54px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  background: var(--fl-surface);
+  border-bottom: 1px solid var(--fl-border);
+}
+.hub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.hub-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--fl-accent);
+  color: var(--fl-accent-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--fl-shadow-xs);
+}
+.hub-logo svg { width: 17px; height: 17px; }
+.hub-brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.hub-brand-name {
+  font: 600 15px/1 var(--fl-font-ui);
+  letter-spacing: -0.015em;
+  color: var(--fl-ink);
+}
+.hub-brand-sub {
+  font: 400 12px/1 var(--fl-font-ui);
+  color: var(--fl-muted);
+  white-space: nowrap;
+}
+.hub-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--fl-radius-md);
+  background: var(--fl-subtle);
+  border: 1px solid var(--fl-border);
+}
+.hub-tab {
+  height: 28px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fl-muted);
+  font: 500 12.5px/1 var(--fl-font-ui);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.hub-tab:hover { color: var(--fl-ink); }
+.hub-tab[aria-selected="true"] {
+  background: var(--fl-surface);
+  color: var(--fl-ink);
+  font-weight: 600;
+  box-shadow: var(--fl-shadow-xs);
+}
+.hub-tab-count {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--fl-accent-soft);
+  color: var(--fl-accent);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+}
+.hub-tab-count:empty { display: none; }
+.hub-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.hub-icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--fl-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fl-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.hub-icon-btn:hover { background: var(--fl-subtle); color: var(--fl-ink); }
+.hub-icon-btn svg { width: 16px; height: 16px; stroke-width: 1.6; }
+
+.hub-main {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  flex: 1;
+}
+.hub-panel[hidden] { display: none !important; }
+
+.hub-hero {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.hub-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.hub-title {
+  margin: 0;
+  font: 600 20px/1.3 var(--fl-font-ui);
+  letter-spacing: -0.02em;
+  color: var(--fl-ink);
+}
+.hub-desc {
+  margin: 6px 0 0;
+  font: 400 13.5px/1.6 var(--fl-font-ui);
+  color: var(--fl-muted);
+}
+.hub-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hub-path-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fl-border);
+}
+.hub-path-row .fl-input { flex: 1; min-width: 0; }
+
+.hub-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.hub-mini-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.hub-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hub-mini-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.3 var(--fl-font-ui);
+  color: var(--fl-ink);
+}
+.hub-mini-title svg { width: 16px; height: 16px; color: var(--fl-accent); stroke-width: 1.65; }
+.hub-mini-desc {
+  margin: 0;
+  font: 400 12.5px/1.55 var(--fl-font-ui);
+  color: var(--fl-muted);
+}
+
+/* Connect Panel */
+.hub-section-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.hub-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hub-client-list {
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  overflow: hidden;
+  background: var(--fl-surface);
+}
+.hub-client-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.hub-client-row + .hub-client-row {
+  border-top: 1px solid var(--fl-border);
+}
+.hub-client-row:hover { background: var(--fl-canvas); }
+.hub-client-row.is-checked { background: var(--fl-accent-soft); }
+.hub-client-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hub-client-name {
+  font: 500 13.5px/1.3 var(--fl-font-ui);
+  color: var(--fl-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-client-sub {
+  font: 400 11.5px/1.35 var(--fl-font-mono);
+  color: var(--fl-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.hub-label {
+  font: 500 12.5px/1.3 var(--fl-font-ui);
+  color: var(--fl-ink-2);
+}
+.hub-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-field-row .fl-input { flex: 1; min-width: 0; font-family: var(--fl-font-mono); font-size: 12.5px; }
+.hub-recent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hub-chip {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--fl-border);
+  background: var(--fl-subtle);
+  color: var(--fl-ink-2);
+  font: 400 11.5px/1 var(--fl-font-ui);
+  cursor: pointer;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.hub-chip:hover {
+  border-color: var(--fl-accent);
+  color: var(--fl-accent);
+  background: var(--fl-accent-soft);
+}
+.hub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--fl-border);
+}
+.hub-bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.hub-result-box {
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  background: var(--fl-canvas);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hub-result-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 12.5px/1.5 var(--fl-font-ui);
+  color: var(--fl-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hub-result-item.is-err { color: var(--fl-destructive); }
+.hub-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--fl-radius-md);
+  border: 1px solid var(--fl-border);
+  background: var(--fl-canvas);
+  color: var(--fl-ink-2);
+  font: 400 12px/1.55 var(--fl-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hub-kv {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.hub-kv-label { font: 500 11.5px/1.3 var(--fl-font-ui); color: var(--fl-muted); }
+.hub-kv-val {
+  font: 400 12px/1.45 var(--fl-font-mono);
+  color: var(--fl-ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .hub-header {
+    height: auto;
+    padding: 10px 14px;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+  .hub-tabs { grid-column: 1 / -1; justify-self: start; }
+  .hub-main { padding: 18px 14px 28px; }
+  .hub-grid-2 { grid-template-columns: 1fr; }
+  .hub-hero, .hub-section-card { padding: 18px; }
+}
+  </style>
+</head>
+<body>
+  <div class="hub-shell">
+    <header class="hub-header">
+      <div class="hub-brand">
+        <div class="hub-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/>
+            <path d="M9 9h6M9 13h4"/>
+          </svg>
+        </div>
+        <div class="hub-brand-text">
+          <span class="hub-brand-name">FolioArc</span>
+          <span class="hub-brand-sub">本地论文审阅</span>
+        </div>
+      </div>
+
+      <nav class="hub-tabs" role="tablist" aria-label="工作台视图">
+        <button type="button" class="hub-tab" role="tab" data-tab="start" aria-selected="true">开始审阅</button>
+        <button type="button" class="hub-tab" role="tab" data-tab="connect" aria-selected="false">
+          接入智能体
+          <span class="hub-tab-count" id="hub-connected-cnt"></span>
+        </button>
+        <button type="button" class="hub-tab" role="tab" data-tab="tools" aria-selected="false">扩展与迁移</button>
+      </nav>
+
+      <div class="hub-actions-right">
+        <a class="hub-icon-btn" id="hub-manual-link" href="/manual" target="_blank" rel="noopener" title="离线操作指南" aria-label="离线操作指南">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </a>
+        <button type="button" class="hub-icon-btn" id="hub-theme-btn" title="切换主题（白天 / 护眼 / 夜晚）" aria-label="切换主题">
+          <svg id="hub-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <!-- Panel 1: Start -->
+      <section class="hub-panel" id="panel-start">
+        <div class="fl-card hub-hero">
+          <div class="hub-hero-head">
+            <div>
+              <h1 class="hub-title">在一张本地看板完成阅读、批注与改稿</h1>
+              <p class="hub-desc">支持 LaTeX、Markdown、Word、PDF、表格与图件。所有建议须经作者预览确认后写入。</p>
+            </div>
+            <span class="fl-badge fl-badge-info">本地运行</span>
+          </div>
+
+          <div class="hub-cta-row">
+            <button type="button" class="fl-btn fl-btn-primary fl-btn-lg" id="btn-open-files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              打开文件 · 可多选
+            </button>
+            <button type="button" class="fl-btn fl-btn-lg" id="btn-continue" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span id="btn-continue-label">继续上次审阅</span>
+            </button>
+            <button type="button" class="fl-btn fl-btn-secondary fl-btn-lg" id="btn-demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+              体验离线样稿
+            </button>
+          </div>
+
+          <div class="hub-path-row">
+            <input type="text" class="fl-input" id="quick-path" placeholder="或直接粘贴本机文稿路径，按 Enter 打开">
+            <button type="button" class="fl-btn" id="btn-open-path">打开路径</button>
+          </div>
+        </div>
+
+        <div class="hub-grid-2">
+          <div class="fl-card hub-mini-card">
+            <div>
+              <div class="hub-mini-head">
+                <span class="hub-mini-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                  接入智能体
+                </span>
+                <span class="fl-badge fl-badge-muted" id="mini-connect-badge">MCP + Skill</span>
+              </div>
+              <p class="hub-mini-desc" style="margin-top:8px">一键登记 Codex、Antigravity、Claude Code、Cursor 与 Gemini CLI，在原对话内收发选文与候选。</p>
+            </div>
+            <div>
+              <button type="button" class="fl-btn fl-btn-sm" id="btn-goto-connect">配置客户端接入</button>
+            </div>
+          </div>
+
+          <div class="fl-card hub-mini-card">
+            <div>
+              <div class="hub-mini-head">
+                <span class="hub-mini-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+                  扩展与项目迁移
+                </span>
+                <span class="fl-badge fl-badge-muted" id="mini-ext-badge">就绪</span>
+              </div>
+              <p class="hub-mini-desc" style="margin-top:8px">按需补齐文档解析与 OCR 扩展，或从旧版状态目录无损迁入历史版本与批注。</p>
+            </div>
+            <div>
+              <button type="button" class="fl-btn fl-btn-sm" id="btn-goto-tools">查看扩展与迁移</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Agent Connect -->
+      <section class="hub-panel" id="panel-connect" hidden>
+        <div class="fl-card hub-section-card">
+          <div class="hub-section-head">
+            <div>
+              <h2 class="hub-title" style="font-size:18px">接入智能体</h2>
+              <p class="hub-desc">勾选客户端共用下方授权项目，未勾选的客户端保持原配置。</p>
+            </div>
+            <span class="fl-badge fl-badge-outline">MCP + Skill</span>
+          </div>
+
+          <div class="hub-client-list" id="client-list" role="group" aria-label="智能体客户端列表"></div>
+
+          <div class="hub-field">
+            <label class="hub-label" for="connect-root">授权项目目录</label>
+            <div class="hub-field-row">
+              <input type="text" class="fl-input" id="connect-root" placeholder="选择论文根目录（例如含 latex/main.tex 的文件夹）">
+              <button type="button" class="fl-btn" id="btn-pick-root">选择目录</button>
+            </div>
+            <div class="hub-recent-chips" id="recent-chips"></div>
+          </div>
+
+          <div class="hub-bar">
+            <div class="hub-bar-group">
+              <button type="button" class="fl-btn" id="btn-probe">连接自检</button>
+              <button type="button" class="fl-btn fl-btn-destructive" id="btn-remove">移除接入</button>
+            </div>
+            <button type="button" class="fl-btn fl-btn-primary" id="btn-apply">接入 / 切换项目</button>
+          </div>
+
+          <div class="hub-result-box" id="connect-result" hidden></div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Extensions & Migration -->
+      <section class="hub-panel" id="panel-tools" hidden>
+        <div class="hub-grid-2" style="margin-top:0">
+          <div class="fl-card hub-section-card">
+            <div class="hub-section-head">
+              <div>
+                <h2 class="hub-title" style="font-size:16px">文档与 OCR 扩展</h2>
+                <p class="hub-desc">用于 Office 解析、PDF 渲染、公式转换与扫描件文字识别。</p>
+              </div>
+              <span class="fl-badge fl-badge-muted" id="ext-status-badge">检测中</span>
+            </div>
+            <div class="hub-desc" id="ext-detail" style="margin:0;font-size:12.5px"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:auto">
+              <button type="button" class="fl-btn fl-btn-primary" id="btn-install-ext">安装 / 补齐扩展</button>
+            </div>
+          </div>
+
+          <div class="fl-card hub-section-card">
+            <div class="hub-section-head">
+              <div>
+                <h2 class="hub-title" style="font-size:16px">导入旧版项目</h2>
+                <p class="hub-desc">从已停止的旧版状态目录无损复制批注、工作副本与版本历史，冲突项自动跳过。</p>
+              </div>
+              <span class="fl-badge fl-badge-outline">只读迁移</span>
+            </div>
+            <div class="hub-field-row">
+              <input type="text" class="fl-input" id="migrate-src" placeholder="旧版状态目录路径">
+              <button type="button" class="fl-btn" id="btn-pick-migrate">选择</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="fl-btn fl-btn-primary" id="btn-run-migrate">开始导入</button>
+            </div>
+            <div class="hub-result-box" id="migrate-result" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <dialog class="fl-dialog" id="confirm-dialog">
+    <div class="fl-dialog-head">
+      <h3 class="fl-dialog-title" id="confirm-title">确认更改</h3>
+      <button type="button" class="hub-icon-btn" id="confirm-x" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fl-dialog-body" id="confirm-body"></div>
+    <div class="fl-dialog-foot">
+      <button type="button" class="fl-btn" id="confirm-cancel">取消</button>
+      <button type="button" class="fl-btn fl-btn-primary" id="confirm-ok">确认写入</button>
+    </div>
+  </dialog>
+
+  <div class="fl-toast" id="hub-toast" hidden role="status"></div>
+
+  <script>
+  (function () {
+    const TOKEN = '__HUB_TOKEN__';
+    const INIT_TAB = '__HUB_TAB__';
+    const $ = id => document.getElementById(id);
+    let state = null;
+    let selectedClients = new Set();
+    let activePlan = null;
+    let toastTimer = null;
+
+    const THEME_ORDER = ['day', 'sepia', 'night'];
+    const THEME_ICONS = {
+      day: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+      sepia: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      night: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+    };
+
+    function syncThemeIcon() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'day';
+      $('hub-theme-icon').innerHTML = THEME_ICONS[cur] || THEME_ICONS.day;
+    }
+    syncThemeIcon();
+    $('hub-theme-btn').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'day';
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('foliolab-theme', next); } catch (e) {}
+      syncThemeIcon();
+    };
+
+    function toast(msg, err) {
+      const el = $('hub-toast');
+      el.textContent = msg;
+      el.className = 'fl-toast' + (err ? ' is-err' : '');
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, err ? 4800 : 3200);
+    }
+
+    async function api(path, body) {
+      const opts = body === undefined
+        ? { method: 'GET' }
+        : {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-FolioArc-Token': TOKEN },
+            body: JSON.stringify(body)
+          };
+      const res = await fetch(path, opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || '操作未完成');
+      return data;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.hub-tab').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === tab));
+      });
+      document.querySelectorAll('.hub-panel').forEach(p => {
+        p.hidden = p.id !== 'panel-' + tab;
+      });
+    }
+    document.querySelectorAll('.hub-tab').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+    $('btn-goto-connect').onclick = () => switchTab('connect');
+    $('btn-goto-tools').onclick = () => switchTab('tools');
+
+    function renderClients(keepSelection) {
+      const list = $('client-list');
+      list.replaceChildren();
+      if (!keepSelection) {
+        selectedClients = new Set(state.clients.filter(c => c.registered).map(c => c.name));
+      }
+      let regCount = 0;
+      for (const c of state.clients) {
+        if (c.registered) regCount++;
+        const row = document.createElement('label');
+        row.className = 'hub-client-row' + (selectedClients.has(c.name) ? ' is-checked' : '');
+
+        const cbWrap = document.createElement('span');
+        cbWrap.className = 'fl-checkbox';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = selectedClients.has(c.name);
+        cb.onchange = () => {
+          if (cb.checked) selectedClients.add(c.name);
+          else selectedClients.delete(c.name);
+          row.classList.toggle('is-checked', cb.checked);
+        };
+        const box = document.createElement('span');
+        box.className = 'fl-checkbox-box';
+        box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+        cbWrap.append(cb, box);
+
+        const meta = document.createElement('div');
+        meta.className = 'hub-client-meta';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'hub-client-name';
+        nameEl.textContent = c.name;
+        meta.append(nameEl);
+        const subParts = [];
+        if (c.project) subParts.push('当前项目：' + c.project);
+        if (c.exe) subParts.push(c.exe);
+        if (subParts.length) {
+          const sub = document.createElement('span');
+          sub.className = 'hub-client-sub';
+          sub.textContent = subParts.join(' · ');
+          meta.append(sub);
+        }
+
+        const badge = document.createElement('span');
+        if (c.status === 'registered') {
+          badge.className = 'fl-badge fl-badge-ok';
+          badge.innerHTML = '<span class="fl-badge-dot"></span>已接入';
+        } else if (c.status === 'detected') {
+          badge.className = 'fl-badge fl-badge-info';
+          badge.textContent = '已检测';
+        } else {
+          badge.className = 'fl-badge fl-badge-muted';
+          badge.textContent = '可勾选';
+        }
+
+        row.append(cbWrap, meta, badge);
+        list.append(row);
+      }
+      $('hub-connected-cnt').textContent = regCount ? String(regCount) : '';
+      $('mini-connect-badge').textContent = regCount ? `已接入 ${regCount} 项` : 'MCP + Skill';
+      $('mini-connect-badge').className = 'fl-badge ' + (regCount ? 'fl-badge-ok' : 'fl-badge-muted');
+    }
+
+    function renderState(next, keepSelection) {
+      state = next;
+      if (state.active) {
+        $('btn-continue').hidden = false;
+        $('btn-continue-label').textContent = '继续：' + state.active.name;
+      } else {
+        $('btn-continue').hidden = true;
+      }
+      $('hub-manual-link').hidden = !state.manual;
+
+      renderClients(keepSelection);
+
+      if (!$('connect-root').value && state.recent && state.recent.length) {
+        $('connect-root').value = state.recent[0];
+      }
+      const chips = $('recent-chips');
+      chips.replaceChildren();
+      for (const p of (state.recent || []).slice(0, 5)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hub-chip';
+        b.title = p;
+        b.textContent = p.split(/[\\/]/).filter(Boolean).pop() || p;
+        b.onclick = () => { $('connect-root').value = p; };
+        chips.append(b);
+      }
+
+      const ext = state.extensions || {};
+      const badge = $('ext-status-badge');
+      const mini = $('mini-ext-badge');
+      if (ext.ready && ext.ocr) {
+        badge.className = 'fl-badge fl-badge-ok';
+        badge.textContent = '全部就绪';
+        mini.className = 'fl-badge fl-badge-ok';
+        mini.textContent = '全部就绪';
+        $('ext-detail').textContent = '核心文档解析与 OCR 扩展均已可用。';
+      } else if (ext.ready) {
+        badge.className = 'fl-badge fl-badge-info';
+        badge.textContent = '核心就绪';
+        mini.className = 'fl-badge fl-badge-info';
+        mini.textContent = '核心就绪';
+        $('ext-detail').textContent = 'Word、PDF、公式与图表核心组件已就绪；如需扫描件 OCR 可联网补齐。';
+      } else {
+        badge.className = 'fl-badge fl-badge-muted';
+        badge.textContent = `${ext.present || 0}/${ext.total || 7}`;
+        mini.className = 'fl-badge fl-badge-muted';
+        mini.textContent = '按需安装';
+        $('ext-detail').textContent = '纯文本审阅无需安装。处理 Office、PDF 或扫描件时可联网安装扩展依赖。';
+      }
+    }
+
+    async function launch(payload, btn) {
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      try {
+        toast('正在打开看板…');
+        const res = await api('/api/hub/open', payload);
+        window.location.href = res.url;
+      } catch (e) {
+        toast(e.message, true);
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    $('btn-open-files').onclick = async () => {
+      const btn = $('btn-open-files');
+      btn.disabled = true;
+      try {
+        const picked = await api('/api/hub/pick-files', {});
+        if (!picked.files || !picked.files.length) { btn.disabled = false; return; }
+        await launch({ action: 'files', files: picked.files }, btn);
+      } catch (e) {
+        toast(e.message, true);
+        btn.disabled = false;
+      }
+    };
+    $('btn-continue').onclick = () => launch({ action: 'continue' }, $('btn-continue'));
+    $('btn-demo').onclick = () => launch({ action: 'demo' }, $('btn-demo'));
+    const openQuickPath = () => {
+      const v = $('quick-path').value.trim().replace(/^["']|["']$/g, '');
+      if (!v) return toast('请先输入文稿路径', true);
+      launch({ action: 'files', files: [v] }, $('btn-open-path'));
+    };
+    $('btn-open-path').onclick = openQuickPath;
+    $('quick-path').onkeydown = e => { if (e.key === 'Enter') openQuickPath(); };
+
+    $('btn-pick-root').onclick = async () => {
+      try {
+        const res = await api('/api/hub/pick-dir', { title: '仅授权此项目内的文件', initial: $('connect-root').value.trim() });
+        if (res.dir) $('connect-root').value = res.dir;
+      } catch (e) { toast(e.message, true); }
+    };
+
+    function showResults(items, note) {
+      const box = $('connect-result');
+      box.replaceChildren();
+      for (const item of items) {
+        const div = document.createElement('div');
+        div.className = 'hub-result-item' + (item.ok ? '' : ' is-err');
+        div.textContent = (item.ok ? '✓ ' : '✕ ') + item.detail;
+        box.append(div);
+      }
+      if (note) {
+        const p = document.createElement('div');
+        p.className = 'hub-desc';
+        p.style.margin = '2px 0 0';
+        p.style.fontSize = '12px';
+        p.textContent = note;
+        box.append(p);
+      }
+      box.hidden = false;
+    }
+
+    async function previewConnect(remove) {
+      const names = [...selectedClients];
+      if (!names.length) return toast('请先勾选至少一个客户端', true);
+      let root = $('connect-root').value.trim();
+      if (!remove && !root) {
+        try {
+          const picked = await api('/api/hub/pick-dir', { title: '仅授权此项目内的文件' });
+          if (!picked.dir) return;
+          root = picked.dir;
+          $('connect-root').value = root;
+        } catch (e) { return toast(e.message, true); }
+      }
+      try {
+        const plan = await api('/api/hub/connect/plan', { names, root, remove });
+        activePlan = plan;
+        $('confirm-title').textContent = remove ? '确认移除接入' : '确认接入或切换项目';
+        $('confirm-ok').textContent = remove ? '确认移除' : '确认写入';
+        $('confirm-ok').className = 'fl-btn ' + (remove ? 'fl-btn-destructive' : 'fl-btn-primary');
+        const body = $('confirm-body');
+        body.replaceChildren();
+        if (!remove) {
+          const kv = document.createElement('div');
+          kv.className = 'hub-kv';
+          kv.innerHTML =
+            '<div class="hub-kv-label">授权项目目录</div><div class="hub-kv-val" id="kv-root"></div>' +
+            '<div class="hub-kv-label" style="margin-top:6px">本地桥接程序</div><div class="hub-kv-val" id="kv-bridge"></div>';
+          kv.querySelector('#kv-root').textContent = plan.root;
+          kv.querySelector('#kv-bridge').textContent = plan.executable + '\n' + plan.bridge;
+          body.append(kv);
+        }
+        const pre = document.createElement('pre');
+        pre.className = 'hub-pre';
+        pre.textContent = plan.summary;
+        body.append(pre);
+        $('confirm-dialog').showModal();
+      } catch (e) {
+        toast(e.message, true);
+      }
+    }
+
+    $('btn-apply').onclick = () => previewConnect(false);
+    $('btn-remove').onclick = () => previewConnect(true);
+    $('confirm-cancel').onclick = () => $('confirm-dialog').close();
+    $('confirm-x').onclick = () => $('confirm-dialog').close();
+    $('confirm-ok').onclick = async () => {
+      if (!activePlan) return;
+      const btn = $('confirm-ok');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/hub/connect/commit', { plan: activePlan.plan });
+        $('confirm-dialog').close();
+        renderState(res.state, true);
+        if (res.remove) {
+          showResults([{ ok: true, detail: '已移除所选连接，项目文件、历史与用户自管 Skill 均已保留。' }]);
+          toast('已移除所选接入');
+        } else {
+          showResults(res.results || [], '首次接入或移动应用目录后请重启对应客户端；仅切换项目时下次调用即时生效。');
+          toast('接入配置已保存');
+        }
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $('btn-probe').onclick = async () => {
+      const names = [...selectedClients];
+      if (!names.length) return toast('请先勾选需要自检的客户端', true);
+      const btn = $('btn-probe');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/hub/connect/probe', { names });
+        renderState(res.state, true);
+        showResults(res.results || []);
+        toast('自检完成');
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $('btn-install-ext').onclick = async () => {
+      const btn = $('btn-install-ext');
+      btn.disabled = true;
+      btn.textContent = '正在安装扩展…';
+      try {
+        const res = await api('/api/hub/extensions/install', {});
+        renderState(res.state, true);
+        toast('扩展依赖已安装完成');
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '安装 / 补齐扩展';
+      }
+    };
+
+    $('btn-pick-migrate').onclick = async () => {
+      try {
+        const res = await api('/api/hub/pick-dir', { title: '选择已停止的旧版状态目录' });
+        if (res.dir) $('migrate-src').value = res.dir;
+      } catch (e) { toast(e.message, true); }
+    };
+
+    $('btn-run-migrate').onclick = async () => {
+      const src = $('migrate-src').value.trim();
+      if (!src) return toast('请先选择旧版状态目录', true);
+      const btn = $('btn-run-migrate');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/hub/migrate', { source: src });
+        renderState(res.state, true);
+        const r = res.report;
+        const box = $('migrate-result');
+        box.textContent = `导入 ${r.copied} 组，已有 ${r.same} 组，跳过冲突 ${r.conflicts.length} 组。${r.browser}`;
+        box.hidden = false;
+        toast('旧版项目导入完成');
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    switchTab(INIT_TAB);
+    api('/api/hub/state').then(s => renderState(s, false)).catch(e => toast(e.message, true));
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" role="img" aria-labelledby="title desc" xml:lang="zh" text-anchor="middle" font-family="'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">
+  <title id="title">选文交给原对话后的 MCP 调用时序</title>
+  <desc id="desc">作者从看板复制交接指令并发给原对话。原对话通过 MCP 凭交接码读取授权选文并提交候选，作者在看板预览对照并确认采纳后更新主稿与版本历史。</desc>
+  <defs>
+    <filter id="sh" x="-6%" y="-6%" width="112%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5 1 8.5z" fill="#6FA8D6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="580" rx="20" fill="#111215" stroke="#272A33" stroke-width="1.25"/>
+  <rect x="28" y="252" width="1064" height="190" rx="14" fill="#171C24" stroke="#2C313C" stroke-width="1"/>
+  <text x="46" y="274" text-anchor="start" font-size="11.5" font-weight="600" letter-spacing="0.06em" fill="#8E939E">MCP STDIO · 单轮交接码授权域</text>
+
+  <!-- Lifelines -->
+  <g stroke="#475569" stroke-width="1.4" stroke-dasharray="4 5">
+    <path d="M132 82V556"/><path d="M418 82V556"/><path d="M704 82V556"/><path d="M988 82V556"/>
+  </g>
+  <g fill="#475569">
+    <circle cx="132" cy="556" r="3.5"/><circle cx="418" cy="556" r="3.5"/><circle cx="704" cy="556" r="3.5"/><circle cx="988" cy="556" r="3.5"/>
+  </g>
+
+  <!-- Actors -->
+  <g filter="url(#sh)">
+    <rect x="44" y="26" width="176" height="52" rx="12" fill="#1A1D23" stroke="#2C313C" stroke-width="1.25"/>
+    <text x="132" y="58" font-size="17" font-weight="650" fill="#ECEAE4">作者</text>
+
+    <rect x="330" y="26" width="176" height="52" rx="12" fill="#6FA8D6"/>
+    <text x="418" y="58" font-size="17" font-weight="650" fill="#0E141B">本地审阅看板</text>
+
+    <rect x="616" y="26" width="176" height="52" rx="12" fill="#1A1D23" stroke="#2C313C" stroke-width="1.25"/>
+    <text x="704" y="58" font-size="17" font-weight="650" fill="#ECEAE4">MCP 服务</text>
+
+    <rect x="900" y="26" width="176" height="52" rx="12" fill="#1A1D23" stroke="#2C313C" stroke-width="1.25"/>
+    <text x="988" y="58" font-size="17" font-weight="650" fill="#ECEAE4">原对话智能体</text>
+  </g>
+
+  <!-- Step 1 -->
+  <text x="275" y="118" font-size="15" font-weight="500" fill="#ECEAE4">1. 划选正文并确认上下文</text>
+  <path d="M132 130H411" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <text x="275" y="168" font-size="15" font-weight="500" fill="#C6C4BC">2. 生成本轮交接指令</text>
+  <path d="M418 180H139" stroke="#6FA8D6" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="380" y="200" width="360" height="26" rx="6" fill="#111215"/>
+  <text x="560" y="218" font-size="15" font-weight="500" fill="#ECEAE4">3. 粘贴指令至原对话（交接码 30 分钟有效）</text>
+  <path d="M132 232H981" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <text x="846" y="302" font-size="15" font-weight="650" fill="#6FA8D6">folioarc_read(ticket)</text>
+  <path d="M988 314H711" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="561" y="302" font-size="15" font-weight="500" fill="#ECEAE4">校验交接码与轮次</text>
+  <path d="M704 314H425" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 5 -->
+  <text x="561" y="356" font-size="14.5" font-weight="500" fill="#C6C4BC">返回获准选文与要求</text>
+  <path d="M418 368H697" stroke="#6FA8D6" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="846" y="356" font-size="14.5" font-weight="500" fill="#C6C4BC">送达授权材料</text>
+  <path d="M704 368H981" stroke="#6FA8D6" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+
+  <!-- Step 6 -->
+  <text x="846" y="410" font-size="15" font-weight="650" fill="#6FA8D6">folioarc_submit(options)</text>
+  <path d="M988 422H711" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="561" y="410" font-size="15" font-weight="500" fill="#ECEAE4">写入本轮候选列表</text>
+  <path d="M704 422H425" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 7 -->
+  <text x="275" y="476" font-size="15" font-weight="500" fill="#C6C4BC">4. 展示原文与候选差异</text>
+  <path d="M418 488H139" stroke="#6FA8D6" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+
+  <!-- Step 8 -->
+  <text x="275" y="528" font-size="15" font-weight="600" fill="#ECEAE4">5. 作者确认采纳</text>
+  <path d="M132 540H411" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Commit box -->
+  <g filter="url(#sh)">
+    <rect x="478" y="482" width="234" height="68" rx="12" fill="#152F23" stroke="#76DCA7" stroke-width="1.25"/>
+    <text x="595" y="512" font-size="15.5" font-weight="650" fill="#76DCA7">备份并更新主稿</text>
+    <text x="595" y="534" font-size="12.5" font-weight="500" fill="#76DCA7" opacity="0.85">同步记入可逆版本历史</text>
+  </g>
+  <path d="M418 540H450V516H471" fill="none" stroke="#6FA8D6" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

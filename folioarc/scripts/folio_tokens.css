@@ -1,39 +1,52 @@
-/* FolioLab (研稿台) 2.5.0 — Shared Design Tokens (Day / Sepia / Night) */
+/* FolioArc — Shared Design Tokens (Editorial Stone × shadcn/ui New York, Day / Sepia / Night) */
 :root,
 [data-theme="day"] {
-  --fl-bg: #F4F3EF;
+  --fl-bg: #F5F4F0;
   --fl-canvas: #FAF9F6;
   --fl-surface: #FFFFFF;
-  --fl-subtle: #EEEDE8;
+  --fl-card: #FFFFFF;
+  --fl-popover: #FFFFFF;
+  --fl-subtle: #F0EFEA;
   --fl-hover: #EAE8E1;
-  --fl-ink: #1C1B19;
-  --fl-ink-2: #3A3834;
-  --fl-muted: #63615B;
-  --fl-border: #E4E2DC;
-  --fl-border-strong: #CECBC2;
-  --fl-accent: #234E70;
-  --fl-accent-hover: #1A3D58;
-  --fl-accent-soft: #EBF1F6;
+  --fl-ink: #18181B;
+  --fl-ink-2: #3F3F46;
+  --fl-muted: #71717A;
+  --fl-border: #E5E4DF;
+  --fl-border-strong: #D4D2CA;
+  --fl-accent: #1F4E73;
+  --fl-accent-hover: #173C5A;
+  --fl-accent-soft: #EBF2F7;
   --fl-accent-ink: #FFFFFF;
-  --fl-ins-bg: #DFF2E8;
-  --fl-ins-ink: #0F5132;
-  --fl-del-bg: #FAE4E1;
-  --fl-del-ink: #8A271E;
-  --fl-warn-bg: #FBF1DE;
-  --fl-warn-ink: #7C4808;
-  --fl-ok-dot: #2A7B52;
-  --fl-shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
-  --fl-shadow-md: 0 10px 30px rgba(28, 27, 25, 0.12);
-  --fl-backdrop: rgba(24, 24, 22, 0.36);
-  --fl-pill-bg: #1E1F22;
-  --fl-pill-ink: #F7F6F2;
+  --fl-ring: rgba(31, 78, 115, 0.24);
+  --fl-destructive: #B42318;
+  --fl-destructive-soft: #FEF2F2;
+  --fl-ins-bg: #DCFCE7;
+  --fl-ins-ink: #14532D;
+  --fl-del-bg: #FEE2E2;
+  --fl-del-ink: #991B1B;
+  --fl-warn-bg: #FEF3C7;
+  --fl-warn-ink: #78350F;
+  --fl-ok-dot: #16A34A;
+  --fl-badge-ok-bg: #E8F5EE;
+  --fl-badge-ok-ink: #166534;
+  --fl-badge-info-bg: #EBF2F7;
+  --fl-badge-info-ink: #1F4E73;
+  --fl-badge-muted-bg: #F0EFEA;
+  --fl-badge-muted-ink: #63625C;
+  --fl-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --fl-shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px -1px rgba(24, 24, 27, 0.04);
+  --fl-shadow-md: 0 10px 28px -4px rgba(24, 24, 27, 0.10), 0 4px 10px -4px rgba(24, 24, 27, 0.05);
+  --fl-shadow-lg: 0 20px 44px -8px rgba(24, 24, 27, 0.14), 0 8px 18px -6px rgba(24, 24, 27, 0.06);
+  --fl-backdrop: rgba(24, 24, 27, 0.38);
+  --fl-pill-bg: #18181B;
+  --fl-pill-ink: #FAFAFA;
   --fl-fig-frame: transparent;
   --fl-fig-pad: 0px;
   --fl-fig-filter: none;
-  --fl-anchor-bg: #FAF2DC;
-  --fl-anchor-bar: #B4832C;
-  --fl-scroll-thumb: #D1CEC6;
-  --fl-scroll-thumb-hover: #B5B1A7;
+  --fl-anchor-bg: #FEF3C7;
+  --fl-anchor-bar: #B45309;
+  --fl-scroll-thumb: #D4D2CA;
+  --fl-scroll-thumb-hover: #B8B5AA;
   color-scheme: light;
 }
 
@@ -41,28 +54,41 @@
   --fl-bg: #EFE8D8;
   --fl-canvas: #F7F1E3;
   --fl-surface: #FBF7EC;
-  --fl-subtle: #E8DFCC;
-  --fl-hover: #E2D8C3;
-  --fl-ink: #2B241A;
-  --fl-ink-2: #44392B;
-  --fl-muted: #6F6351;
-  --fl-border: #DDD3BE;
-  --fl-border-strong: #C7BA9F;
-  --fl-accent: #254F6B;
-  --fl-accent-hover: #1B3D54;
-  --fl-accent-soft: #E3ECF0;
+  --fl-card: #FCF9F0;
+  --fl-popover: #FCF9F0;
+  --fl-subtle: #EAE1CE;
+  --fl-hover: #E3D8C2;
+  --fl-ink: #292218;
+  --fl-ink-2: #463B2C;
+  --fl-muted: #70624F;
+  --fl-border: #DFD5BF;
+  --fl-border-strong: #C9BBA0;
+  --fl-accent: #224E6C;
+  --fl-accent-hover: #193B52;
+  --fl-accent-soft: #E3ECF1;
   --fl-accent-ink: #FFFFFF;
+  --fl-ring: rgba(34, 78, 108, 0.24);
+  --fl-destructive: #A6261C;
+  --fl-destructive-soft: #F7E1DB;
   --fl-ins-bg: #DCEBD9;
   --fl-ins-ink: #1D4F2B;
   --fl-del-bg: #F4DDD4;
   --fl-del-ink: #85291E;
   --fl-warn-bg: #F5E6C8;
   --fl-warn-ink: #744206;
-  --fl-ok-dot: #2E7850;
-  --fl-shadow-sm: 0 1px 2px rgba(43, 36, 26, 0.07);
-  --fl-shadow-md: 0 10px 30px rgba(43, 36, 26, 0.14);
-  --fl-backdrop: rgba(43, 36, 26, 0.38);
-  --fl-pill-bg: #2B241A;
+  --fl-ok-dot: #2E7D52;
+  --fl-badge-ok-bg: #E0EEDF;
+  --fl-badge-ok-ink: #1F5731;
+  --fl-badge-info-bg: #E3ECF1;
+  --fl-badge-info-ink: #224E6C;
+  --fl-badge-muted-bg: #EAE1CE;
+  --fl-badge-muted-ink: #685B48;
+  --fl-shadow-xs: 0 1px 2px rgba(41, 34, 24, 0.05);
+  --fl-shadow-sm: 0 1px 3px rgba(41, 34, 24, 0.07), 0 1px 2px -1px rgba(41, 34, 24, 0.05);
+  --fl-shadow-md: 0 10px 28px -4px rgba(41, 34, 24, 0.12), 0 4px 10px -4px rgba(41, 34, 24, 0.06);
+  --fl-shadow-lg: 0 20px 44px -8px rgba(41, 34, 24, 0.16), 0 8px 18px -6px rgba(41, 34, 24, 0.08);
+  --fl-backdrop: rgba(41, 34, 24, 0.40);
+  --fl-pill-bg: #292218;
   --fl-pill-ink: #FBF7EC;
   --fl-fig-frame: #FBF7EC;
   --fl-fig-pad: 6px;
@@ -75,33 +101,46 @@
 }
 
 [data-theme="night"] {
-  --fl-bg: #121316;
-  --fl-canvas: #181A1E;
-  --fl-surface: #202328;
-  --fl-subtle: #262A31;
-  --fl-hover: #2C313A;
-  --fl-ink: #E6E4DE;
+  --fl-bg: #111215;
+  --fl-canvas: #16181C;
+  --fl-surface: #1C1F24;
+  --fl-card: #1F2228;
+  --fl-popover: #22262D;
+  --fl-subtle: #252932;
+  --fl-hover: #2C313B;
+  --fl-ink: #ECEAE4;
   --fl-ink-2: #C9C6BE;
-  --fl-muted: #9A9890;
-  --fl-border: #2D3139;
-  --fl-border-strong: #3D434E;
-  --fl-accent: #6DA6D4;
-  --fl-accent-hover: #86B7DF;
-  --fl-accent-soft: #1F2F3F;
-  --fl-accent-ink: #10151C;
-  --fl-ins-bg: #173427;
+  --fl-muted: #94979F;
+  --fl-border: #2C303A;
+  --fl-border-strong: #3C424F;
+  --fl-accent: #6FA8D6;
+  --fl-accent-hover: #89BCE3;
+  --fl-accent-soft: #1D2E3E;
+  --fl-accent-ink: #0E141B;
+  --fl-ring: rgba(111, 168, 214, 0.30);
+  --fl-destructive: #F07A74;
+  --fl-destructive-soft: #3B1F22;
+  --fl-ins-bg: #163326;
   --fl-ins-ink: #7EE0AE;
-  --fl-del-bg: #3B1E20;
-  --fl-del-ink: #F39A94;
+  --fl-del-bg: #3A1D20;
+  --fl-del-ink: #F49C96;
   --fl-warn-bg: #352A18;
   --fl-warn-ink: #EAC073;
-  --fl-ok-dot: #58B986;
-  --fl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --fl-shadow-md: 0 14px 38px rgba(0, 0, 0, 0.55);
-  --fl-backdrop: rgba(0, 0, 0, 0.62);
-  --fl-pill-bg: #E6E4DE;
-  --fl-pill-ink: #16171A;
-  /* Scientific figures: NEVER invert(). Use low-glare neutral paper mat + subtle attenuation. */
+  --fl-ok-dot: #4ADE80;
+  --fl-badge-ok-bg: #163024;
+  --fl-badge-ok-ink: #76DCA7;
+  --fl-badge-info-bg: #1D2E3E;
+  --fl-badge-info-ink: #88BCE5;
+  --fl-badge-muted-bg: #252932;
+  --fl-badge-muted-ink: #9BA0AA;
+  --fl-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --fl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px -1px rgba(0, 0, 0, 0.24);
+  --fl-shadow-md: 0 12px 32px -4px rgba(0, 0, 0, 0.50), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
+  --fl-shadow-lg: 0 22px 48px -8px rgba(0, 0, 0, 0.62);
+  --fl-backdrop: rgba(0, 0, 0, 0.64);
+  --fl-pill-bg: #ECEAE4;
+  --fl-pill-ink: #14161A;
+  /* Scientific figures stay color-accurate in dark mode on a calm neutral paper mat. */
   --fl-fig-frame: #EEEDE8;
   --fl-fig-pad: 10px;
   --fl-fig-filter: brightness(0.92) contrast(1.02);
@@ -113,16 +152,21 @@
 }
 
 :root {
-  --fl-font-ui: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fl-font-ui: "Inter", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
   --fl-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", SimSun, serif;
-  --fl-font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
-  --fl-font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --fl-font-sans: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --fl-font-mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --fl-radius-xs: 4px;
   --fl-radius-sm: 6px;
-  --fl-radius-md: 10px;
+  --fl-radius-md: 8px;
+  --fl-radius-lg: 12px;
+  --fl-ctrl-sm: 28px;
+  --fl-ctrl-md: 34px;
+  --fl-ctrl-lg: 38px;
   --fl-rail-w: 48px;
-  --fl-topbar-h: 46px;
-  --fl-toc-w: 232px;
-  --fl-drawer-w: 368px;
+  --fl-topbar-h: 48px;
+  --fl-toc-w: 236px;
+  --fl-drawer-w: 372px;
   --fl-measure: 760px;
   --fl-body-fs: 17px;
   --fl-body-lh: 1.88;
@@ -134,7 +178,6 @@
 [data-density="airy"] { --fl-body-lh: 2.04; }
 [data-measure="wide"] { --fl-measure: 920px; }
 
-/* Global accessible focus ring & subtle scrollbars */
 :focus-visible {
   outline: 2px solid var(--fl-accent);
   outline-offset: 2px;
@@ -151,5 +194,5 @@
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--fl-scroll-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--fl-scroll-thumb); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--fl-scroll-thumb-hover); }

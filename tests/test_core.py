@@ -257,5 +257,50 @@ class TestBoard(unittest.TestCase):
         self.assertEqual(p.read_bytes(),b'second')
         self.assertEqual(copy.read_bytes(),b'first')
 
+    def test_web_hub_state_and_connect(self):
+        import threading, urllib.request, urllib.error, hub
+        home=self.base/'hub-user'
+        home.mkdir()
+        srv=hub.create_server(initial_tab='connect',home=home)
+        th=threading.Thread(target=srv.serve_forever,daemon=True)
+        th.start()
+        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:
+            with opener.open(srv.hub_url,timeout=10) as r:
+                html=r.read().decode('utf-8')
+            self.assertIn('FolioArc',html)
+            self.assertIn('接入智能体',html)
+            self.assertNotRegex(html,r'v?3\.[0-9]+\.[0-9]+')
+            with opener.open(srv.hub_url+'api/hub/state',timeout=10) as r:
+                st=json.load(r)
+            self.assertEqual(len(st['clients']),5)
+            def post(path,payload,token=srv.hub_token):
+                req=urllib.request.Request(
+                    srv.hub_url+path,json.dumps(payload).encode('utf-8'),
+                    {'Content-Type':'application/json','X-FolioArc-Token':token,'Origin':srv.hub_url[:-1]}
+                )
+                with opener.open(req,timeout=20) as r:
+                    return json.load(r)
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                post('api/hub/connect/plan',{'names':['Codex'],'root':str(self.folder)},token='bad')
+            self.assertEqual(ctx.exception.code,403)
+            planned=post('api/hub/connect/plan',{'names':['Codex'],'root':str(self.folder)})
+            committed=post('api/hub/connect/commit',{'plan':planned['plan']})
+            self.assertTrue(committed['results'][0]['ok'])
+            self.assertIn('MCP 已就绪',committed['results'][0]['detail'])
+            self.assertNotRegex(committed['results'][0]['detail'],r'v?3\.[0-9]+\.[0-9]+')
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_tokens_no_invert_and_versionless_ui(self):
+        import re
+        tokens=(ROOT/'folioarc/scripts/folio_tokens.css').read_text('utf-8')
+        stripped=re.sub(r'/\*.*?\*/','',tokens,flags=re.S)
+        self.assertNotIn('invert(',stripped)
+        for rel in ('README.md','README.en.md','docs/LINUX.md','folioarc/scripts/hub.html','folioarc/scripts/folio_workbench.html','folioarc/references/使用手册.html'):
+            body=(ROOT/rel).read_text('utf-8')
+            self.assertNotRegex(body,r'(?:v3\.[0-9]+\.[0-9]+|FolioArc-3\.|(?<!Pandoc )3\.[0-9]+\.0)',msg=rel)
+
 
 if __name__=='__main__':unittest.main()

@@ -1,81 +1,161 @@
+<div align="center">
+
 # FolioArc
 
-Read a manuscript, attach comments to passages and compare independent edits in one local review board. The author approves proposed changes and can revisit earlier versions.
+**Local-First Academic Manuscript Review & Multi-Agent Editing Workbench**
 
-[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.3.0/FolioArc-3.3.0-windows-x64.zip) · [**Linux x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.3.0/FolioArc-3.3.0-linux-x64.tar.gz) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
+Read manuscripts, anchor comments, compare independent AI revisions, and navigate version history in one unified local workspace.<br/>
+Every edit passes through explicit author preview and approval—with full undo, redo, and branch recovery.
 
-[Start a review](#start-a-review) · [Architecture](#architecture) · [Connect a conversation](#connect-a-conversation) · [Supporting documents](#work-with-supporting-documents) · [Repository map](#repository-map) · [From source](#from-source)
+<p>
+  <a href="https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-windows-x64.zip"><strong>Download Windows x64</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-linux-x64.tar.gz"><strong>Download Linux x64</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/INTEGRATIONS.md">MCP Quick Start</a>
+  &nbsp;·&nbsp;
+  <a href="README.md">中文文档</a>
+</p>
 
-![Two revisions of a synthetic manuscript in FolioArc](docs/compare.png)
+<p>
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x64-1F4E73?style=flat-square">
+  <img alt="Offline Ready" src="https://img.shields.io/badge/Install-Offline%20Ready-2E7D52?style=flat-square">
+  <img alt="MCP" src="https://img.shields.io/badge/Protocol-MCP%20%2B%20Skill-3F3F46?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-71717A?style=flat-square">
+</p>
 
-### Start a review
+</div>
 
-1. On Windows x64, extract the ZIP to a writable folder and double-click `FolioArc.cmd`. Both x64 release packages include a verified Python 3.12 runtime and pinned dependencies for a fully offline first launch. Keep the `offline/` folder. Model clients, accounts, Office, OCR extensions and full TeX toolchains are optional and separate. On Linux x64, follow the [Linux quick start](#linux-quick-start). Open the built-in example for offline review. The interface is in Chinese.
-2. Select text, write a comment or link related passages. Use the pending list to review multiple comments.
-3. Review the selected context and choose your configured agents. Compare alternatives as they arrive. You can accept an early result and keep later proposals for reference.
-4. Approve the preview to write an edit. Use Ctrl+Z to undo, Ctrl+Y to redo and **存为版本** to keep a milestone.
+![FolioArc review workbench showing manuscript typesetting, outline, annotations, and unified right drawer](docs/hero.png)
 
-### Linux quick start
+> Note: The application interface is in Chinese.
 
-Ubuntu 20.04, 22.04 and 24.04 x86-64 use the same offline archive. Download the Linux x64 asset and run these commands from a writable directory.
+---
+
+## Highlights
+
+| Capability | Details |
+| --- | --- |
+| **Local-First & Approval Gate** | Manuscripts and comments stay local. Agents and MCP tools only submit proposals; nothing touches disk until you preview the diff and approve. |
+| **Dual AI Workflows** | Hand off a passage back to your **existing chat via MCP** (30-minute scoped ticket) or **dispatch in parallel** to local CLI clients and compare options side by side. |
+| **Reversible Version Tree** | Granular `Ctrl+Z` / `Ctrl+Y` undo & redo for daily edits, milestone snapshots (**存为版本**), branching history, and full-version restore. |
+| **Single-Page Multi-Format Review** | Press `Alt+4` to inspect Word (DOCX tracked copies), PDFs, tables, figures, and references alongside your manuscript; `Alt+1` returns to the main draft. |
+| **Three Editorial Themes** | Day, Sepia, and Night themes with color-accurate scientific figures (never inverted in dark mode), clean math rendering, and three-line tables. |
+
+---
+
+## Quick Start
+
+Both x64 release archives bundle a standalone Python 3.12 runtime and hash-verified wheels for **completely offline setup**—no administrator rights or system Python required.
+
+| Platform | Setup & Launch |
+| --- | --- |
+| **Windows x64** | Extract [`FolioArc-windows-x64.zip`](https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-windows-x64.zip) to a writable folder and double-click `FolioArc.cmd`. |
+| **Linux x64** | One shared offline archive for Ubuntu 20.04, 22.04, and 24.04 x86-64: [`FolioArc-linux-x64.tar.gz`](https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-linux-x64.tar.gz). [Linux guide (Chinese)](docs/LINUX.md) |
 
 ```bash
-tar -xzf FolioArc-3.3.0-linux-x64.tar.gz
-cd FolioArc-3.3.0
+tar -xzf FolioArc-linux-x64.tar.gz
+cd FolioArc
 ./FolioArc.sh
 ```
 
-The launcher verifies the bundled Python 3.12 runtime and installs dependencies offline in `.folioarc-linux/`. No administrator access or system Python is required. Pass document paths to open files. Without a display, the same command prints a sample URL for a browser on the same host. Use `--status` or `--stop` for the last bound project. Keep the port private. For MCP use the absolute path to `.folioarc-linux/bin/python` after setup.
+> On headless Linux hosts, `./FolioArc.sh` starts the built-in sample and prints a loopback URL. Pass document paths directly with `./FolioArc.sh "/path/to/main.tex"`. Verify archives with [`SHA256SUMS.txt`](https://github.com/Supernova239/FolioArc/releases/latest/download/SHA256SUMS.txt).
 
-[Linux guide (Chinese)](docs/LINUX.md) · [Checksums](https://github.com/Supernova239/FolioArc/releases/download/v3.3.0/SHA256SUMS.txt) · [Browser and integration tests](https://github.com/Supernova239/FolioArc/blob/v3.3.0/tests/browser_flow.py)
+### Unified Hub & Review Views
 
-### Architecture
+| Unified Local Hub | One-Click Agent Setup (MCP + Skill) |
+| --- | --- |
+| ![FolioArc unified hub](docs/launcher.png) | ![FolioArc MCP and Skill registration](docs/connect.png) |
+| **Selection & Inline Actions** | **Side-by-Side Diff Compare** |
+| ![Passage selection and actions](docs/select.png) | ![Split revision comparison](docs/compare.png) |
 
-![Manuscripts and file groups share the local board. The author compares returned proposals and approves an edit before the source and version history are updated.](docs/architecture.en.svg)
+---
 
-Start at the board in the center. The two routes on the right let you continue a discussion in an existing chat or request independent edits from several clients. Dashed arrows carry proposals back to the board. Once you approve an edit, FolioArc backs up the original, writes the change and records it in the version history.
+## Architecture
 
-[Open full-size diagram](docs/architecture.en.svg) · [MCP handoff sequence (Chinese)](docs/INTEGRATIONS.md#交接时序) · [Find the code](#repository-map)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture.en.dark.svg">
+  <img alt="FolioArc local review architecture: manuscripts and file groups share one local board, existing chats and local CLI clients return proposals, and author approval gates all writes and history." src="docs/architecture.en.svg">
+</picture>
 
-### Connect a conversation
+Start from the local review board in the center. On the left, primary **LaTeX / Markdown** files link directly while **supporting file groups** use safe working copies. On the right, two optional routes—**Existing Chat (MCP stdio)** and **Local CLI Clients**—return proposals over dashed lines. All edits pass through the **Author Preview & Approval Gate** before backing up the source, writing changes, and recording version history.
 
-Choose **接入智能体** in the launcher. Select any combination of Codex, Antigravity, Claude Code, Cursor and Gemini CLI. Pick the project folder and click **一键接入 / 切换项目**. Confirm the MCP and Skill paths. Restart the selected clients after initial setup. For later switches choose another folder or a recent project. The next MCP call uses that folder for the selected clients. Ask it to “Use folioarc_open to open latex/main.tex.” Use **交给原对话** to pass a board request back to the conversation. The ticket scopes access to the selected material and expires in 30 minutes. Paste a separate handoff into each chat. Follow its read and submission status, reopen the last handoff in the same tab and compare proposals before approving edits.
+[Full-size diagram](docs/architecture.en.svg) · [MCP handoff sequence](docs/INTEGRATIONS.md#交接时序) · [Repository map](#repository-map)
 
-For direct generation from the board, use **配置本机** to register a local, signed-in Codex, Claude Code or Antigravity client. A provider may process submitted content remotely.
+---
 
-### Work with supporting documents
+## Connect Your AI Chat (MCP + Skill)
 
-Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and Markdown, compare versions, edit Markdown, inspect tables and images, navigate PDFs or use Word tracked changes. Linux supports importing an edited Office copy. Automatic Word proofs require desktop Word on Windows. New file groups use working copies. Export the selected version to share it. Saving the primary manuscript can update its source.
+Open **接入智能体** in the FolioArc hub. FolioArc detects local installations of **Codex, Antigravity, Claude Code, Cursor, and Gemini CLI**. Select one or more clients, choose your manuscript root directory, preview the exact configuration targets, and confirm.
 
-### Repository map
+After restarting the client, open any file under the authorized project root:
 
-- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.3.0/FolioArc.cmd) and [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.3.0/FolioArc.sh) · Windows and Linux launchers
-- [`folioarc/`](folioarc/) · Application and agent skill
-  - [`SKILL.md`](folioarc/SKILL.md) and [`agents/`](folioarc/agents/) · Skill instructions and client metadata
-  - [`scripts/`](folioarc/scripts/) · Review board, local server, agent connections and version history
-  - [`assets/example/`](folioarc/assets/example/) · Offline LaTeX manuscript with multiple chapters
-  - [`references/`](folioarc/references/) · Chinese manual in Markdown and HTML
-- [`docs/`](docs/) · Integration guide, architecture diagrams and screenshots
-- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.3.0/tools) · Runtime setup, manual generation and release checks
-- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.3.0/tests) and [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.3.0/.github/workflows) · Automated tests and cross-platform checks
-- [`licenses/`](licenses/) and [third-party notices](THIRD_PARTY_NOTICES.md) · Dependency licenses
+```text
+Use FolioArc's folioarc_open to open latex/main.tex.
+```
+
+- **Hand off to existing chat**: Click **交给原对话** on a board request to generate a 30-minute ticket scoped strictly to that selection. The chat reads via `folioarc_read` and returns candidates via `folioarc_submit`.
+- **Switch projects cleanly**: Re-open **接入智能体**, select target clients and a new directory, and apply. Unchecked clients retain their original project binding.
+- **Direct parallel dispatch**: Register signed-in local Codex, Claude Code, or Antigravity clients in board settings to generate and compare options in parallel.
+
+See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for all six MCP tools and manual stdio configuration.
+
+---
+
+## Supporting Documents in One Workspace
+
+Press **`Alt+4`** to manage supporting file groups and **`Alt+1`** to return to your primary manuscript:
+
+- **LaTeX & Markdown**: Reading, anchored comments, redline/split/bilingual modes, passage translation, full Markdown editing.
+- **Word & PDF**: DOCX working-copy editing and diff import (Windows desktop Word adds proofs and legacy conversion); page-by-page PDF viewing, text lookup, and annotation export.
+- **Tables, Figures & Citations**: CSV/XLSX inspection, figure evolution compare, inline citation lookup, local PDF evidence search, and opt-in DOI metadata checks.
+
+---
+
+## Repository Map
+
+- [`FolioArc.cmd`](FolioArc.cmd) · [`FolioArc.sh`](FolioArc.sh) — Windows and Linux launchers
+- [`folioarc/`](folioarc/) — Application runtime, UI, and agent skill
+  - [`SKILL.md`](folioarc/SKILL.md) · [`agents/`](folioarc/agents/) — Skill specification and metadata
+  - [`scripts/`](folioarc/scripts/) — Unified hub, review board, local server, MCP bridge, and version engine
+  - [`assets/example/`](folioarc/assets/example/) — Multi-chapter synthetic LaTeX sample
+  - [`references/`](folioarc/references/) — Chinese manual (Markdown & offline HTML)
+- [`docs/`](docs/) — Integration guide, Linux guide, adaptive SVG diagrams, and screenshots
+- [`tools/`](tools/) — Offline runtime locks, manual generator, privacy audit, and packager
+- [`tests/`](tests/) · [`.github/workflows/`](.github/workflows/) — Unit, browser, and Ubuntu matrix tests
 
 <details>
 <summary>Find source files by feature</summary>
 
 | Feature | Entry points |
 | --- | --- |
-| Open a manuscript and start the local server | [launcher.py](folioarc/scripts/launcher.py) → [official.py](folioarc/scripts/official.py) |
-| Board layout and themes | [folio_workbench.html](folioarc/scripts/folio_workbench.html) · [folio_tokens.css](folioarc/scripts/folio_tokens.css) |
-| File groups and working copies | [files_panel.js](folioarc/scripts/files_panel.js) · [filehub.py](folioarc/scripts/filehub.py) · [studio.py](folioarc/scripts/studio.py) |
-| MCP configuration and selection handoff | [connect.py](folioarc/scripts/connect.py) · [bridge.py](folioarc/scripts/bridge.py) |
-| Direct agent requests | [providers.py](folioarc/scripts/providers.py) · [adapters.py](folioarc/scripts/adapters.py) |
-| Preview, approval and version recovery | [proposal_server.py](folioarc/scripts/proposal_server.py) · [revisions.py](folioarc/scripts/revisions.py) · [timeline.py](folioarc/scripts/timeline.py) |
+| Unified launcher & local hub | [launcher.py](folioarc/scripts/launcher.py) · [hub.py](folioarc/scripts/hub.py) · [hub.html](folioarc/scripts/hub.html) |
+| Workbench layout & design tokens | [folio_workbench.html](folioarc/scripts/folio_workbench.html) · [folio_tokens.css](folioarc/scripts/folio_tokens.css) · [folio_ui.css](folioarc/scripts/folio_ui.css) |
+| File groups & working copies | [files_panel.html](folioarc/scripts/files_panel.html) · [files_panel.js](folioarc/scripts/files_panel.js) · [filehub.py](folioarc/scripts/filehub.py) |
+| MCP registration & selection handoff | [connect.py](folioarc/scripts/connect.py) · [bridge.py](folioarc/scripts/bridge.py) |
+| Direct local agent dispatch | [providers.py](folioarc/scripts/providers.py) · [adapters.py](folioarc/scripts/adapters.py) |
+| Preview, approval & version recovery | [proposal_server.py](folioarc/scripts/proposal_server.py) · [revisions.py](folioarc/scripts/revisions.py) · [timeline.py](folioarc/scripts/timeline.py) |
 
 </details>
 
-### From source
+---
 
-Source archives omit the offline runtime. Linux users can run `bash FolioArc.sh` with curl and internet access. In a virtual environment with Python 3.12 and Tk, run `python -m pip install -r requirements.txt` followed by `python -B -X utf8 folioarc/scripts/launcher.py`.
+## Run From Source
 
-[Release assets and checksums](https://github.com/Supernova239/FolioArc/releases/tag/v3.3.0) · [Security](SECURITY.md) · [Contributing](https://github.com/Supernova239/FolioArc/blob/v3.3.0/CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+GitHub source archives omit the bundled offline runtime. In a Python 3.12 virtual environment:
+
+```sh
+python -m pip install -r requirements.txt
+python -B -X utf8 folioarc/scripts/launcher.py
+```
+
+---
+
+<p align="center">
+  <a href="https://github.com/Supernova239/FolioArc/releases/latest">Latest Release &amp; Checksums</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="LICENSE">MIT License</a> ·
+  <a href="THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+</p>

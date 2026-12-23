@@ -1,48 +1,72 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FolioArc | 离线操作指南</title>
+<title>FolioArc · 离线操作指南</title>
 <style>
-body{margin:0;background:#faf9f6;color:#1c1b19;font:16px/1.8 system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:26px 5vw 80px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{justify-content:space-between;border-bottom:1px solid #dedcd6;padding-bottom:12px;color:#234e70}
-h1{font-size:clamp(26px,3.1vw,42px);line-height:1.3}h2{font-size:22px;color:#234e70;margin-top:2em}
-button{cursor:pointer;border:1px solid #b7bfca;color:#234e70;background:transparent;padding:8px 14px;border-radius:7px;font:inherit;font-size:14px}
-button[aria-pressed=true]{background:#234e70;color:#fff}#caption{min-height:2em;color:#234e70}
-img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background:white}section{max-width:790px;margin:auto}a{color:#234e70}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F5F4F0;color:#18181B;font:15.5px/1.8 "Inter","PingFang SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1020px;margin:auto;padding:28px 5vw 84px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E5E4DF;padding-bottom:14px;margin-bottom:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#18181B}
+.logo{width:28px;height:28px;border-radius:7px;background:#1F4E73;color:#fff;display:inline-grid;place-items:center}
+.logo svg{width:16px;height:16px}
+.tag{font-size:12.5px;color:#71717A;padding:3px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E4DF}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.3;letter-spacing:-0.02em;margin:0 0 18px}
+h2{font-size:19px;color:#1F4E73;margin:2.2em 0 0.6em;letter-spacing:-0.01em}
+.card{background:#FFFFFF;border:1px solid #E5E4DF;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(24,24,27,0.05)}
+nav{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px;border-radius:8px;background:#F0EFEA;border:1px solid #E5E4DF}
+button{cursor:pointer;border:0;color:#71717A;background:transparent;padding:6px 13px;border-radius:6px;font:500 13px/1 inherit;transition:all .14s}
+button:hover{color:#18181B}
+button[aria-pressed=true]{background:#FFFFFF;color:#18181B;font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,0.06)}
+#caption{min-height:1.8em;color:#3F3F46;font-size:13.5px;margin:12px 0}
+img{display:block;width:100%;height:auto;border:1px solid #E5E4DF;border-radius:8px;background:#FAF9F6}
+.meta{font-size:12.5px;color:#71717A;margin:12px 0 0}
+section{max-width:760px;margin:32px auto 0}
+section p{color:#3F3F46}
+a{color:#1F4E73;text-decoration:none}a:hover{text-decoration:underline}
 </style>
-<main><header><strong>FolioArc</strong><span>v3.3.0　 / 　离线操作指南</span></header>
+<main>
+<header><span class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h6M9 13h4"/></svg></span>FolioArc</span><span class="tag">离线操作指南</span></header>
 <h1>从选中一句话，到回看每一次修改</h1>
-<nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
+<div class="card">
+<nav aria-label="四步演示"></nav>
+<p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
-<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a> · <a href="../../docs/LINUX.md">Linux 指南</a></p>
-<section><h2>第一次打开</h2>
-<p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动从包内校验并离线安装 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
-<h2>Linux 快速开始</h2>
-<p>Ubuntu 20.04、22.04、24.04 的 x86-64 电脑共用一个 Linux 离线包。解压到可写目录，运行 ./FolioArc.sh。首次运行在 .folioarc-linux 中配置独立 Python，不需要 sudo。桌面环境打开启动器，点「体验离线样稿」即可练习。无桌面时直接输出本机样稿地址。用 ./FolioArc.sh --no-open 加文件路径输出本机地址，./FolioArc.sh --status 和 ./FolioArc.sh --stop 分别用于查看与停止最近绑定的看板。</p>
-<p>Linux 桌面可通过关联的 Office 应用编辑 DOCX 副本，保存关闭后在「Office 副本编辑」中取回、预览并确认导入。缺少可用的 Pandoc 时，看板用内置转换器显示常用公式。公式与格式请在相应应用复核。无剪贴板权限时，可手动复制交接指令。</p>
-<h2>主稿和多份资料</h2>
-<p>单独打开 Markdown 或 LaTeX 进入主稿。左侧文件夹图标或 Alt+4 打开同页文件栏。点「打开文件」，按 Ctrl 或 Shift 多选。第一个下拉框切换文件组，第二个切换工作文件。点「归档」查看原项目文件。点正文图标或 Alt+1 返回主稿。旧 Studio.cmd 和本机 /studio 链接也进入同一张看板。</p>
-<p>- 「当前主稿」与正文共用来源和版本。主稿的确认保存会写对应源文件。新建文件组在独立工作副本上审阅。点「查看来源」核对路径，完成后用「导出」保存所需版本。切回主稿不会自动覆盖源文件。迁移的旧文件组沿用原来的副本或源文件关系。</p>
-<p>- 文件组内的版本按组记录。恢复整版前核对文件清单。需在另一个项目使用同一组文件时，先停止原看板，避免并发覆盖。不要把互不相关的材料并入同一组。</p>
-<p>- 同一页换文件会保留各文件未提交的意见。关闭标签之前请保存批注。编辑中先保存或取消，再换文件。</p>
-<h2>选文、批注和建议</h2>
-<p>在正文划选一句或连续多段，菜单提供选区批注、关联选句、AI 分析和翻译选文。批注保存到本地项目。需要关联依据时先选证据，再选要改的文字，明确指出目标。点「待办」定位和多选。跨文件、公式和表格无法精确替换时，参考候选手动核对。Markdown 可直接编辑全文。</p>
-<p>从已有对话调用时，在启动器点「接入智能体」，勾选一个或多个已安装的客户端，选择项目目录，再点「一键接入 / 切换项目」。核对程序、MCP 和 Skill 路径后确认，首次接入请重启客户端。点「连接自检」可复核本机配置。切换时选取最近项目或新目录，下一次调用即生效。</p>
-<p>要从看板直接派发，在智能体设置中选「配置本机」。检测后选择要使用的本地命令行程序。列表为空时用文件选择器。安装程序与登录账户由使用者提供。登录失败时先保存意见，可离线继续审阅。点开候选请求，选择智能体、模型和强度。勾选允许发送的材料，再确认。常规任务使用独立上下文。通过「交给原对话」将本轮授权码送到已接入的客户端。不同对话各复制一条指令。关闭交接弹窗后，点「交给原对话」和「继续上次交接」查看进度。候选返回后可并排核对。接入说明见 ../../docs/INTEGRATIONS.md。</p>
-<p>将数字、公式、引文和限定语与原文比较。先返回的方案可先采纳，预览完整替换内容后再写入。迟到的方案只能供对照。关闭当前交接不会撤回已被第三方接收的文本。</p>
-<h2>对照与历史</h2>
-<p>阅读、修订、对照、双语在当前页面切换。对照状态选择 A 和 B，随时交换。若暂无译文，需配置智能体并授权翻译。Ctrl+K 打开命令面板，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 或 Ctrl+Shift+Z 重做。编辑器内优先处理输入栈。日常修改保留草稿步骤，用「存为版本」创建里程碑。历史版本中可查看全部操作、对照和恢复整版。撤销后继续编辑将形成分支。</p>
-<h2>文件类型与扩展</h2>
-<p>- Word 的 DOCX 可预览段落、表格和修订。选「Word 原生编辑」在副本上修改，保存并关闭 Word 后返回看板核对差异，再决定是否导入。Word 校样和旧格式转换依赖 Windows 桌面 Word。XLSX、PPTX 按可识别对象读取和编辑。</p>
-<p>- PDF 可逐页阅读并定位文字，源文匹配需要相应原稿。扫描件可按需安装 OCR。实际排版、扫描误差与复杂公式需要人工复核。批注导出后请重开确认。</p>
-<p>- CSV、TSV、SVG、位图及参考资料在文件栏选择。按对象类型查看和导出。位图替换、源数据重绘和手动文本候选分别核对。引文卡可定位题录，选择本地文献或发起联网查询。题录命中不能证明一句话得到原文支持。</p>
-<p>- Windows 和 Linux 平台包首次安装完成后，本地阅读、批注和版本管理可离线使用。可选 OCR 从 PyPI 安装，大小取决于平台，可能达数百 MB。各包和模型按其自身许可使用。Pandoc、Office、完整 TeX、第三方模型另行提供。联网前确认资料允许发送。</p>
-<h2>升级、退出与备份</h2>
-<p>保存旧版草稿并停止旧服务。启动器选「导入旧版项目」，选择包含 projects、md_sessions 或 desks 的旧状态目录。导入程序复制并核对数据库、版本对象、工作副本与已写盘草稿。冲突不覆盖。仅存在浏览器的内容需先在旧版保存。移动原始项目后需重新核实绑定。</p>
-<p>Windows 默认状态位于本机应用数据目录下的 FolioArc/folioarc，Linux 默认为 ~/.local/state/FolioArc/folioarc。可用 FOLIOARC_HOME 指定独立父目录。备份时保留原资料和状态目录，停止服务后再复制。移动软件之前先移除旧连接器，移动后重新登记。关闭标签不会自动停止本地服务，Windows 可用 folioarc/Stop.cmd，Linux 可用 ./FolioArc.sh --stop。分享时只发送经过复查的导出文件。</p>
-<p>遇到页面更新提示时先复制未保存内容，再刷新。不要反复确认保存。正文与候选版本不一致时重新定位选段。恢复范围有疑问时先导出两版再核对。</p></section></main>
+<p class="meta">截图均来自内置合成样稿，离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a> · <a href="../../docs/LINUX.md">Linux 指南</a></p>
+</div>
+<section><h2>快速开始</h2>
+<p>Windows x64 解压安装包到可写目录并双击 `FolioArc.cmd`；Linux x64（Ubuntu 20.04 / 22.04 / 24.04）解压后运行 `./FolioArc.sh`。首次启动会校验包内独立 Python 3.12 与依赖并离线完成初始化，无需管理员权限或改动系统环境。</p>
+<p>启动后在工作台首页选择「打开文件 · 可多选」或点击「体验离线样稿」熟悉界面。Linux 无图形桌面环境下运行 `./FolioArc.sh` 会自动启动样稿并输出本机访问地址；使用 `--no-open` 可仅打印地址，`--status` 与 `--stop` 用于查看或停止最近绑定的看板。</p>
+<h2>主稿与多份资料</h2>
+<p>单独打开 Markdown 或 LaTeX 直接进入主稿；点击左轨文件夹图标或按 `Alt+4` 切换文件栏，点击「打开文件」可多选 Word、PDF、表格、图件与文献资料，按 `Alt+1` 返回主稿。</p>
+<p>- **主稿写回与文件组副本**：主稿确认采纳后写入对应源文件；新建文件组在独立工作副本上审阅，在「文件来源」核对路径后通过「导出」保存目标版本。</p>
+<p>- **独立草稿与版本线**：切换文件时保留各自未提交批注；文件组按组记录版本树，恢复整版前请核对文件清单。</p>
+<h2>选文、批注与智能体改稿</h2>
+<p>在正文划选句子或连续多段，通过浮层执行「选区批注」「关联批注」「AI 分析」或「选文翻译」。所有批注实时保存在本机项目中。</p>
+<p>- **接入智能体（MCP + Skill）**：在启动台切换至「接入智能体」，勾选 Codex、Antigravity、Claude Code、Cursor 或 Gemini CLI 并选择论文根目录，确认预览后自动写入配置并完成自检。通过看板「交给原对话」生成的交接码仅授权本轮选文，有效期 30 分钟。</p>
+<p>- **本机并行派发**：在看板智能体设置中点「配置本机」，可同时向多个已登录客户端发送选文。所有方案均须经作者核对数字、公式、引文与限定词后预览确认才会写入。</p>
+<h2>视图对照与版本历史</h2>
+<p>顶栏可在「阅读 / 修订 / 对照 / 双语」四种视图间即时切换。按 `Ctrl+K` 打开快捷命令面板，`Ctrl+Z` 撤销，`Ctrl+Y` 或 `Ctrl+Shift+Z` 重做。日常修改保留细粒度步骤，需要记录节点时点击「存为版本」；在历史版本面板可查看分支路线并确认恢复整版。</p>
+<h2>多格式与扩展支持</h2>
+<p>- **Word / Office**：DOCX 支持段落、表格与修订预览，可通过副本在本地办公软件编辑后取回核对；Windows 桌面 Word 额外支持校样与旧格式转换。</p>
+<p>- **PDF / 图件 / 文献**：PDF 支持逐页阅读、文字定位与批注导出；SVG、位图与数据表支持同页对照；点击引文可查看题录、本地检索或按需联网核对。</p>
+<p>- **文档与 OCR 扩展**：纯文本审阅离线即用；需要扫描件 OCR 或补充文档解析时，在启动台「扩展与迁移」一键联网安装。</p>
+<h2>迁移、状态目录与备份</h2>
+<p>在启动台「扩展与迁移」可从已停止的旧版状态目录无损导入批注、工作副本与版本数据库，冲突项自动跳过不覆盖。</p>
+<p>Windows 默认状态目录位于本机应用数据目录下的 `FolioArc/folioarc`，Linux 默认为 `~/.local/state/FolioArc/folioarc`，也可通过环境变量 `FOLIOARC_HOME` 指定独立目录。备份或移动安装目录前请先停止本地服务并移除旧客户端连接。</p></section></main>
 <script>
-const steps=[['01　打开主稿','tex-first','从启动器打开离线样稿，或在 Linux 上运行 ./FolioArc.sh --demo。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
+const steps=[
+  ['01 打开主稿','tex-first','启动 FolioArc 打开离线样稿，或运行 ./FolioArc.sh --demo。正文、目录与工作栏同页呈现。'],
+  ['02 划选与批注','select','划选原句后点击选区批注或 AI 分析，清晰核对原文与授权发送范围。'],
+  ['03 对照修订','compare','在文件视图或对照模式中并行比较两版差异，AI 候选同样预览确认后再写入。'],
+  ['04 撤销与历史','history','随时撤销、重做或回溯分支，按需固定里程碑版本并支持恢复整版。']
+];
 const nav=document.querySelector('nav'),img=document.querySelector('img');
-steps.forEach(([name,file,text],i)=>{const b=document.createElement('button');b.textContent=name;nav.append(b);
- b.onclick=()=>{for(const n of nav.children)n.setAttribute('aria-pressed',String(b===n));img.src='../../docs/'+file+'.png';img.alt=name;document.getElementById('caption').textContent=text};if(!i)b.click()})
+steps.forEach(([name,file,text],i)=>{
+  const b=document.createElement('button');b.textContent=name;nav.append(b);
+  b.onclick=()=>{
+    for(const n of nav.children)n.setAttribute('aria-pressed',String(b===n));
+    img.src='../../docs/'+file+'.png';img.alt=name;
+    document.getElementById('caption').textContent=text;
+  };
+  if(!i)b.click();
+});
 </script></html>

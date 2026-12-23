@@ -68,9 +68,8 @@ def build(output):
     tree = subprocess.check_output(['git', 'archive', '--format=tar', 'HEAD'], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
         files = {item.name: archive.extractfile(item).read() for item in archive if item.isfile()}
-    version = re.fullmatch(rb'VERSION = "(\d+[.]\d+[.]\d+)"\s*', files['folioarc/scripts/version.py'])[1].decode()
     add_offline(files, 'linux')
-    base = 'FolioArc-' + version
+    base = 'FolioArc'
     output.mkdir(parents=True, exist_ok=True)
     linux = output / (base + '-linux-x64.tar.gz')
     windows = output / (base + '-windows-x64.zip')

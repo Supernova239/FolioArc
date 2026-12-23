@@ -87,7 +87,7 @@ def target(path):
 def read_record(path):
     raw = read(path)
     doc = json.loads(raw) if raw else {}
-    # v3.2 recorded only the connector object.
+    # Earlier records stored only the connector object.
     if 'command' in doc:
         doc = {'mcp': doc}
     return raw, doc
@@ -239,81 +239,13 @@ def probe(name, home=None):
                           capture_output=True, timeout=12, check=True, creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     info, listed = [json.loads(row)['result'] for row in proc.stdout.splitlines()]
     require(info['serverInfo']['name']=='folioarc' and len(listed['tools'])==6,'MCP 工具清单异常')
-    return f"{name}  ·  MCP {info['serverInfo']['version']}  ·  6 项工具  ·  Skill 已核对\n{record['root']}"
+    return f"{name}  ·  MCP 已就绪  ·  6 项工具  ·  Skill 已核对\n{record['root']}"
 
 
 def main():
-    import tkinter as tk
-    from tkinter import ttk, filedialog, messagebox
-    w = tk.Tk()
-    w.title('FolioArc · 接入智能体')
-    w.configure(bg='#FAF9F6')
-    w.resizable(False, False)
-    pane = tk.Frame(w, bg='#FAF9F6', padx=25, pady=21)
-    pane.pack()
-    def label(text, **kw):
-        return tk.Label(pane, text=text, bg='#FAF9F6', **kw)
-    label('接入智能体', fg='#234E70', font=('TkDefaultFont', 16, 'bold')).grid(row=0,column=0,sticky='w')
-    label('MCP  +  Skill', fg='#58616A').grid(row=0,column=1,columnspan=2,sticky='e')
-    label('勾选客户端，共用下方授权项目。未勾选的客户端保持原设置。').grid(row=1,column=0,columnspan=3,sticky='w',pady=(6,14))
-    found, checked = detect(), {}
-    for n, name in enumerate(NAMES,2):
-        cfg = locations(Path.home())[name][0]
-        registered = target(cfg).is_file()
-        checked[name] = tk.BooleanVar(value=registered)
-        tk.Checkbutton(pane,text=name,variable=checked[name],bg='#FAF9F6',activebackground='#FAF9F6',
-                       anchor='w',width=18).grid(row=n,column=0,sticky='w',pady=2)
-        status='已接入' if registered else ('已检测' if found[name] else '可手动勾选')
-        label(status, fg='#234E70' if found[name] else '#676767').grid(row=n,column=1,sticky='w')
-        label(Path(found[name]).name if found[name] else '', fg='#555').grid(row=n,column=2,sticky='e')
-    ttk.Separator(pane).grid(row=7,column=0,columnspan=3,sticky='ew',pady=14)
-    label('授权项目', fg='#234E70').grid(row=8,column=0,sticky='w')
-    paths = recent()
-    selected = ttk.Combobox(pane, values=paths, width=48)
-    if paths:
-        selected.set(paths[0])
-    selected.grid(row=9,column=0,columnspan=2,sticky='ew',pady=8,padx=(0,6))
-    def choose():
-        folder = filedialog.askdirectory(title='仅授权此项目内的文件',parent=w)
-        if folder:
-            selected.set(folder)
-    ttk.Button(pane,text='选择目录',command=choose).grid(row=9,column=2,sticky='ew')
-    def names():
-        return [name for name, value in checked.items() if value.get()]
-    def apply(remove=False):
-        try:
-            if not remove and not selected.get().strip():
-                choose()
-                if not selected.get().strip():return
-            note, commit = plan(names(),selected.get(),remove)
-            scope = '' if remove else '本次授权项目\n'+project_root(selected.get())+'\n\n运行程序\n'+sys.executable+'\n'+str(HERE/'bridge.py')+'\n\n'
-            if not messagebox.askokcancel('确认移除' if remove else '确认接入或切换',scope+note,parent=w):return
-            commit()
-            if remove:
-                messagebox.showinfo('已移除','已移除所选连接，保留项目、历史和用户自管的 Skill。',parent=w)
-            else:
-                paths = recent()
-                selected.configure(values=paths)
-                messagebox.showinfo('已保存','\n'.join(probe(name) for name in names())+
-                    '\n\n首次接入或应用迁移后请重启所选客户端。切换项目后下一次调用生效。',parent=w)
-            for n, name in enumerate(NAMES,2):
-                cfg = locations(Path.home())[name][0]
-                pane.grid_slaves(row=n,column=1)[0].configure(text='已接入' if target(cfg).is_file() else ('已检测' if found[name] else '可手动勾选'))
-        except Exception as e:
-            messagebox.showerror('请核对连接',str(e),parent=w)
-    def check():
-        lines=[]
-        for name in names():
-            try:lines.append(probe(name))
-            except Exception as e:lines.append(f'{name} · {e}')
-        messagebox.showinfo('本机连接自检','\n\n'.join(lines) or '请先勾选客户端。',parent=w)
-    bar = tk.Frame(pane,bg='#FAF9F6')
-    bar.grid(row=10,column=0,columnspan=3,sticky='ew',pady=(10,0))
-    ttk.Button(bar,text='连接自检',command=check).pack(side='left')
-    ttk.Button(bar,text='移除接入',command=lambda:apply(True)).pack(side='left',padx=8)
-    tk.Button(bar,text='一键接入 / 切换项目',command=apply,bg='#234E70',fg='white',relief='flat',padx=15,pady=6).pack(side='right')
-    w.mainloop()
+    import hub
+    return hub.serve(initial_tab='connect')
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

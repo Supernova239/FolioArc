@@ -33,7 +33,9 @@
   <div class="fl-shell" id="fl-shell">
     <!-- Left 48px Narrow Icon Rail -->
     <nav class="fl-rail" aria-label="主导航">
-      <div class="fl-brand-mark" title="FolioArc">F</div>
+      <div class="fl-brand-mark" title="FolioArc" aria-label="FolioArc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h6M9 13h4"/></svg>
+      </div>
       <button type="button" class="fl-rail-btn is-active" data-view="review" title="正文审阅 (Alt+1)" aria-label="正文审阅">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg>
       </button>
@@ -173,9 +175,9 @@
                     <button type="button" class="fl-chip" data-intent="删减">删减</button>
                     <button type="button" class="fl-chip" data-intent="补证据">补证据</button>
                   </div>
-                  <textarea id="cmt-input" placeholder="输入批注意见…（Ctrl+Enter 快速保存）"></textarea>
+                  <textarea id="cmt-input" placeholder="输入批注…（Ctrl+Enter 保存）"></textarea>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                    <span id="fl-draft-state" style="font-size:11.5px;color:var(--fl-muted)">草稿自动同步</span>
+                    <span id="fl-draft-state" style="font-size:11.5px;color:var(--fl-muted)">自动保存草稿</span>
                     <button type="button" class="fl-btn fl-btn-primary" id="fl-btn-save-cmt">保存批注</button>
                   </div>
                 </div>
@@ -321,20 +323,20 @@
   </dialog>
 
   <!-- Export Comments Modal -->
-  <dialog id="fl-export-dialog" class="ra-ui" style="width:min(640px,92vw);padding:18px;border-radius:10px;border:1px solid var(--fl-border);background:var(--fl-surface);color:var(--fl-ink)">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <strong style="font-size:15px">批注导出与复核</strong>
-      <button type="button" class="fl-btn" id="fl-export-close">关闭</button>
+  <dialog id="fl-export-dialog" class="ra-ui fl-export-modal">
+    <div class="fl-export-head">
+      <strong>导出与复核</strong>
+      <button type="button" class="fl-btn fl-btn-sm" id="fl-export-close">关闭</button>
     </div>
-    <p style="margin:0 0 10px;font-size:12.5px;color:var(--fl-muted)">
-      批注实时保存至本机收件箱。可复制全部批注 JSON 或生成给智能体的简洁指令。
+    <p class="fl-export-sub">
+      批注实时保存于本机收件箱，可复制处理指令或导出 JSON。
     </p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <button type="button" class="fl-btn fl-btn-primary" id="fl-copy-prompt">复制给智能体的处理指令</button>
-      <button type="button" class="fl-btn" id="fl-copy-json">复制批注 JSON</button>
-      <button type="button" class="fl-btn" id="fl-dl-json">下载 JSON 文件</button>
+    <div class="fl-export-actions">
+      <button type="button" class="fl-btn fl-btn-primary" id="fl-copy-prompt">复制智能体指令</button>
+      <button type="button" class="fl-btn" id="fl-copy-json">复制 JSON</button>
+      <button type="button" class="fl-btn" id="fl-dl-json">下载 JSON</button>
     </div>
-    <pre id="fl-export-preview" style="max-height:42vh;overflow:auto;padding:10px;border-radius:6px;background:var(--fl-subtle);font:12px/1.55 var(--fl-font-mono);white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+    <pre id="fl-export-preview" class="fl-export-pre"></pre>
   </dialog>
 
   <!-- Toast Bar -->

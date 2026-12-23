@@ -1,108 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840pt" height="384pt" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc" xml:lang="en" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif">
-  <title id="title">FolioArc review architecture</title>
-  <desc id="desc">The local board opens manuscripts and file groups. Manuscript selections go to an existing chat or configured clients. The author compares and accepts a proposal before the source and history are updated. New file groups use working copies.</desc>
-  <rect width="1120" height="512" rx="18" fill="#fff"/>
-  <g id="source" transform="translate(24 24)">
-    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h16l8 8v22H5zM21 2v9h8M11 17h12M11 23h8"/></g>
-    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Manuscript</text>
-    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">LaTeX · Markdown</text>
-    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Linked source file</text>
-  </g>
-  <g id="files" transform="translate(24 188)">
-    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 28V6h11l4 5h14v5M2 28l5-12h27l-5 12z"/></g>
-    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">File group</text>
-    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">DOCX · PDF · CSV · SVG</text>
-    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Export working copies</text>
-  </g>
-  <g id="chat" transform="translate(820 24)">
-    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H17l-7 6zM9 12h16M9 18h9"/></g>
-    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Existing chat</text>
-    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">MCP · stdio</text>
-    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Ticket-scoped selection</text>
-  </g>
-  <g id="clients" transform="translate(820 188)">
-    <rect width="276" height="138" rx="14" fill="#f8fafc" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(20 17)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="30" height="25" rx="3"/><path d="M2 11h30M8 16l4 4-4 4M17 24h7"/></g>
-    <text x="65" y="42" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Local clients</text>
-    <text x="23" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Codex · Claude Code</text>
-    <text x="23" y="112" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Antigravity</text>
-  </g>
-  <g id="local-board" transform="translate(368 24)">
-    <rect width="384" height="302" rx="15" fill="white" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M0 15Q0 0 15 0H369Q384 0 384 15V62H0Z" fill="#174a70"/>
-    <g transform="translate(21 13)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 5h10l5 3 5-3h10v23H21l-5 3-5-3H1zM16 8v23M6 13h5M6 19h5M21 13h5M21 19h5"/></g>
-    <text x="70" y="40" font-size="25" font-weight="650" text-anchor="start" fill="#fff">Local review board</text>
-    <g fill="#fff"><circle cx="326" cy="31" r="3"/><circle cx="339" cy="31" r="3"/><circle cx="352" cy="31" r="3"/></g>
-    <g id="selected-passage">
-      <rect x="22" y="82" width="154" height="145" rx="6" fill="#fbfcfe" stroke="#b3c7d6" stroke-width="1.5"/>
-      <path d="M40 104h78" stroke="#142f46" stroke-linecap="round" stroke-width="7"/>
-      <rect x="33" y="140" width="132" height="35" rx="4" fill="#cbdfef"/>
-      <path d="M40 125h116M40 150h116M40 165h84M40 189h116M40 204h52" stroke="#668399" stroke-width="4" stroke-linecap="round"/>
-      <path d="M145 161l24 17-12 2-5 11z" fill="#174a70" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" role="img" aria-labelledby="title desc" xml:lang="en" font-family="'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif">
+  <title id="title">FolioArc Local-First Review Architecture</title>
+  <desc id="desc">Manuscripts and file groups share one local review board. Existing chats via scoped MCP tickets and local CLI clients return proposals; author confirmation gates all source writes and version history.</desc>
+  <defs>
+    <filter id="sh" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5 1 8.5z" fill="#1F4E73"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="580" rx="20" fill="#FAF9F6" stroke="#E5E4DF" stroke-width="1.25"/>
+
+  <!-- Subtle column headers -->
+  <text x="36" y="42" font-size="11.5" font-weight="600" letter-spacing="0.08em" fill="#71717A">INPUT · LOCAL SOURCES</text>
+  <text x="378" y="42" font-size="11.5" font-weight="600" letter-spacing="0.08em" fill="#71717A">WORKSPACE · LOCAL BOARD</text>
+  <text x="854" y="42" font-size="11.5" font-weight="600" letter-spacing="0.08em" fill="#71717A">ASSISTANTS · OPTIONAL ROUTES</text>
+
+  <!-- Left Column: Primary Manuscript -->
+  <g transform="translate(36 58)" filter="url(#sh)">
+    <rect width="272" height="142" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#EBF2F7"/>
+    <g transform="translate(27 27)" fill="none" stroke="#1F4E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 2h9l5 5v11H5z"/><path d="M14 2v5h5"/><path d="M8 11h8M8 15h5"/>
     </g>
-    <g id="proposals">
-      <rect x="197" y="82" width="165" height="65" rx="8" fill="#eaf2f8" stroke="#174a70" stroke-width="1.5"/>
-      <rect x="197" y="162" width="165" height="65" rx="8" fill="#fff" stroke="#b3c7d6" stroke-width="1.5"/>
-      <text x="221" y="122" font-size="19" font-weight="650" text-anchor="middle" fill="#142f46">A</text><text x="221" y="202" font-size="19" font-weight="650" text-anchor="middle" fill="#142f46">B</text>
-      <path d="M246 107h98M246 122h71M246 187h75M246 202h98" fill="none" stroke="#668399" stroke-width="4" stroke-linecap="round"/>
+    <text x="66" y="42" font-size="17" font-weight="650" fill="#18181B">Primary Manuscript</text>
+    <text x="20" y="84" font-size="14" font-weight="500" fill="#3F3F46">LaTeX · Markdown</text>
+    <rect x="20" y="100" width="168" height="24" rx="12" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1"/>
+    <text x="32" y="116" font-size="12" font-weight="500" fill="#71717A">Direct source updates</text>
+  </g>
+
+  <!-- Left Column: Supporting File Group -->
+  <g transform="translate(36 222)" filter="url(#sh)">
+    <rect width="272" height="142" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#EBF2F7"/>
+    <g transform="translate(27 27)" fill="none" stroke="#1F4E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
     </g>
-    <text x="192" y="274" font-size="23" font-weight="600" text-anchor="middle" fill="#142f46">Select · Annotate · Compare</text>
+    <text x="66" y="42" font-size="17" font-weight="650" fill="#18181B">Supporting File Group</text>
+    <text x="20" y="84" font-size="14" font-weight="500" fill="#3F3F46">DOCX · PDF · CSV · SVG</text>
+    <rect x="20" y="100" width="184" height="24" rx="12" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1"/>
+    <text x="32" y="116" font-size="12" font-weight="500" fill="#71717A">Working copies · Export</text>
   </g>
-  <g id="open-source" fill="#174a70">
-    <path d="M300 93L356 93" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M354 87L366 93 354 99Z"/>
+
+  <!-- Center Hero: Local Review Board -->
+  <g transform="translate(378 58)" filter="url(#sh)">
+    <rect width="404" height="306" rx="16" fill="#FFFFFF" stroke="#1F4E73" stroke-width="1.8"/>
+    <path d="M0 16Q0 0 16 0H388Q404 0 404 16V56H0Z" fill="#1F4E73"/>
+    <g transform="translate(20 15)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 3h11a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3V3z"/><path d="M8 8h6M8 12h4"/>
+    </g>
+    <text x="54" y="34" font-size="17" font-weight="650" fill="#FFFFFF">FolioArc Review Board</text>
+    <g fill="#FFFFFF" opacity="0.65">
+      <circle cx="354" cy="28" r="3"/><circle cx="366" cy="28" r="3"/><circle cx="378" cy="28" r="3"/>
+    </g>
+
+    <!-- Mini document pane -->
+    <rect x="20" y="74" width="176" height="172" rx="10" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1.1"/>
+    <text x="34" y="96" font-size="11.5" font-weight="600" fill="#71717A">Selection</text>
+    <path d="M34 114h94" stroke="#18181B" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M34 134h142" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+    <rect x="28" y="146" width="160" height="40" rx="6" fill="#D6E6F2"/>
+    <path d="M36 160h136M36 174h98" stroke="#1F4E73" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M34 204h140M34 218h108" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Mini proposals column -->
+    <rect x="210" y="74" width="174" height="80" rx="10" fill="#EBF2F7" stroke="#B8CFE0" stroke-width="1.2"/>
+    <rect x="222" y="86" width="54" height="20" rx="5" fill="#1F4E73"/>
+    <text x="249" y="100" font-size="11" font-weight="600" text-anchor="middle" fill="#FFFFFF">Option A</text>
+    <path d="M222 122h144M222 136h106" stroke="#1F4E73" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+    <rect x="210" y="166" width="174" height="80" rx="10" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.1"/>
+    <rect x="222" y="178" width="54" height="20" rx="5" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1"/>
+    <text x="249" y="192" font-size="11" font-weight="600" text-anchor="middle" fill="#3F3F46">Option B</text>
+    <path d="M222 214h122M222 228h140" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="202" y="282" font-size="13.5" font-weight="600" text-anchor="middle" fill="#3F3F46">Read · Redline · Split · Bilingual · Anchors</text>
   </g>
-  <g id="open-copies" fill="#174a70">
-    <path d="M300 257L356 257" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M354 251L366 257 354 263Z"/>
+
+  <!-- Right Column: Existing Chat (MCP) -->
+  <g transform="translate(854 58)" filter="url(#sh)">
+    <rect width="270" height="142" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#EBF2F7"/>
+    <g transform="translate(27 27)" fill="none" stroke="#1F4E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3H6a2 2 0 0 1-2-2z"/>
+    </g>
+    <text x="66" y="42" font-size="17" font-weight="650" fill="#18181B">Existing Chat</text>
+    <text x="20" y="84" font-size="14" font-weight="500" fill="#3F3F46">MCP stdio · 6 tools</text>
+    <rect x="20" y="100" width="188" height="24" rx="12" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1"/>
+    <text x="32" y="116" font-size="12" font-weight="500" fill="#71717A">Scoped ticket · 30 min</text>
   </g>
-  <g id="issue-ticket" fill="#174a70">
-    <path d="M753 78L809 78" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M807 72L819 78 807 84Z"/>
+
+  <!-- Right Column: Local CLI Clients -->
+  <g transform="translate(854 222)" filter="url(#sh)">
+    <rect width="270" height="142" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#EBF2F7"/>
+    <g transform="translate(27 27)" fill="none" stroke="#1F4E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M6 8l3 2.5L6 13M11 13h4"/>
+    </g>
+    <text x="66" y="42" font-size="17" font-weight="650" fill="#18181B">Local CLI Clients</text>
+    <text x="20" y="84" font-size="14" font-weight="500" fill="#3F3F46">Codex · Claude Code</text>
+    <rect x="20" y="100" width="188" height="24" rx="12" fill="#F5F4F0" stroke="#DFDDD6" stroke-width="1"/>
+    <text x="32" y="116" font-size="12" font-weight="500" fill="#71717A">Antigravity · Parallel</text>
   </g>
-  <g id="submit-proposals" fill="#174a70">
-    <path d="M820 108L764 108" stroke="#174a70" stroke-width="2" stroke-dasharray="6 5"/>
-    <path d="M766 114L754 108 766 102Z"/>
+
+  <!-- Horizontal Connectors -->
+  <path d="M308 129H371" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M308 293H371" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+
+  <path d="M782 110H847" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M854 146H789" stroke="#1F4E73" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="818" y="101" font-size="11" font-weight="500" text-anchor="middle" fill="#71717A">Scoped context</text>
+  <text x="818" y="164" font-size="11" font-weight="500" text-anchor="middle" fill="#71717A">Proposals</text>
+
+  <path d="M782 274H847" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M854 310H789" stroke="#1F4E73" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="818" y="265" font-size="11" font-weight="500" text-anchor="middle" fill="#71717A">Scoped context</text>
+  <text x="818" y="328" font-size="11" font-weight="500" text-anchor="middle" fill="#71717A">Proposals</text>
+
+  <!-- Downward arrow to Author Gate -->
+  <path d="M580 364V431" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="594" y="404" font-size="12.5" font-weight="500" fill="#71717A">Preview diff</text>
+
+  <!-- Bottom Center: Author Approval Gate -->
+  <g transform="translate(398 438)" filter="url(#sh)">
+    <rect width="364" height="104" rx="14" fill="#1F4E73"/>
+    <circle cx="42" cy="40" r="14" fill="#FFFFFF" opacity="0.18"/>
+    <path d="M36 40l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="68" y="46" font-size="18" font-weight="650" fill="#FFFFFF">Author Preview & Approval Gate</text>
+    <text x="28" y="80" font-size="12.5" font-weight="400" fill="#FFFFFF" opacity="0.86">No agent or MCP tool writes directly to disk</text>
   </g>
-  <g id="dispatch" fill="#174a70">
-    <path d="M753 242L809 242" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M807 236L819 242 807 248Z"/>
+
+  <!-- Outgoing to Update Source & Version History -->
+  <path d="M398 490H333" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M762 490H827" stroke="#1F4E73" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Bottom Left: Update Source -->
+  <g transform="translate(36 444)" filter="url(#sh)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="18" y="24" width="38" height="38" rx="9" fill="#E8F5EE"/>
+    <g transform="translate(27 33)" fill="none" stroke="#166534" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3h11l4 4v11H3z"/><path d="M7 3v5h7V3M7 18v-6h7v6"/>
+    </g>
+    <text x="70" y="41" font-size="16" font-weight="650" fill="#18181B">Update Source</text>
+    <text x="70" y="65" font-size="13" font-weight="400" fill="#71717A">Backup original, then apply</text>
   </g>
-  <g id="return-proposals" fill="#174a70">
-    <path d="M820 272L764 272" stroke="#174a70" stroke-width="2" stroke-dasharray="6 5"/>
-    <path d="M766 278L754 272 766 266Z"/>
-  </g>
-  <g id="preview" fill="#174a70">
-    <path d="M560 327L560 384" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M554 382L560 394 566 382Z"/>
-  </g>
-  <text x="578" y="367" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Proposed edit</text>
-  <g id="author-approval" transform="translate(393 395)">
-    <rect width="334" height="94" rx="13" fill="#174a70"/>
-    <g transform="translate(24 30)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="17" cy="17" r="14"/><path d="M10 17l5 5 9-10"/></g>
-    <text x="194" y="55" font-size="25" font-weight="650" text-anchor="middle" fill="white">Author approval</text>
-  </g>
-  <g id="write-source" fill="#174a70">
-    <path d="M393 442L337 442" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M339 448L327 442 339 436Z"/>
-  </g>
-  <g id="capture-change" fill="#174a70">
-    <path d="M727 442L783 442" stroke="#174a70" stroke-width="2.5"/>
-    <path d="M781 436L793 442 781 448Z"/>
-  </g>
-  <g id="save" transform="translate(24 395)">
-    <rect width="302" height="94" rx="13" fill="#eaf2f8" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(19 30)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h21l7 7v21H3zM10 3v10h13V3M10 31V20h14v11M18 7v2"/></g>
-    <text x="68" y="40" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Update source</text>
-    <text x="68" y="70" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Save edit and backup</text>
-  </g>
-  <g id="history" transform="translate(794 395)">
-    <rect width="302" height="94" rx="13" fill="#eaf2f8" stroke="#b3c7d6" stroke-width="1.5"/>
-    <g transform="translate(19 30)" fill="none" stroke="#174a70" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16a14 14 0 1 1 3 10M3 6v10h10M17 10v9l6 3"/></g>
-    <text x="68" y="40" font-size="23" font-weight="650" text-anchor="start" fill="#142f46">Version history</text>
-    <text x="68" y="70" font-size="19" font-weight="400" text-anchor="start" fill="#142f46">Undo, redo, restore</text>
+
+  <!-- Bottom Right: Version History -->
+  <g transform="translate(834 444)" filter="url(#sh)">
+    <rect width="290" height="92" rx="14" fill="#FFFFFF" stroke="#DFDDD6" stroke-width="1.25"/>
+    <rect x="18" y="24" width="38" height="38" rx="9" fill="#EBF2F7"/>
+    <g transform="translate(27 33)" fill="none" stroke="#1F4E73" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10a7 7 0 1 1 2 5M3 5v5h5M10 7v4l3 1.5"/>
+    </g>
+    <text x="70" y="41" font-size="16" font-weight="650" fill="#18181B">Version History</text>
+    <text x="70" y="65" font-size="13" font-weight="400" fill="#71717A">Undo · Redo · Branches · Restore</text>
   </g>
 </svg>

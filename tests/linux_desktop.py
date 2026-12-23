@@ -1,51 +1,53 @@
-"""Exercise the Linux launcher and its offline sample inside a disposable display."""
+"""Exercise the Linux web hub launcher and its offline sample inside a disposable environment."""
+import json
 import os
 import subprocess
 import sys
 import tempfile
-import tkinter as tk
-from PIL import ImageGrab
+import threading
 from pathlib import Path
-from unittest.mock import patch
+from urllib.request import ProxyHandler, Request, build_opener
 
 app = Path(sys.argv.pop(1)).resolve()
 sys.path.insert(0, str(app / 'folioarc/scripts'))
+HTTP = build_opener(ProxyHandler({}))
 
 
-def widgets(window):
-    for child in window.winfo_children():
-        yield child
-        yield from widgets(child)
+def req_json(url, token=None, payload=None):
+    if payload is None:
+        req = Request(url)
+    else:
+        origin = url.partition('/api/')[0]
+        req = Request(
+            url,
+            json.dumps(payload).encode('utf-8'),
+            {'Content-Type': 'application/json', 'X-FolioArc-Token': token, 'Origin': origin},
+        )
+    with HTTP.open(req, timeout=60) as resp:
+        return json.load(resp)
 
 
 with tempfile.TemporaryDirectory() as d:
     os.environ.update(FOLIOARC_HOME=d, BROWSER='/bin/true', CODEX_HOME=str(Path(d) / 'client'))
     os.environ.pop('SPVPLUS_ID', None)
-    import launcher
+    import hub
 
-    loop = tk.Tk.mainloop
-    errors = []
-
-    def launch(window):
-        window.update()
-        assert window.title() == 'FolioArc' and window.winfo_viewable()
-        screens = Path.cwd() / 'build/screens'
-        screens.mkdir(parents=True, exist_ok=True)
-        x, y = window.winfo_rootx(), window.winfo_rooty()
-        ImageGrab.grab((x, y, x + window.winfo_width(), y + window.winfo_height())).save(screens / 'launcher.png')
-        buttons = {c.cget('text'): c for c in widgets(window) if isinstance(c, tk.Button)}
-        assert '接入智能体' in buttons
-        window.after(100, buttons['体验离线样稿'].invoke)
-        window.after(50000, window.destroy)
-        loop(window)
-
+    srv = hub.create_server(initial_tab='start')
+    th = threading.Thread(target=srv.serve_forever, daemon=True)
+    th.start()
     script = str(app / 'FolioArc.sh')
     try:
-        with patch.object(tk.Tk, 'mainloop', launch), patch('tkinter.messagebox.showerror', side_effect=lambda *a: errors.append(a)):
-            launcher.main()
-        assert not errors, errors
+        with HTTP.open(srv.hub_url, timeout=15) as resp:
+            html = resp.read().decode('utf-8')
+        assert 'FolioArc' in html and '接入智能体' in html and '体验离线样稿' in html
+        state = req_json(srv.hub_url + 'api/hub/state')
+        assert len(state['clients']) == 5
+        launched = req_json(srv.hub_url + 'api/hub/open', srv.hub_token, {'action': 'demo'})
+        assert launched['url'].startswith('http://127.0.0.1:')
         info = subprocess.check_output([script, '--status'], text=True, timeout=20)
         assert 'LIVE_URL=http://127.0.0.1:' in info
-        print('PASS Linux Tk launcher, open sample and status')
+        print('PASS Linux web hub, open sample and status')
     finally:
+        srv.shutdown()
+        srv.server_close()
         subprocess.run([script, '--stop'], timeout=20, check=True)

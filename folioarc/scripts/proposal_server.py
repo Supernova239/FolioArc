@@ -372,6 +372,7 @@ def attach(server,state,folder,*,generate=model,comment_check=authorized,mode='l
     setup=Setup()
     comment_gate=threading.RLock()
     folio_tokens=(HOME/'folio_tokens.css').read_text(encoding='utf8') if (HOME/'folio_tokens.css').is_file() else ''
+    folio_ui=(HOME/'folio_ui.css').read_text(encoding='utf8') if (HOME/'folio_ui.css').is_file() else ''
     folio_shell=(HOME/'folio_shell.css').read_text(encoding='utf8') if (HOME/'folio_shell.css').is_file() else ''
     folio_app=(HOME/'folio_app.js').read_text(encoding='utf8') if (HOME/'folio_app.js').is_file() else ''
     reader_css=(HOME/'reader.css').read_text(encoding='utf8') if (HOME/'reader.css').is_file() else ''
@@ -388,7 +389,7 @@ def attach(server,state,folder,*,generate=model,comment_check=authorized,mode='l
             if code==200 and content_type.startswith('text/html'):
                 raw_html=body.decode('utf8')
                 if '<!-- FOLIO_STYLES -->' in raw_html:
-                    full_css='\n'.join(x for x in (folio_tokens,folio_shell,reader_css,style) if x)
+                    full_css='\n'.join(x for x in (folio_tokens,folio_ui,folio_shell,reader_css,style) if x)
                     full_js=folio_app+'\n;'+script+'\n;'+file_panel()
                     page=raw_html.replace('<!-- FOLIO_STYLES -->','<style>'+full_css+'</style>',1)
                     page=page.replace('<!-- FOLIO_SCRIPTS -->','<script>'+full_js+'</script>',1)
