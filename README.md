@@ -2,7 +2,7 @@
 
 在一张本地看板上阅读论文、关联批注、比较不同智能体的改写。每次采纳都由作者确认，改完可以撤销、重做或回到历史版本。
 
-[**下载 Windows x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-windows-x64.zip) · [**下载 Linux x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-linux-x64.tar.gz) · [快速接入 MCP](docs/INTEGRATIONS.md)　·　[中文手册](folioarc/references/使用手册.md)　·　[English](README.en.md)
+[**下载 Windows x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/FolioArc-3.2.0-windows-x64.zip) · [**下载 Linux x64 版**](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/FolioArc-3.2.0-linux-x64.tar.gz) · [快速接入 MCP](docs/INTEGRATIONS.md)　·　[中文手册](folioarc/references/使用手册.md)　·　[English](README.en.md)
 
 [第一次使用](#第一次使用) · [系统架构](#系统架构) · [从对话调用](#从对话调用) · [多文件审阅](#在同一页处理多种文件) · [项目目录](#项目目录) · [从源码运行](#从源码运行)
 
@@ -13,7 +13,7 @@
 | 平台 | 第一次启动 |
 | --- | --- |
 | Windows x64 | 解压到可写目录，双击 `FolioArc.cmd`。首次联网下载并校验 Python 和依赖。 |
-| Linux x64 | 在 Ubuntu 24.04 上准备 Python 3.12、venv、Tk 和 Pandoc。解压后运行 `./FolioArc.sh`，首次自动创建本地虚拟环境。[安装与无桌面用法](docs/LINUX.md) |
+| Linux x64 | Ubuntu 20.04、22.04、24.04 共用一个离线包。解压后运行 `./FolioArc.sh`，自动配置独立 Python。[安装与无桌面用法](docs/LINUX.md) |
 
 1. **打开文稿**　选择一份主稿或多份文件。点「体验离线样稿」可用合成材料练习。
 2. **批注选段**　选中一句话或连续多段，选择「选区批注」或「关联选句」。在「待办」中定位原文并按需多选。
@@ -28,16 +28,17 @@
 
 ### Linux 快速开始
 
-在 Ubuntu 24.04 上下载上方 Linux 包后，进入下载目录执行以下命令。
+在 Ubuntu 20.04、22.04 或 24.04 的 x86-64 电脑上，下载 **Linux x64 版**，在可写的下载目录中执行以下命令。
 
 ```bash
-sudo apt install python3.12 python3.12-venv python3-tk pandoc fonts-noto-cjk
-tar -xzf FolioArc-3.1.0-linux-x64.tar.gz
-cd FolioArc-3.1.0
-./FolioArc.sh --demo
+tar -xzf FolioArc-3.2.0-linux-x64.tar.gz
+cd FolioArc-3.2.0
+./FolioArc.sh
 ```
 
-无图形桌面时运行 `./FolioArc.sh --no-open --demo`，终端会打印本机看板地址。[查看 Linux 验证范围](docs/LINUX.md#如何复核本版) · [下载校验文件](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/SHA256SUMS.txt)
+首次启动从包内校验并安装 Python 3.12 与依赖，无需 sudo、联网或修改系统 Python。桌面环境打开启动器，点击「体验离线样稿」开始。无桌面环境会输出本机样稿地址。也可以用 `./FolioArc.sh "/path/to/main.tex"` 直接打开文稿。
+
+[查看 Linux 验证范围](docs/LINUX.md#如何复核本版) · [下载校验文件](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/SHA256SUMS.txt)
 
 ## 系统架构
 
@@ -71,15 +72,15 @@ cd FolioArc-3.1.0
 
 ## 项目目录
 
-- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.cmd) 和 [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.sh) · Windows 和 Linux 启动入口
+- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.2.0/FolioArc.cmd) 和 [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.2.0/FolioArc.sh) · Windows 和 Linux 启动入口
 - [`folioarc/`](folioarc/) · 应用与智能体技能
   - [`SKILL.md`](folioarc/SKILL.md) 和 [`agents/`](folioarc/agents/) · 技能说明与客户端元数据
   - [`scripts/`](folioarc/scripts/) · 看板界面、本地服务、智能体接入与版本管理
   - [`assets/example/`](folioarc/assets/example/) · 可离线练习的多章节 LaTeX 样稿
   - [`references/`](folioarc/references/) · Markdown 与 HTML 使用手册
 - [`docs/`](docs/) · 接入指南、架构图和操作截图
-- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tools) · 运行环境安装、手册生成与发布检查
-- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tests) 和 [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/.github/workflows) · 自动化测试与跨平台验证
+- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/tools) · 运行环境安装、手册生成与发布检查
+- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/tests) 和 [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/.github/workflows) · 自动化测试与跨平台验证
 - [`licenses/`](licenses/) 和 [第三方声明](THIRD_PARTY_NOTICES.md) · 依赖许可
 
 <details>
@@ -98,11 +99,11 @@ cd FolioArc-3.1.0
 
 ## 从源码运行
 
-准备带 Tk 的 Python 3.12 和虚拟环境。在项目根目录执行以下命令。
+GitHub 自动生成的源码包不含离线运行环境。Linux 源码用户可联网运行 `bash FolioArc.sh`，需要 curl。若使用自行准备的 Python 3.12 和 Tk，在虚拟环境中执行以下命令。
 
 ```sh
 python -m pip install -r requirements.txt
 python -B -X utf8 folioarc/scripts/launcher.py
 ```
 
-[发布与校验文件](https://github.com/Supernova239/FolioArc/releases/tag/v3.1.0) · [迁移与恢复](folioarc/references/使用手册.md) · [更新日志](CHANGELOG.md) · [参与开发](https://github.com/Supernova239/FolioArc/blob/v3.1.0/CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[发布与校验文件](https://github.com/Supernova239/FolioArc/releases/tag/v3.2.0) · [迁移与恢复](folioarc/references/使用手册.md) · [更新日志](CHANGELOG.md) · [参与开发](https://github.com/Supernova239/FolioArc/blob/v3.2.0/CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

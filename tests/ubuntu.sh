@@ -12,13 +12,25 @@ if [[ "$1" == offline ]]; then
     [[ $(id -u) != 0 ]]
     if command -v python3 || command -v pandoc; then exit 1; fi
     export FOLIOARC_HOME=/tmp/review
-    "$start" --setup
+    # Corruption must leave a fresh launch retryable without editing installed state.
+    mv "$app/offline/python.tar.gz" "$app/offline/original.tar.gz"
+    printf 'incomplete' > "$app/offline/python.tar.gz"
+    if "$start" --setup >/tmp/bad.log 2>&1; then exit 1; fi
+    grep -q 'Python checksum mismatch' /tmp/bad.log
+    [[ ! -e "$app/.folioarc-linux" ]]
+    mv "$app/offline/original.tar.gz" "$app/offline/python.tar.gz"
+    echo 'PASS damaged runtime rejected before installation'
+    # Plain launch performs setup without a display, network, root or system Python.
+    "$start"
     "$app/.folioarc-linux/bin/python" -I -c 'import sys;print(sys.executable);assert sys.prefix=="/tmp/FolioArc test/.folioarc-linux"'
-    "$start" --no-open --demo
+    initial=$(stat -c '%i:%y' "$app/.folioarc-linux/.installed")
     "$start" --status | grep 'LIVE_URL=http://127.0.0.1:'
     "$start" --stop
     "$start" --setup
+    "$start" --no-open --demo
+    "$start" --stop
     if command -v python3; then exit 1; fi
+    [[ $(stat -c '%i:%y' "$app/.folioarc-linux/.installed") == "$initial" ]]
     echo 'PASS offline install, no system Python, headless sample and warm restart'
     exit 0
 fi

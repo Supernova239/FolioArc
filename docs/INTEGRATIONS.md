@@ -58,7 +58,7 @@
 
 ## 其他 stdio 客户端
 
-把下列示例中的占位符替换为绝对路径。Windows 首次启动后，解释器是解压目录里的 `runtime/python.exe`。Linux 先运行 `./FolioArc.sh --setup`，解释器是安装目录里的 `.folioarc-linux/bin/python`。无桌面运行时可为 MCP 服务设置环境变量 `FOLIOARC_NO_OPEN=1`，使用返回的本机地址。详见 [Linux 指南](LINUX.md)。`--root` 指向你的文稿项目。
+把下列示例中的占位符替换为绝对路径。Windows 首次启动后，解释器是解压目录里的 `runtime/python.exe`。Ubuntu 20.04、22.04、24.04 x86-64 用户解压同一个 Linux 离线包，先运行 `./FolioArc.sh --setup`，解释器是安装目录里的 `.folioarc-linux/bin/python`。无桌面运行时可为 MCP 服务设置环境变量 `FOLIOARC_NO_OPEN=1`，使用返回的本机地址。详见 [Linux 指南](LINUX.md)。`--root` 指向你的文稿项目。
 
 ```json
 {

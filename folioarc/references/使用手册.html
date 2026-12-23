@@ -9,7 +9,7 @@ button{cursor:pointer;border:1px solid #b7bfca;color:#234e70;background:transpar
 button[aria-pressed=true]{background:#234e70;color:#fff}#caption{min-height:2em;color:#234e70}
 img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background:white}section{max-width:790px;margin:auto}a{color:#234e70}
 </style>
-<main><header><strong>FolioArc</strong><span>v3.1.0　 / 　离线操作指南</span></header>
+<main><header><strong>FolioArc</strong><span>v3.2.0　 / 　离线操作指南</span></header>
 <h1>从选中一句话，到回看每一次修改</h1>
 <nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
@@ -17,8 +17,8 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <section><h2>第一次打开</h2>
 <p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动联网下载并核对 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
 <h2>Linux 快速开始</h2>
-<p>在 Ubuntu 24.04 x64 上准备 Python 3.12、venv、Tk、Pandoc 和中文字体。把 Linux 包解压到可写目录，运行 ./FolioArc.sh --demo 体验样稿，或直接运行 ./FolioArc.sh 打开启动器。首次联网安装依赖到 .folioarc-linux。用 ./FolioArc.sh --no-open 加文件路径输出本机地址，./FolioArc.sh --status 和 ./FolioArc.sh --stop 分别用于查看与停止最近绑定的看板。</p>
-<p>Linux 桌面可通过关联的 Office 应用编辑 DOCX 副本，保存关闭后在「Office 副本编辑」中取回、预览并确认导入。公式与格式请在相应应用复核。无剪贴板权限时，可手动复制交接指令。</p>
+<p>Ubuntu 20.04、22.04、24.04 的 x86-64 电脑共用一个 Linux 离线包。解压到可写目录，运行 ./FolioArc.sh。首次运行在 .folioarc-linux 中配置独立 Python，不需要 sudo。桌面环境打开启动器，点「体验离线样稿」即可练习。无桌面时直接输出本机样稿地址。用 ./FolioArc.sh --no-open 加文件路径输出本机地址，./FolioArc.sh --status 和 ./FolioArc.sh --stop 分别用于查看与停止最近绑定的看板。</p>
+<p>Linux 桌面可通过关联的 Office 应用编辑 DOCX 副本，保存关闭后在「Office 副本编辑」中取回、预览并确认导入。缺少可用的 Pandoc 时，看板用内置转换器显示常用公式。公式与格式请在相应应用复核。无剪贴板权限时，可手动复制交接指令。</p>
 <h2>主稿和多份资料</h2>
 <p>单独打开 Markdown 或 LaTeX 进入主稿。左侧文件夹图标或 Alt+4 打开同页文件栏。点「打开文件」，按 Ctrl 或 Shift 多选。第一个下拉框切换文件组，第二个切换工作文件。点「归档」查看原项目文件。点正文图标或 Alt+1 返回主稿。旧 Studio.cmd 和本机 /studio 链接也进入同一张看板。</p>
 <p>- 「当前主稿」与正文共用来源和版本。主稿的确认保存会写对应源文件。新建文件组在独立工作副本上审阅。点「查看来源」核对路径，完成后用「导出」保存所需版本。切回主稿不会自动覆盖源文件。迁移的旧文件组沿用原来的副本或源文件关系。</p>

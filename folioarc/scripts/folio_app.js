@@ -1,4 +1,4 @@
-/* FolioArc 3.1.0 — Original Workbench Controller */
+/* FolioArc 3.2.0 — Original Workbench Controller */
 (() => {
   'use strict';
 

@@ -62,10 +62,14 @@ jobs:
           docker pull "$image"
           (cd dist && sha256sum -c SHA256SUMS.txt)
           mkdir -p build/screens
-          docker run --rm --network=none --user "$(id -u):$(id -g)" -e HOME=/tmp             -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro" "$image"             bash /tests/ubuntu.sh offline "${{ matrix.ubuntu }}"
+          docker run --rm --network=none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro" "$image" \
+            bash /tests/ubuntu.sh offline "${{ matrix.ubuntu }}"
       - name: Test desktop, browser and LibreOffice in Ubuntu
         run: |
-          docker run --rm --shm-size=1g -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro"             -v "$PWD/build/screens:/work/build/screens" "ubuntu:${{ matrix.ubuntu }}"             bash /tests/ubuntu.sh review "${{ matrix.ubuntu }}"
+          docker run --rm --shm-size=1g -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro" \
+            -v "$PWD/build/screens:/work/build/screens" "ubuntu:${{ matrix.ubuntu }}" \
+            bash /tests/ubuntu.sh review "${{ matrix.ubuntu }}"
       - name: Collect synthetic screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -12,7 +12,7 @@ case "${1:-}" in
     -h|--help)
         printf '%s\n' 'FolioArc.sh [--no-open] [--demo | FILE ...]' \
           'FolioArc.sh --setup | --status | --stop' \
-          'No arguments: open the desktop chooser. The Linux x64 release installs offline.'
+          'No arguments: open the desktop chooser or print a local sample URL without a display.'
         exit 0 ;;
 esac
 if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
@@ -72,5 +72,9 @@ if [[ "${1:-}" == --setup ]]; then
     printf 'FolioArc | %s | %s\n' "$release" "$python"
     "$python" -V
     exec "$python" -I -B -m pip check
+fi
+if [[ -z "${DISPLAY:-}" ]]; then
+    export FOLIOARC_NO_OPEN=1
+    if (( $# == 0 )); then set -- --demo; fi
 fi
 exec "$python" -B -X utf8 "$root/folioarc/scripts/launcher.py" "$@"

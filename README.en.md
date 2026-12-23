@@ -2,7 +2,7 @@
 
 Read a manuscript, attach comments to passages and compare independent edits in one local review board. The author approves proposed changes and can revisit earlier versions.
 
-[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-windows-x64.zip) · [**Linux x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-linux-x64.tar.gz) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
+[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/FolioArc-3.2.0-windows-x64.zip) · [**Linux x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/FolioArc-3.2.0-linux-x64.tar.gz) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
 
 [Start a review](#start-a-review) · [Architecture](#architecture) · [Connect a conversation](#connect-a-conversation) · [Supporting documents](#work-with-supporting-documents) · [Repository map](#repository-map) · [From source](#from-source)
 
@@ -17,18 +17,17 @@ Read a manuscript, attach comments to passages and compare independent edits in 
 
 ### Linux quick start
 
-Download the Linux archive and run these commands from the download directory on Ubuntu 24.04 x86-64.
+Ubuntu 20.04, 22.04 and 24.04 x86-64 use the same offline archive. Download the Linux x64 asset and run these commands from a writable directory.
 
 ```bash
-sudo apt install python3.12 python3.12-venv python3-tk pandoc fonts-noto-cjk
-tar -xzf FolioArc-3.1.0-linux-x64.tar.gz
-cd FolioArc-3.1.0
-./FolioArc.sh --demo
+tar -xzf FolioArc-3.2.0-linux-x64.tar.gz
+cd FolioArc-3.2.0
+./FolioArc.sh
 ```
 
-The first run installs dependencies in `.folioarc-linux/`. Use `./FolioArc.sh` for the desktop launcher or pass document paths to open files. Without a display, `./FolioArc.sh --no-open --demo` prints a loopback URL for a browser on the same host. Use `--status` or `--stop` for the last bound project. Keep the port private. For MCP use the absolute path to `.folioarc-linux/bin/python` after setup.
+The launcher verifies the bundled Python 3.12 runtime and installs dependencies offline in `.folioarc-linux/`. No administrator access or system Python is required. Pass document paths to open files. Without a display, the same command prints a sample URL for a browser on the same host. Use `--status` or `--stop` for the last bound project. Keep the port private. For MCP use the absolute path to `.folioarc-linux/bin/python` after setup.
 
-[Linux guide (Chinese)](docs/LINUX.md) · [Checksums](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/SHA256SUMS.txt) · [Browser and integration tests](https://github.com/Supernova239/FolioArc/blob/v3.1.0/tests/browser_flow.py)
+[Linux guide (Chinese)](docs/LINUX.md) · [Checksums](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/SHA256SUMS.txt) · [Browser and integration tests](https://github.com/Supernova239/FolioArc/blob/v3.2.0/tests/browser_flow.py)
 
 ### Architecture
 
@@ -50,15 +49,15 @@ Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and 
 
 ### Repository map
 
-- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.cmd) and [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.sh) · Windows and Linux launchers
+- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.2.0/FolioArc.cmd) and [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.2.0/FolioArc.sh) · Windows and Linux launchers
 - [`folioarc/`](folioarc/) · Application and agent skill
   - [`SKILL.md`](folioarc/SKILL.md) and [`agents/`](folioarc/agents/) · Skill instructions and client metadata
   - [`scripts/`](folioarc/scripts/) · Review board, local server, agent connections and version history
   - [`assets/example/`](folioarc/assets/example/) · Offline LaTeX manuscript with multiple chapters
   - [`references/`](folioarc/references/) · Chinese manual in Markdown and HTML
 - [`docs/`](docs/) · Integration guide, architecture diagrams and screenshots
-- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tools) · Runtime setup, manual generation and release checks
-- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tests) and [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/.github/workflows) · Automated tests and cross-platform checks
+- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/tools) · Runtime setup, manual generation and release checks
+- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/tests) and [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.2.0/.github/workflows) · Automated tests and cross-platform checks
 - [`licenses/`](licenses/) and [third-party notices](THIRD_PARTY_NOTICES.md) · Dependency licenses
 
 <details>
@@ -77,6 +76,6 @@ Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and 
 
 ### From source
 
-In an environment with Python 3.12 and Tk, run `python -m pip install -r requirements.txt` followed by `python -B -X utf8 folioarc/scripts/launcher.py`.
+Source archives omit the offline runtime. Linux users can run `bash FolioArc.sh` with curl and internet access. In a virtual environment with Python 3.12 and Tk, run `python -m pip install -r requirements.txt` followed by `python -B -X utf8 folioarc/scripts/launcher.py`.
 
-[Release assets and checksums](https://github.com/Supernova239/FolioArc/releases/tag/v3.1.0) · [Security](SECURITY.md) · [Contributing](https://github.com/Supernova239/FolioArc/blob/v3.1.0/CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Release assets and checksums](https://github.com/Supernova239/FolioArc/releases/tag/v3.2.0) · [Security](SECURITY.md) · [Contributing](https://github.com/Supernova239/FolioArc/blob/v3.2.0/CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
