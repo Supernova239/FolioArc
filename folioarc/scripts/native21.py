@@ -36,6 +36,7 @@ def compare(a,b,e):
   if Counter(map(dump,old['revisions']))-Counter(map(dump,now['revisions'])):out['warnings'].append('旧作者修订已变更，需在 Word 中复核。')
  return out
 def word_pdf(p,dest):
+ require(os.name=='nt','Word 校样需要 Windows 桌面 Word')
  import pythoncom,win32com.client
  protect(p);z=safezip(p.read_bytes())
  require(not any(b'TargetMode="External"' in z.read(x) and b'oleObject' in z.read(x) for x in z.namelist() if x.endswith('.rels')),'含外部 OLE 对象，须人工导出')

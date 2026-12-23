@@ -32,7 +32,7 @@ jobs:
       - name: Prepare browser and desktop
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth fonts-noto-cjk pandoc libtk8.6
+          sudo apt-get install -y --no-install-recommends xvfb xauth fonts-noto-cjk pandoc libtk8.6 libreoffice-writer
           python -m pip install -r requirements-dev.txt playwright==1.56.0
           python -m playwright install chromium
       - name: Build and unpack the Linux distribution

@@ -98,7 +98,7 @@ function actions21(){
  let e=curr().e;extbar.replaceChildren(btn('章节目录',()=>{let out=text('div');out.id='outline'
  for(let [i,r] of R.entries())if(/^(?:#+ |\\(?:section|chapter|subsection))/.test(r.b.s)||i===0)out.append(btn(r.b.s.slice(0,50)||r.b.label,()=>{closeD();locate(r.b.id)}))
  dialog('章节与文件',out,...Object.entries(S.files).map(([k,f])=>btn(f.name,()=>go(k))))}),btn('关联选句',saveLink))
- if(!M&&['docx','pptx','xlsx'].includes(e))extbar.append(btn(e==='docx'?'Word 原生编辑':'Office 原生编辑',office))
- if(['tex','docx'].includes(e))extbar.append(btn('生成校样',compileUI),btn('查看校样',()=>proof()),btn('定位 PDF',()=>proof('proof-forward',{key:chosen().id})))
+ if(!M&&['docx','pptx','xlsx'].includes(e))extbar.append(btn(S.windowsOffice?(e==='docx'?'Word 原生编辑':'Office 原生编辑'):'Office 副本编辑',office))
+ if(e==='tex'||(e==='docx'&&S.windowsOffice))extbar.append(btn('生成校样',compileUI),btn('查看校样',()=>proof()),btn('定位 PDF',()=>proof('proof-forward',{key:chosen().id})))
  if(['svg','csv','tsv','xlsx','png','jpg','jpeg'].includes(e))extbar.append(btn('科研图表',plotUI))
 }

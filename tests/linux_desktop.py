@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import tkinter as tk
+from PIL import ImageGrab
 from pathlib import Path
 from unittest.mock import patch
 
@@ -28,6 +29,10 @@ with tempfile.TemporaryDirectory() as d:
     def launch(window):
         window.update()
         assert window.title() == 'FolioArc' and window.winfo_viewable()
+        screens = Path.cwd() / 'build/screens'
+        screens.mkdir(parents=True, exist_ok=True)
+        x, y = window.winfo_rootx(), window.winfo_rooty()
+        ImageGrab.grab((x, y, x + window.winfo_width(), y + window.winfo_height())).save(screens / 'launcher.png')
         buttons = {c.cget('text'): c for c in widgets(window) if isinstance(c, tk.Button)}
         assert '接入智能体' in buttons
         window.after(100, buttons['体验离线样稿'].invoke)

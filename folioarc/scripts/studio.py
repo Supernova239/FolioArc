@@ -304,7 +304,7 @@ class Desk:
   if act=='lookup':
    result=lookup(d['doi']);h.set('verify'+hkey(dump([d['doi'],base,k,d.get('key')])),result);return result
   if act=='convert':
-   require(e in ['rtf','doc','odt'],'不可转换');return dict(path=converted(h,p))
+   require(os.name=='nt' and e in ['rtf','doc','odt'],'转换需要 Windows 桌面 Word');return dict(path=converted(h,p))
   if act=='alignment':
    x=self.view(k,d['base'],d.get('page',0))[0]
    y=self.view(d['other'],d['base'],0)[0]
@@ -365,7 +365,7 @@ class Desk:
      if n.get('manual_at')==v['id']:continue
      if any((z.get('origin') or {}).get('note')==n['id'] for z in versions):
       n['status']='已执行' if n['id'] in active[v['id']] else '待办'
-    return dict(version=v['id'],files={i:dict(path=str(f),name=f.name,e=ext(f)) for i,f in h.paths.items()},versions=versions,controls=controls,options=self.options+self.foreign()+self.legacy(),notes=self.notes,terms=h.meta('terms',''),home=str(h.home),refs=research.refs(h,v),locked=bool(self.service and self.service.mode!='markdown'))
+    return dict(version=v['id'],windowsOffice=(os.name=='nt'),files={i:dict(path=str(f),name=f.name,e=ext(f)) for i,f in h.paths.items()},versions=versions,controls=controls,options=self.options+self.foreign()+self.legacy(),notes=self.notes,terms=h.meta('terms',''),home=str(h.home),refs=research.refs(h,v),locked=bool(self.service and self.service.mode!='markdown'))
    if act=='compare':
     a,b=d['a'],d['b'];page=d.get('page',0)
     x,xb,_=self.view(k,a,page,d.get('ocr',False));y,yb,v=self.view(k,b,page,d.get('ocr',False)) if a!=b else (x,xb,None)

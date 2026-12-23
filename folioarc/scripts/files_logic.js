@@ -240,7 +240,7 @@ on('out',()=>{
  if(src.options.length)box.append(text('h3','图源数据 · 横轴列 / 纵轴列'),line(src,x,y),btn('生成折线图候选',async()=>{let o=await api('plot',{source:src.value,x:Number(x.value)-1,y:Number(y.value)-1});closeD();S=await api('state');lists();await compare(o)}))
  }
  if(e==='pdf')action('导出可编辑文字稿','export',{pdf:true})
- if(['doc','odt','rtf'].includes(e))action('使用本机 Word 转换为 DOCX 副本','convert')
+ if(S.windowsOffice&&['doc','odt','rtf'].includes(e))action('使用本机 Word 转换为 DOCX 副本','convert')
  if(['png','jpg','jpeg'].includes(e)&&!M){let f=text('input');f.type='file';f.accept='image/png,image/jpeg';box.append(f,btn('确认更换图件',async()=>{let file=f.files[0];if(!file)return;let value=await new Promise(ok=>{let reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.readAsDataURL(file)});await api('picture',{source:file.name,value,confirm:true});closeD();await refresh(true)}))}
  dialog('导出与图件 · '+curr().name,box,card('版本库 '+S.home))
 })

@@ -223,6 +223,47 @@ def handoff(board, page):
         print('PASS stdio MCP, scoped handoff, author approval, undo/redo, restart')
 
 
+def libreoffice(board, page):
+    """Round-trip a DOCX via a private LibreOffice profile and the real approval UI."""
+    root = board.folder / 'project'
+    root.mkdir()
+    original = root / 'review.docx'
+    doc = Document()
+    doc.add_paragraph('Original paragraph')
+    doc.save(original)
+    initial = original.read_bytes()
+    url = board.start(original)
+    group = url.split('#files/')[1]
+    state = board.post('files', group=group, act='state')
+    k, = state['files']
+    managed = Path(state['files'][k]['path'])
+    session = board.post('files', group=group, act='native-start', k=k,
+                         base=state['version'], launch=False)
+    copy = Path(session['path'])
+    assert copy.resolve().is_relative_to(board.folder) and copy != managed != original
+    staged = board.folder / copy.name
+    doc = Document(copy)
+    doc.add_paragraph('Writer round trip')
+    doc.save(staged)
+    subprocess.run(['libreoffice', '-env:UserInstallation=' + (board.folder / 'lo').as_uri(),
+                    '--headless', '--convert-to', 'docx', '--outdir', str(copy.parent), str(staged)],
+                   check=True, timeout=45)
+    assert any('Writer round trip' in p.text for p in Document(copy).paragraphs)
+    page.goto(url)
+    panel = page.locator('#fa-files')
+    expect(panel.locator('#paper')).to_contain_text('Original paragraph')
+    expect(panel.get_by_role('button', name='生成校样')).to_have_count(0)
+    panel.get_by_role('button', name='Office 副本编辑').click()
+    panel.get_by_role('button', name='取回并核对').click()
+    accept = panel.get_by_role('button', name='确认写入当前稿')
+    expect(accept).to_be_visible()
+    assert managed.read_bytes() == initial
+    accept.click()
+    eventually(lambda: managed.read_bytes() == copy.read_bytes())
+    assert original.read_bytes() == initial
+    print('PASS LibreOffice DOCX round trip, preview, working copy approval and original protection')
+
+
 def parallel_clients(board, page):
     """Exercise actual child processes with synthetic, credential-free responses."""
     root = board.folder / 'cli-test'
@@ -261,7 +302,7 @@ def parallel_clients(board, page):
         assert draft.read_bytes() == original
     finally:
         signals.touch()
-    task = url + '?id=' + row['id']
+    task = url.rstrip('/') + '?id=' + row['id']
     eventually(lambda: not read_json(task)['job'])
     saved = read_json(task)
     assert len(saved['options']) == 4, [run['status'] for run in saved['runs']]
@@ -327,7 +368,7 @@ if __name__ == '__main__':
         try:
             print('Browser', browser.version, flush=True)
             failures = []
-            for test in (sample, handoff, documents) + ((parallel_clients,) if LINUX else ()):
+            for test in (sample, handoff, documents) + ((parallel_clients, libreoffice) if LINUX else ()):
                 print('Running', test.__name__, flush=True)
                 try:
                     with session(browser) as (board, page):
