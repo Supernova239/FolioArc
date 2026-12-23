@@ -21,6 +21,8 @@ from reportlab.pdfgen.canvas import Canvas
 APP = Path(sys.argv[1]).resolve()
 LINUX = sys.platform.startswith('linux')
 PYTHON = APP / '.folioarc-linux/bin/python' if LINUX else Path(sys.executable)
+if os.name == 'nt' and (APP / 'runtime/python.exe').is_file():
+    PYTHON = APP / 'runtime/python.exe'
 SCRIPTS = APP / 'folioarc/scripts'
 START = [APP / 'FolioArc.sh'] if LINUX else [PYTHON, '-B', '-X', 'utf8', SCRIPTS / 'launcher.py']
 SHOTS = Path.cwd() / 'build/screens'

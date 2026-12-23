@@ -128,6 +128,7 @@ def candidates(k):
         for sub in (('OpenAI/Codex/bin','Codex/bin','') if k=='codex' else ('Antigravity/bin','Google/Antigravity/bin','Antigravity','')):
             yield base/sub/name
     if k=='agy':
+        yield local/'agy/bin'/name
         yield Path.home()/'.antigravity/bin'/name
         yield Path.home()/'.antigravity/antigravity-cli/bin'/name
         return
