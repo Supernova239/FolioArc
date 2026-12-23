@@ -1,5 +1,12 @@
 # FolioArc
 
+## v3.1.0
+
+- 新增 Linux x64 包。`FolioArc.sh` 管理独立环境，支持桌面启动、无桌面打开文件、状态查询与停止。
+- 看板保留可手动复制的 MCP 交接指令，兼容 Linux 上通过 npm 安装的 Codex 入口。
+- Linux 可取回 Office 副本，隐藏依赖 Windows Word 的校样和旧格式转换入口。Tectonic 选择器识别 Linux 可执行文件。
+- 增加从解压包启动的 Ubuntu 测试，覆盖 Tk、Chromium、版本回退、MCP、LibreOffice 和两个并行的客户端测试进程。[使用说明](docs/LINUX.md)
+
 ## v3.0.0
 
 - 在主看板中处理正文、文件组和归档。Alt+4 打开文件，Alt+1 回到正文。

@@ -2,7 +2,7 @@
 
 Read a manuscript, attach comments to passages and compare independent edits in one local review board. The author approves proposed changes and can revisit earlier versions.
 
-[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.0.0/FolioArc-3.0.0-windows-x64-r2.zip) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
+[**Windows x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-windows-x64.zip) · [**Linux x64 download**](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/FolioArc-3.1.0-linux-x64.tar.gz) · [MCP quick start](docs/INTEGRATIONS.md) · [中文](README.md)
 
 [Start a review](#start-a-review) · [Architecture](#architecture) · [Connect a conversation](#connect-a-conversation) · [Supporting documents](#work-with-supporting-documents) · [Repository map](#repository-map) · [From source](#from-source)
 
@@ -10,10 +10,25 @@ Read a manuscript, attach comments to passages and compare independent edits in 
 
 ### Start a review
 
-1. Extract the ZIP to a writable folder and double-click `FolioArc.cmd`. The first launch downloads Python and pinned packages into that folder and checks their hashes. Open the built-in example for offline review. The interface is in Chinese.
+1. On Windows x64, extract the ZIP to a writable folder and double-click `FolioArc.cmd`. The first launch downloads and verifies Python and pinned packages. On Linux x64, follow the [Linux quick start](#linux-quick-start). Open the built-in example for offline review. The interface is in Chinese.
 2. Select text, write a comment or link related passages. Use the pending list to review multiple comments.
 3. Review the selected context and choose your configured agents. Compare alternatives as they arrive. You can accept an early result and keep later proposals for reference.
 4. Approve the preview to write an edit. Use Ctrl+Z to undo, Ctrl+Y to redo and **存为版本** to keep a milestone.
+
+### Linux quick start
+
+Download the Linux archive and run these commands from the download directory on Ubuntu 24.04 x86-64.
+
+```bash
+sudo apt install python3.12 python3.12-venv python3-tk pandoc fonts-noto-cjk
+tar -xzf FolioArc-3.1.0-linux-x64.tar.gz
+cd FolioArc-3.1.0
+./FolioArc.sh --demo
+```
+
+The first run installs dependencies in `.folioarc-linux/`. Use `./FolioArc.sh` for the desktop launcher or pass document paths to open files. Without a display, `./FolioArc.sh --no-open --demo` prints a loopback URL for a browser on the same host. Use `--status` or `--stop` for the last bound project. Keep the port private. For MCP use the absolute path to `.folioarc-linux/bin/python` after setup.
+
+[Linux guide (Chinese)](docs/LINUX.md) · [Checksums](https://github.com/Supernova239/FolioArc/releases/download/v3.1.0/SHA256SUMS.txt) · [Browser and integration tests](https://github.com/Supernova239/FolioArc/blob/v3.1.0/tests/browser_flow.py)
 
 ### Architecture
 
@@ -31,19 +46,19 @@ For direct generation from the board, use **配置本机** to register a local, 
 
 ### Work with supporting documents
 
-Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and Markdown, compare versions, edit Markdown, inspect tables and images, navigate PDFs or use Word tracked changes. Native Word operations require desktop Word on Windows. New file groups use working copies. Export the selected version to share it. Saving the primary manuscript can update its source.
+Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and Markdown, compare versions, edit Markdown, inspect tables and images, navigate PDFs or use Word tracked changes. Linux supports importing an edited Office copy. Automatic Word proofs require desktop Word on Windows. New file groups use working copies. Export the selected version to share it. Saving the primary manuscript can update its source.
 
 ### Repository map
 
-- [`FolioArc.cmd`](FolioArc.cmd) and [`FolioArc.command`](FolioArc.command) · Desktop entry points
+- [`FolioArc.cmd`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.cmd) and [`FolioArc.sh`](https://github.com/Supernova239/FolioArc/blob/v3.1.0/FolioArc.sh) · Windows and Linux launchers
 - [`folioarc/`](folioarc/) · Application and agent skill
   - [`SKILL.md`](folioarc/SKILL.md) and [`agents/`](folioarc/agents/) · Skill instructions and client metadata
   - [`scripts/`](folioarc/scripts/) · Review board, local server, agent connections and version history
   - [`assets/example/`](folioarc/assets/example/) · Offline LaTeX manuscript with multiple chapters
   - [`references/`](folioarc/references/) · Chinese manual in Markdown and HTML
 - [`docs/`](docs/) · Integration guide, architecture diagrams and screenshots
-- [`tools/`](tools/) · Runtime setup, manual generation and release checks
-- [`tests/`](tests/) and [`.github/workflows/`](.github/workflows/) · Automated tests and cross-platform checks
+- [`tools/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tools) · Runtime setup, manual generation and release checks
+- [`tests/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/tests) and [`.github/workflows/`](https://github.com/Supernova239/FolioArc/tree/v3.1.0/.github/workflows) · Automated tests and cross-platform checks
 - [`licenses/`](licenses/) and [third-party notices](THIRD_PARTY_NOTICES.md) · Dependency licenses
 
 <details>
@@ -64,4 +79,4 @@ Open Files with Alt+4 and return to the manuscript with Alt+1. Review LaTeX and 
 
 In an environment with Python 3.12 and Tk, run `python -m pip install -r requirements.txt` followed by `python -B -X utf8 folioarc/scripts/launcher.py`.
 
-[Release assets and checksums](https://github.com/Supernova239/FolioArc/releases/tag/v3.0.0) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Release assets and checksums](https://github.com/Supernova239/FolioArc/releases/tag/v3.1.0) · [Security](SECURITY.md) · [Contributing](https://github.com/Supernova239/FolioArc/blob/v3.1.0/CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

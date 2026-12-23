@@ -13,9 +13,12 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <h1>从选中一句话，到回看每一次修改</h1>
 <nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
-<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a></p>
+<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a> · <a href="../../docs/LINUX.md">Linux 指南</a></p>
 <section><h2>第一次打开</h2>
 <p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动联网下载并核对 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
+<h2>Linux 快速开始</h2>
+<p>在 Ubuntu 24.04 x64 上准备 Python 3.12、venv、Tk、Pandoc 和中文字体。把 Linux 包解压到可写目录，运行 ./FolioArc.sh --demo 体验样稿，或直接运行 ./FolioArc.sh 打开启动器。首次联网安装依赖到 .folioarc-linux。用 ./FolioArc.sh --no-open 加文件路径输出本机地址，./FolioArc.sh --status 和 ./FolioArc.sh --stop 分别用于查看与停止最近绑定的看板。</p>
+<p>Linux 桌面可通过关联的 Office 应用编辑 DOCX 副本，保存关闭后在「Office 副本编辑」中取回、预览并确认导入。公式与格式请在相应应用复核。无剪贴板权限时，可手动复制交接指令。</p>
 <h2>主稿和多份资料</h2>
 <p>单独打开 Markdown 或 LaTeX 进入主稿。左侧文件夹图标或 Alt+4 打开同页文件栏。点「打开文件」，按 Ctrl 或 Shift 多选。第一个下拉框切换文件组，第二个切换工作文件。点「归档」查看原项目文件。点正文图标或 Alt+1 返回主稿。旧 Studio.cmd 和本机 /studio 链接也进入同一张看板。</p>
 <p>- 「当前主稿」与正文共用来源和版本。主稿的确认保存会写对应源文件。新建文件组在独立工作副本上审阅。点「查看来源」核对路径，完成后用「导出」保存所需版本。切回主稿不会自动覆盖源文件。迁移的旧文件组沿用原来的副本或源文件关系。</p>
@@ -34,10 +37,10 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <p>- Windows 首次安装完成后，本地阅读、批注和版本管理可离线使用。可选 OCR 从 PyPI 安装，大小取决于平台，可能达数百 MB。各包和模型按其自身许可使用。Pandoc、Office、完整 TeX、第三方模型另行提供。联网前确认资料允许发送。</p>
 <h2>升级、退出与备份</h2>
 <p>保存旧版草稿并停止旧服务。启动器选「导入旧版项目」，选择包含 projects、md_sessions 或 desks 的旧状态目录。导入程序复制并核对数据库、版本对象、工作副本与已写盘草稿。冲突不覆盖。仅存在浏览器的内容需先在旧版保存。移动原始项目后需重新核实绑定。</p>
-<p>Windows 默认状态位于本机应用数据目录下的 FolioArc/folioarc。可用 FOLIOARC_HOME 指定独立父目录。备份时保留原资料和状态目录，停止服务后再复制。移动软件之前先移除旧连接器，移动后重新登记。关闭标签不会自动停止本地服务，可从 folioarc/Stop.cmd 停止当前项目。分享时只发送经过复查的导出文件。</p>
+<p>Windows 默认状态位于本机应用数据目录下的 FolioArc/folioarc，Linux 默认为 ~/.local/state/FolioArc/folioarc。可用 FOLIOARC_HOME 指定独立父目录。备份时保留原资料和状态目录，停止服务后再复制。移动软件之前先移除旧连接器，移动后重新登记。关闭标签不会自动停止本地服务，Windows 可用 folioarc/Stop.cmd，Linux 可用 ./FolioArc.sh --stop。分享时只发送经过复查的导出文件。</p>
 <p>遇到页面更新提示时先复制未保存内容，再刷新。不要反复确认保存。正文与候选版本不一致时重新定位选段。恢复范围有疑问时先导出两版再核对。</p></section></main>
 <script>
-const steps=[['01　打开主稿','tex-first','解压后启动 FolioArc，选择离线样稿。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
+const steps=[['01　打开主稿','tex-first','从启动器打开离线样稿，或在 Linux 上运行 ./FolioArc.sh --demo。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
 const nav=document.querySelector('nav'),img=document.querySelector('img');
 steps.forEach(([name,file,text],i)=>{const b=document.createElement('button');b.textContent=name;nav.append(b);
  b.onclick=()=>{for(const n of nav.children)n.setAttribute('aria-pressed',String(b===n));img.src='../../docs/'+file+'.png';img.alt=name;document.getElementById('caption').textContent=text};if(!i)b.click()})

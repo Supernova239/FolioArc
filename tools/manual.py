@@ -24,10 +24,10 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <h1>从选中一句话，到回看每一次修改</h1>
 <nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
-<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a></p>
+<p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a> · <a href="../../docs/LINUX.md">Linux 指南</a></p>
 <section>""" + '\n'.join(body) + """</section></main>
 <script>
-const steps=[['01　打开主稿','tex-first','解压后启动 FolioArc，选择离线样稿。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
+const steps=[['01　打开主稿','tex-first','从启动器打开离线样稿，或在 Linux 上运行 ./FolioArc.sh --demo。正文、目录和批注显示在同一页。'],['02　划选与批注','select','选中原句，点选区批注或 AI 分析。核对原文和发送范围。'],['03　比较两版','compare','左栏打开文件。A 为初稿，B 为手动修改后的稿件。AI 候选也需核对后确认采纳。'],['04　撤销与历史','history','点历史版本查看来源和分支。用撤销或重做返回相邻状态，不会新增大版本。']];
 const nav=document.querySelector('nav'),img=document.querySelector('img');
 steps.forEach(([name,file,text],i)=>{const b=document.createElement('button');b.textContent=name;nav.append(b);
  b.onclick=()=>{for(const n of nav.children)n.setAttribute('aria-pressed',String(b===n));img.src='../../docs/'+file+'.png';img.alt=name;document.getElementById('caption').textContent=text};if(!i)b.click()})

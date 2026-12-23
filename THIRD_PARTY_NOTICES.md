@@ -5,7 +5,7 @@ FolioArc builds on the public FolioLab 2.7.1 distribution. Changes include the s
 - [Scientific Project Viewer](https://github.com/deathcats4/scientific-project-viewer/tree/31f82c8487923b1012455f7ad59126d8d0169056), MIT. See [upstream license](folioarc/scripts/vendor/LICENSE). Bundled viewer modules and templates were adapted for local integration.
 - PaperDiff Studio components, MIT. See [notice](folioarc/scripts/vendor/scripts/PAPERDIFF_LICENSE.txt).
 - [latex2mathml](https://github.com/roniemartinez/latex2mathml/tree/3.81.1), [MIT](licenses/latex2mathml-MIT.txt).
-- On first launch, the Windows setup obtains [CPython from Astral](https://github.com/astral-sh/python-build-standalone/releases/tag/20260211) and downloads pinned wheels from [PyPI](https://pypi.org/). See [the dependency lock](tools/windows-py312.lock), runtime/LICENSE.txt and distribution notices in runtime/Lib/site-packages. Python, Tk, native libraries, fonts and PDFium retain their respective terms.
+- On first launch, the Windows setup obtains [CPython from Astral](https://github.com/astral-sh/python-build-standalone/releases/tag/20260211) and downloads pinned wheels from [PyPI](https://pypi.org/). See [the dependency lock](https://github.com/Supernova239/FolioArc/blob/v3.1.0/tools/windows-py312.lock), runtime/LICENSE.txt and distribution notices in runtime/Lib/site-packages. Python, Tk, native libraries, fonts and PDFium retain their respective terms.
 - Agent executables, Office, Pandoc, TeX distributions, external OCR models and sign-in state are not supplied. Installing optional packages may download software with separate licenses.
 
 Screenshots show synthetic documents. The sample citation is a display fixture, not a research reference.

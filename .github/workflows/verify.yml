@@ -48,6 +48,13 @@ jobs:
         run: xvfb-run -a "$APP/.folioarc-linux/bin/python" -B tests/linux_desktop.py "$APP"
       - name: Review documents in Chromium without a desktop
         run: env -u DISPLAY python -B tests/browser_flow.py "$APP"
+      - name: Preserve the tested build and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-builds
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
       - name: Collect synthetic screenshots
         if: always()
         uses: actions/upload-artifact@v4

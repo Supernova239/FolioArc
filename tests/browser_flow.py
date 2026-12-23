@@ -51,7 +51,8 @@ class Board:
     def __init__(self, folder):
         self.folder = folder.resolve()
         self.env = dict(os.environ, FOLIOARC_HOME=str(folder / 'state'),
-                        CODEX_HOME=str(folder / 'client'), FOLIOARC_NO_OPEN='1')
+                        CODEX_HOME=str(folder / 'client'))
+        self.env.pop('FOLIOARC_NO_OPEN', None)
         self.env.pop('SPVPLUS_ID', None)
         self.env.pop('SPV_PORT', None)
         self.url = None
@@ -138,7 +139,8 @@ def sample(board, page):
 @contextmanager
 def mcp(board, project):
     process = subprocess.Popen([PYTHON, '-B', '-X', 'utf8', SCRIPTS / 'bridge.py', '--root', project],
-                               cwd=board.folder, env=board.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                               cwd=board.folder, env=dict(board.env, FOLIOARC_NO_OPEN='1'),
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     serial = 0
 
     def rpc(method, **params):
