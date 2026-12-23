@@ -1,37 +1,76 @@
 #!/usr/bin/env bash
-# Keep paths supplied by the caller relative to the caller's directory.
+# Resolve the application without changing how user document paths are interpreted.
 set -euo pipefail
 umask 077
 root=$(cd -- "$(dirname -- "$0")" && pwd -P)
-venv="$root/.folioarc-linux"
-python="$venv/bin/python"
-req="$root/requirements.txt"
-scripts="$root/folioarc/scripts"
-
+envdir="$root/.folioarc-linux"
+python="$envdir/bin/python"
+lock="$root/tools/linux-py312.lock"
+runtime="$root/tools/linux-runtime.lock"
+offline="$root/offline"
 case "${1:-}" in
-  -h|--help)
-    printf '%s\n' 'FolioArc.sh [--no-open] [--demo | FILE ...]' \
-      'FolioArc.sh --setup | --status | --stop' \
-      'Without a file, launch the desktop chooser. --no-open prints a loopback URL.'
-    exit 0 ;;
+    -h|--help)
+        printf '%s\n' 'FolioArc.sh [--no-open] [--demo | FILE ...]' \
+          'FolioArc.sh --setup | --status | --stop' \
+          'No arguments: open the desktop chooser. The Linux x64 release installs offline.'
+        exit 0 ;;
 esac
-if [[ ! -x "$python" ]]; then
-    base=${FOLIOARC_PYTHON:-python3.12}
-    if ! "$base" -c 'import sys; sys.exit(sys.version_info[:2] != (3,12))' 2>/dev/null; then
-        echo 'Python 3.12 is required. Set FOLIOARC_PYTHON to its executable.' >&2
-        exit 1
-    fi
-    "$base" -m venv "$venv" || { echo 'Install the Python 3.12 venv module and retry.' >&2; exit 1; }
-fi
-if ! "$python" -c 'import pip, sys; sys.exit(sys.version_info[:2] != (3,12))'; then
-    echo 'Check Python 3.12 and venv. Remove only the generated .folioarc-linux directory to rebuild.' >&2
+if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
+    echo 'This package requires x86-64 Linux.' >&2
     exit 1
 fi
-if ! cmp -s "$req" "$venv/installed.txt"; then
-    "$python" -m pip install --disable-pip-version-check --only-binary=:all: -r "$req" >&2
-    cp -- "$req" "$venv/installed.txt"
+# The portable environment must not inherit another Python installation.
+unset PYTHONHOME PYTHONPATH PYTHONUSERBASE VIRTUAL_ENV
+export PYTHONNOUSERSITE=1
+release=$(awk -F= '/^PRETTY_NAME=/{gsub(/"/,"",$2); print $2}' /etc/os-release 2>/dev/null || echo Linux)
+stamp=$(cat "$lock" "$runtime" | sha256sum | cut -d' ' -f1)
+ready() {
+    [[ -x "$python" && -f "$envdir/.installed" && $(<"$envdir/.installed") == "$stamp" ]]
+}
+if ! ready; then
+    (
+        flock -x 9
+        if ready; then exit 0; fi
+        if [[ -e "$envdir" || -L "$envdir" ]]; then
+            echo 'An older or incomplete environment exists. Extract FolioArc to a fresh folder.' >&2
+            exit 1
+        fi
+        echo "FolioArc | $release | setting up private Python 3.12" >&2
+        stage=$(mktemp -d "$root/.folioarc-setup-XXXXXXXX")
+        trap 'rm -rf -- "$stage"' EXIT
+        if [[ -n "${FOLIOARC_PYTHON:-}" ]]; then
+            "$FOLIOARC_PYTHON" -I -c 'import sys; sys.exit(sys.version_info[:2] != (3,12))' ||
+                { echo 'FOLIOARC_PYTHON requires Python 3.12.' >&2; exit 1; }
+            "$FOLIOARC_PYTHON" -I -m venv "$stage/python"
+        else
+            read -r expected url < "$runtime"
+            archive="$offline/python.tar.gz"
+            if [[ ! -d "$offline" ]]; then
+                archive="$stage/python.tar.gz"
+                curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --connect-timeout 25 "$url" -o "$archive"
+            fi
+            actual=$(sha256sum < "$archive")
+            [[ "${actual%% *}" == "$expected" ]] || { echo 'Python checksum mismatch.' >&2; exit 1; }
+            tar -xzf "$archive" -C "$stage" --no-same-owner
+        fi
+        exe="$stage/python/bin/python"
+        source=(--index-url https://pypi.org/simple)
+        if [[ -d "$offline" ]]; then
+            source=(--no-index --find-links "$offline/wheels")
+        fi
+        export PIP_CONFIG_FILE=/dev/null
+        "$exe" -I -B -m pip --isolated install --disable-pip-version-check --only-binary=:all: \
+            --require-hashes --no-cache-dir --no-compile --no-warn-script-location --progress-bar off \
+            "${source[@]}" -r "$lock" >&2
+        "$exe" -I -B -m pip check >&2
+        "$exe" -I -B -c 'import sys, lxml.etree, PIL.Image, pypdf, pypdfium2, pdfminer.high_level, tomlkit, latex2mathml.converter, matplotlib; assert sys.version_info[:2] == (3, 12)'
+        printf '%s\n' "$stamp" > "$stage/python/.installed"
+        mv -T -- "$stage/python" "$envdir"
+    ) 9>"$root/.folioarc-setup.lock"
 fi
-case "${1:-}" in
-    --setup) "$python" -m pip check; exit ;;
-esac
-exec "$python" -B -X utf8 "$scripts/launcher.py" "$@"
+if [[ "${1:-}" == --setup ]]; then
+    printf 'FolioArc | %s | %s\n' "$release" "$python"
+    "$python" -V
+    exec "$python" -I -B -m pip check
+fi
+exec "$python" -B -X utf8 "$root/folioarc/scripts/launcher.py" "$@"

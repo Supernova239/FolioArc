@@ -26,6 +26,37 @@ def mathml(values):
     def convert(flags,data):
         return subprocess.run([exe,'--sandbox',*flags],input=data,capture_output=True,check=True,
                               creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),timeout=16).stdout
+    try:
+        return _pandoc_math(values,convert)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return [_local_math(tex, display) for display,tex in values]
+
+
+def _local_math(tex, display):
+    # Only re-emit a small MathML vocabulary, never markup embedded in the input.
+    import xml.etree.ElementTree as ET
+    from latex2mathml.converter import convert
+    fallback='<code class="ra-unresolved">'+esc(tex)+'</code>'
+    if len(tex)>4096 or re.search(r'\\(?:href|url|style|html|class|include|input|def|newcommand)', tex):
+        return fallback
+    try:
+        root=ET.fromstring(convert(tex,display='block' if display else 'inline'))
+        for node in root.iter():
+            node.tag=node.tag.removeprefix('{http://www.w3.org/1998/Math/MathML}')
+            if node.tag not in {'math','mrow','mi','mo','mn','ms','mtext','mspace','msub','msup','msubsup',
+                               'mover','munder','munderover','mfrac','mroot','msqrt','mstyle','mpadded',
+                               'mphantom','mtable','mtr','mtd','mmultiscripts','mprescripts','none','menclose'}:
+                return fallback
+            node.attrib={k:v for k,v in node.attrib.items() if k in
+                         {'display','displaystyle','mathvariant','stretchy','accent','width','linethickness',
+                          'columnalign','rowalign','scriptlevel','fence','separator','largeop','movablelimits'}}
+        root.set('xmlns','http://www.w3.org/1998/Math/MathML')
+        return ET.tostring(root,encoding='unicode',short_empty_elements=False)
+    except Exception:
+        return fallback
+
+
+def _pandoc_math(values,convert):
     version=json.loads(convert(['-f','markdown','-t','json'],b''))['pandoc-api-version']
     nodes=[]
     for display,s in values:

@@ -19,7 +19,7 @@ jobs:
       - run: python -B -X utf8 tools/audit.py
       - run: python -B -X utf8 tools/manual.py
       - run: git diff --exit-code
-  linux-review:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -29,37 +29,48 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Prepare browser and desktop
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth fonts-noto-cjk pandoc libtk8.6 libreoffice-writer
-          python -m pip install -r requirements-dev.txt playwright==1.56.0
-          python -m playwright install chromium
-      - name: Build and unpack the Linux distribution
+      - name: Build once for all Ubuntu versions
         run: |
           python tools/package.py dist
           (cd dist && sha256sum -c SHA256SUMS.txt)
-          dest="$RUNNER_TEMP/FolioArc test"
-          mkdir "$dest"
-          tar xzf dist/*-linux-x64.tar.gz --strip-components=1 -C "$dest"
-          echo "APP=$dest" >> "$GITHUB_ENV"
-          "$dest/FolioArc.sh" --setup
-      - name: Start the desktop launcher under Xvfb
-        run: xvfb-run -a "$APP/.folioarc-linux/bin/python" -B tests/linux_desktop.py "$APP"
-      - name: Review documents in Chromium without a desktop
-        run: env -u DISPLAY python -B tests/browser_flow.py "$APP"
-      - name: Preserve the tested build and checksums
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: tested-builds
+          name: release-candidate
           path: dist/
           if-no-files-found: error
+          compression-level: 0
           retention-days: 7
+  linux-review:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ['20.04', '22.04', '24.04']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate
+          path: dist
+      - name: Install offline on a bare Ubuntu system without Python
+        run: |
+          image="ubuntu:${{ matrix.ubuntu }}"
+          docker pull "$image"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          mkdir -p build/screens
+          docker run --rm --network=none --user "$(id -u):$(id -g)" -e HOME=/tmp             -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro" "$image"             bash /tests/ubuntu.sh offline "${{ matrix.ubuntu }}"
+      - name: Test desktop, browser and LibreOffice in Ubuntu
+        run: |
+          docker run --rm --shm-size=1g -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro"             -v "$PWD/build/screens:/work/build/screens" "ubuntu:${{ matrix.ubuntu }}"             bash /tests/ubuntu.sh review "${{ matrix.ubuntu }}"
       - name: Collect synthetic screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: linux-review
+          name: ubuntu-${{ matrix.ubuntu }}
           path: build/screens/*.png
           if-no-files-found: ignore
           retention-days: 7

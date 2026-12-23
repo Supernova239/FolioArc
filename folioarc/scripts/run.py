@@ -7,7 +7,7 @@ def pandoc():
     p=shutil.which('pandoc') or str(Path.home()/'AppData/Local/Pandoc/pandoc.exe')
     return p if Path(p).is_file() else ''
 def show():
-    print('工具',APP,VERSION,'\nPython',sys.version.split()[0],'\nPandoc',pandoc() or '缺失，数学公式将显示源文','\n本地状态',SPACE)
+    print('工具',APP,VERSION,'\nPython',sys.version.split()[0],'\nPandoc',pandoc() or '未找到，使用内置数学公式转换','\n本地状态',SPACE)
     if (SPACE/'active').exists():
         c,r,p=load()
         print('当前主稿',r/c['main'],'\n本项目状态',p)

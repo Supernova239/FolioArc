@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 /.folioarc-linux/
+/.folioarc-setup.lock
+/offline/
 *.sqlite*
 *.log
 *.env

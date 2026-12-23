@@ -1,11 +1,13 @@
-"""Build small release archives from the current commit, never from user state."""
+"""Build release archives from the current commit, never from user state."""
 import argparse
 import gzip
 import hashlib
 import io
 import re
 import subprocess
+import sys
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -14,6 +16,8 @@ DEV = {'.gitattributes', '.gitignore', 'requirements-dev.txt', 'CONTRIBUTING.md'
 
 
 def runtime_file(name, linux):
+    if name.startswith('offline/') or name in {'tools/linux-runtime.lock', 'tools/linux-py312.lock'}:
+        return linux
     if name in DEV or name.startswith(('.github/', 'tests/', 'tools/')):
         return not linux and name in {'tools/setup-windows.cmd', 'tools/windows-py312.lock'}
     if name == 'FolioArc.command':
@@ -21,17 +25,49 @@ def runtime_file(name, linux):
     return not name.endswith('.cmd') if linux else name != 'FolioArc.sh'
 
 
+def add_offline(files):
+    # Resolve once on the oldest supported glibc ABI and verify every byte against HEAD.
+    expected, url = files['tools/linux-runtime.lock'].decode('ascii').split()
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        archive = root / 'python.tar.gz'
+        subprocess.run(['curl', '--proto', '=https', '--proto-redir', '=https',
+                        '-fsSL', '--retry', '3', url, '-o', archive], check=True)
+        data = archive.read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError('Linux runtime checksum mismatch')
+        files['offline/python.tar.gz'] = data
+        lock = root / 'linux.lock'
+        lock.write_bytes(files['tools/linux-py312.lock'])
+        dest = root / 'wheels'
+        platforms = [f'manylinux_2_{i}_x86_64' for i in range(31, 4, -1)]
+        platforms.extend(['manylinux2014_x86_64', 'manylinux2010_x86_64', 'manylinux1_x86_64'])
+        subprocess.run([sys.executable, '-I', '-m', 'pip', '--isolated', 'download',
+                        '--disable-pip-version-check', '--index-url', 'https://pypi.org/simple',
+                        '--only-binary=:all:', '--require-hashes', '--python-version', '3.12',
+                        '--implementation', 'cp', '--abi', 'cp312', '--no-deps',
+                        *['--platform=' + p for p in platforms], '-r', lock, '-d', dest], check=True)
+        hashes = set(re.findall(rb'--hash=sha256:([a-f0-9]{64})', lock.read_bytes()))
+        for wheel in dest.glob('*.whl'):
+            data = wheel.read_bytes()
+            hashes.remove(hashlib.sha256(data).hexdigest().encode())
+            files['offline/wheels/' + wheel.name] = data
+        if hashes:
+            raise ValueError('Incomplete Linux wheel set')
+
+
 def build(output):
     tree = subprocess.check_output(['git', 'archive', '--format=tar', 'HEAD'], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
         files = {item.name: archive.extractfile(item).read() for item in archive if item.isfile()}
     version = re.fullmatch(rb'VERSION = "(\d+[.]\d+[.]\d+)"\s*', files['folioarc/scripts/version.py'])[1].decode()
+    add_offline(files)
     base = 'FolioArc-' + version
     output.mkdir(parents=True, exist_ok=True)
     linux = output / (base + '-linux-x64.tar.gz')
     windows = output / (base + '-windows-x64.zip')
     manifest = output / 'SHA256SUMS.txt'
-    with linux.open('xb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', mtime=0) as gz:
+    with linux.open('xb') as raw, gzip.GzipFile(filename='', fileobj=raw, compresslevel=1, mode='wb', mtime=0) as gz:
         with tarfile.open(mode='w|', fileobj=gz) as tar:
             for name, data in sorted(files.items()):
                 if runtime_file(name, True):
