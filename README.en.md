@@ -12,12 +12,15 @@ Every edit passes through explicit author preview and approval—with full undo,
   &nbsp;·&nbsp;
   <a href="https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-linux-x64.tar.gz"><strong>Download Linux x64</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/"><strong>Demo Video (Bilibili)</strong></a>
+  &nbsp;·&nbsp;
   <a href="docs/INTEGRATIONS.md">MCP Quick Start</a>
   &nbsp;·&nbsp;
   <a href="README.md">中文文档</a>
 </p>
 
 <p>
+  <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/"><img alt="Bilibili Demo" src="https://img.shields.io/badge/Bilibili-Live%20Demo%2001%3A15-FB7299?style=flat-square&logo=bilibili&logoColor=white"></a>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x64-1F4E73?style=flat-square">
   <img alt="Offline Ready" src="https://img.shields.io/badge/Install-Offline%20Ready-2E7D52?style=flat-square">
   <img alt="MCP" src="https://img.shields.io/badge/Protocol-MCP%20%2B%20Skill-3F3F46?style=flat-square">
@@ -26,7 +29,11 @@ Every edit passes through explicit author preview and approval—with full undo,
 
 </div>
 
-![FolioArc review workbench showing manuscript typesetting, outline, annotations, and unified right drawer](docs/hero.png)
+[![FolioArc 75-second live demo on Bilibili](docs/demo-video.png)](https://www.bilibili.com/video/BV1s2UXzaEoF/)
+
+<p align="center">
+  <sub>Click the cover to watch the <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/">75-second walkthrough on Bilibili</a> (hub &amp; MCP setup, selection constraints, parallel dual-agent proposals, diff approval, undo &amp; redo) · <a href="docs/hero.png">Full workbench screenshot</a></sub>
+</p>
 
 > Note: The application interface is in Chinese.
 

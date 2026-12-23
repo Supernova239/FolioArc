@@ -12,6 +12,8 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/Supernova239/FolioArc/releases/latest/download/FolioArc-linux-x64.tar.gz"><strong>下载 Linux x64</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/"><strong>演示视频（B 站）</strong></a>
+  &nbsp;·&nbsp;
   <a href="docs/INTEGRATIONS.md">MCP 接入指南</a>
   &nbsp;·&nbsp;
   <a href="folioarc/references/使用手册.md">使用手册</a>
@@ -20,6 +22,7 @@
 </p>
 
 <p>
+  <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/"><img alt="Bilibili Demo" src="https://img.shields.io/badge/Bilibili-%E5%AE%9E%E6%9C%BA%E6%BC%94%E7%A4%BA%2001%3A15-FB7299?style=flat-square&logo=bilibili&logoColor=white"></a>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20x64-1F4E73?style=flat-square">
   <img alt="Offline Ready" src="https://img.shields.io/badge/Install-Offline%20Ready-2E7D52?style=flat-square">
   <img alt="MCP" src="https://img.shields.io/badge/Protocol-MCP%20%2B%20Skill-3F3F46?style=flat-square">
@@ -28,7 +31,11 @@
 
 </div>
 
-![FolioArc 主审阅看板：正文排版、章节目录、划选批注与工作栏同页呈现](docs/hero.png)
+[![FolioArc 75 秒实机演示（点击前往 B 站观看）](docs/demo-video.png)](https://www.bilibili.com/video/BV1s2UXzaEoF/)
+
+<p align="center">
+  <sub>点击上方封面观看 <a href="https://www.bilibili.com/video/BV1s2UXzaEoF/">B 站 75 秒实机演示</a>（入口接入 · 划选约束 · 双路并行改写 · Diff 核对写入 · 一键撤销重做） · <a href="docs/hero.png">查看主看板全图</a></sub>
+</p>
 
 ---
 
