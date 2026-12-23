@@ -91,6 +91,15 @@ def session(browser):
         try:
             yield board, page
             assert not errors, errors
+        except Exception as exc:
+            # This fixture owns all documents. Never dump state, tickets or model prompts.
+            for log in (board.folder / 'state').glob('folioarc/projects/*/official/server.log'):
+                for line in log.read_text('utf8', errors='replace').splitlines()[-30:]:
+                    if re.search(r'Error:|Exception:|^  File ', line):
+                        print(re.sub(r'[a-f0-9]{32,}', '[id]', line[:300]))
+            if isinstance(exc, subprocess.CalledProcessError):
+                print((exc.stdout or '')[-220:])
+            raise
         finally:
             page.close()
             if (board.folder / 'state/folioarc/active').exists():
