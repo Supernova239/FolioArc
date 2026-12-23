@@ -9,7 +9,7 @@ _refresh=threading.Lock()
 def refresh():
     AGY=client("agy")
     if not AGY.is_file():
-        if record("agy"):raise ValueError("请在「配置本机」中重新选择 agy.exe")
+        if record("agy"):raise ValueError("请在「配置本机」中重新选择 agy 命令行程序")
         return
     with _refresh:
         verify('agy',AGY)

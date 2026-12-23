@@ -128,7 +128,7 @@ def main():
             time.sleep(.2)
             d=live()
             if d:break
-    if not d: print('正式看板未连接。请用 Start.cmd 启动并查看 official/server.log。');return 1
+    if not d: print('正式看板未连接。请重新启动 FolioArc 并查看 official/server.log。');return 1
     if cmd=='status':
         import autostart
         st=autostart.status()

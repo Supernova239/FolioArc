@@ -27,8 +27,9 @@ def engine(h,d):
  if d.get('pick'):
   import tkinter as tk
   from tkinter import filedialog
-  t=tk.Tk();t.withdraw();candidate=filedialog.askopenfilename(title='选择受信任的 tectonic.exe',filetypes=[('Tectonic','tectonic.exe')]);t.destroy()
-  require(candidate and Path(candidate).name.lower()=='tectonic.exe','请选择 tectonic.exe')
+  binary='tectonic.exe' if os.name=='nt' else 'tectonic'
+  t=tk.Tk();t.withdraw();candidate=filedialog.askopenfilename(title='选择受信任的 '+binary,filetypes=[('Tectonic',binary)]);t.destroy()
+  require(candidate and Path(candidate).name.lower()==binary and os.access(candidate,os.X_OK),'请选择可执行的 '+binary)
   h.set('tectonic',candidate);h.set('tectonic-hash',sha(Path(candidate).read_bytes()))
  require(candidate and Path(candidate).is_file(),'需要 Tectonic，请点「选择编译器」')
  if h.meta('tectonic')==candidate:require(h.meta('tectonic-hash')==sha(Path(candidate).read_bytes()),'编译器已变动，请重新选择')

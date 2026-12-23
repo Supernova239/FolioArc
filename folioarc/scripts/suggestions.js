@@ -363,7 +363,7 @@ async function grantTask(t){
 }
 async function copyTask(t){
  if(serverMode==='markdown'||window.raReadingSource?.()?.reader_mode==='markdown'||t.note_only)return copy(taskPrompt(t));
- const s='请使用 $folioarc 处理建议 '+t.id+'。请先核对当前项目及规则，用该技能 Review.cmd ai show '+t.id+' 读取指定请求，根据同一 base 和 round 用 ai submit 提交两个保留原意的候选及理由。禁止直接修改主稿、批注、账本或代为采纳。';
+ const s='请使用 $folioarc 处理建议 '+t.id+'。请先核对当前项目及规则，在技能目录用 Python 执行 scripts/run.py ai show '+t.id+' 读取指定请求，根据同一 base 和 round 用 ai submit 提交两个保留原意的候选及理由。禁止直接修改主稿、批注、账本或代为采纳。';
  await copy(s)
 }
 function importDialog(t){
@@ -551,7 +551,7 @@ async function setup(_,t,batch=null){
           path.textContent=active?.path||dataRow.previous||'';
           path.hidden=!path.textContent;choice.title=path.textContent;
           commit.disabled=!Object.values(selected).some(Boolean);
-          status.textContent=active?(active.current?'当前使用':'待保存'):dataRow.status==='changed'?'程序已更新，请核对后重选':dataRow.status==='missing'?'原路径失效，请重新选择':options.length?'请选择安装位置':'未找到 '+key+'.exe';
+          status.textContent=active?(active.current?'当前使用':'待保存'):dataRow.status==='changed'?'程序已更新，请核对后重选':dataRow.status==='missing'?'原路径失效，请重新选择':options.length?'请选择安装位置':'未找到 '+key+' 命令行程序';
         }
         function update(){
           choice.replaceChildren(new Option(dataRow.previous?'保留原配置':'暂不配置',''));

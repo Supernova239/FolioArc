@@ -8,6 +8,7 @@ tmp=tempfile.TemporaryDirectory()
 os.environ['FOLIOARC_HOME']=str(Path(tmp.name)/'state')
 os.environ['CODEX_HOME']=str(Path(tmp.name)/'codex')
 from settings import SPACE,bind,load
+from version import VERSION
 import migrate, bridge, connect, platform_io
 from timeline import History
 from revisions import Review
@@ -110,7 +111,7 @@ class TestBoard(unittest.TestCase):
 
     def test_protocol(self):
         def call(m,**p):return bridge.rpc({'jsonrpc':'2.0','id':1,'method':m,'params':p},self.folder)['result']
-        self.assertEqual(call('initialize')['serverInfo']['version'],'3.0.0')
+        self.assertEqual(call('initialize')['serverInfo']['version'],VERSION)
         self.assertEqual(len(call('tools/list')['tools']),6)
         self.assertTrue(call('tools/call',name='folioarc_open',arguments={'file':'../outside.md'})['isError'])
         self.assertTrue(call('tools/call',name='folioarc_merge',arguments={})['isError'])

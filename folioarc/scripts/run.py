@@ -1,4 +1,4 @@
-"""SPV Plus | Windows local launcher."""
+"""FolioArc local launcher."""
 from version import VERSION
 import sys,os,shutil,subprocess,hashlib,json,argparse,re
 from pathlib import Path

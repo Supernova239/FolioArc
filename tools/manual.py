@@ -20,7 +20,7 @@ button{cursor:pointer;border:1px solid #b7bfca;color:#234e70;background:transpar
 button[aria-pressed=true]{background:#234e70;color:#fff}#caption{min-height:2em;color:#234e70}
 img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background:white}section{max-width:790px;margin:auto}a{color:#234e70}
 </style>
-<main><header><strong>FolioArc</strong><span>v3.0.0　 / 　离线操作指南</span></header>
+<main><header><strong>FolioArc</strong><span>v3.1.0　 / 　离线操作指南</span></header>
 <h1>从选中一句话，到回看每一次修改</h1>
 <nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">

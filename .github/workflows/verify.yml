@@ -19,3 +19,40 @@ jobs:
       - run: python -B -X utf8 tools/audit.py
       - run: python -B -X utf8 tools/manual.py
       - run: git diff --exit-code
+  linux-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser and desktop
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth fonts-noto-cjk pandoc libtk8.6
+          python -m pip install -r requirements-dev.txt playwright==1.56.0
+          python -m playwright install chromium
+      - name: Build and unpack the Linux distribution
+        run: |
+          python tools/package.py dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          dest="$RUNNER_TEMP/FolioArc test"
+          mkdir "$dest"
+          tar xzf dist/*-linux-x64.tar.gz --strip-components=1 -C "$dest"
+          echo "APP=$dest" >> "$GITHUB_ENV"
+          "$dest/FolioArc.sh" --setup
+      - name: Start the desktop launcher under Xvfb
+        run: xvfb-run -a "$APP/.folioarc-linux/bin/python" -B tests/linux_desktop.py "$APP"
+      - name: Review documents in Chromium without a desktop
+        run: env -u DISPLAY python -B tests/browser_flow.py "$APP"
+      - name: Collect synthetic screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-review
+          path: build/screens/*.png
+          if-no-files-found: ignore
+          retention-days: 7
