@@ -9,13 +9,13 @@ button{cursor:pointer;border:1px solid #b7bfca;color:#234e70;background:transpar
 button[aria-pressed=true]{background:#234e70;color:#fff}#caption{min-height:2em;color:#234e70}
 img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background:white}section{max-width:790px;margin:auto}a{color:#234e70}
 </style>
-<main><header><strong>FolioArc</strong><span>v3.2.0　 / 　离线操作指南</span></header>
+<main><header><strong>FolioArc</strong><span>v3.3.0　 / 　离线操作指南</span></header>
 <h1>从选中一句话，到回看每一次修改</h1>
 <nav aria-label="四步演示"></nav><p id="caption" aria-live="polite"></p>
 <img alt="合成稿实测截图" width="1440" height="868" src="../../docs/tex-first.png">
 <p>实测截图采用两份独立合成稿，对照页显示手动修改。离线指南不连接模型，也不写入文稿。<a href="../../docs/INTEGRATIONS.md">智能体接入</a> · <a href="../../docs/LINUX.md">Linux 指南</a></p>
 <section><h2>第一次打开</h2>
-<p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动联网下载并核对 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
+<p>完整解压 Windows x64 安装包到可写文件夹，双击 FolioArc.cmd。首次启动从包内校验并离线安装 Python 及依赖，运行环境保存在当前目录的 runtime 文件夹中。选「体验离线样稿」检查引文、批注和主题切换。下一次选择「继续上次审阅」。源码安装需先备齐 Python 3.12 和依赖，启动方式见根目录 README。运行时请保留目录结构。</p>
 <h2>Linux 快速开始</h2>
 <p>Ubuntu 20.04、22.04、24.04 的 x86-64 电脑共用一个 Linux 离线包。解压到可写目录，运行 ./FolioArc.sh。首次运行在 .folioarc-linux 中配置独立 Python，不需要 sudo。桌面环境打开启动器，点「体验离线样稿」即可练习。无桌面时直接输出本机样稿地址。用 ./FolioArc.sh --no-open 加文件路径输出本机地址，./FolioArc.sh --status 和 ./FolioArc.sh --stop 分别用于查看与停止最近绑定的看板。</p>
 <p>Linux 桌面可通过关联的 Office 应用编辑 DOCX 副本，保存关闭后在「Office 副本编辑」中取回、预览并确认导入。缺少可用的 Pandoc 时，看板用内置转换器显示常用公式。公式与格式请在相应应用复核。无剪贴板权限时，可手动复制交接指令。</p>
@@ -26,7 +26,8 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <p>- 同一页换文件会保留各文件未提交的意见。关闭标签之前请保存批注。编辑中先保存或取消，再换文件。</p>
 <h2>选文、批注和建议</h2>
 <p>在正文划选一句或连续多段，菜单提供选区批注、关联选句、AI 分析和翻译选文。批注保存到本地项目。需要关联依据时先选证据，再选要改的文字，明确指出目标。点「待办」定位和多选。跨文件、公式和表格无法精确替换时，参考候选手动核对。Markdown 可直接编辑全文。</p>
-<p>在智能体设置中选「配置本机」。检测后选择要使用的本地命令行程序。列表为空时用文件选择器。安装程序与登录账户由使用者提供。登录失败时先保存意见，可离线继续审阅。点开候选请求，选择智能体、模型和强度。勾选允许发送的材料，再确认。常规任务使用独立上下文。通过「交给原对话」将本轮授权码送到已接入的客户端。接入说明见 ../../docs/INTEGRATIONS.md。</p>
+<p>从已有对话调用时，在启动器点「接入智能体」，勾选一个或多个已安装的客户端，选择项目目录，再点「一键接入 / 切换项目」。核对程序、MCP 和 Skill 路径后确认，首次接入请重启客户端。点「连接自检」可复核本机配置。切换时选取最近项目或新目录，下一次调用即生效。</p>
+<p>要从看板直接派发，在智能体设置中选「配置本机」。检测后选择要使用的本地命令行程序。列表为空时用文件选择器。安装程序与登录账户由使用者提供。登录失败时先保存意见，可离线继续审阅。点开候选请求，选择智能体、模型和强度。勾选允许发送的材料，再确认。常规任务使用独立上下文。通过「交给原对话」将本轮授权码送到已接入的客户端。不同对话各复制一条指令。关闭交接弹窗后，点「交给原对话」和「继续上次交接」查看进度。候选返回后可并排核对。接入说明见 ../../docs/INTEGRATIONS.md。</p>
 <p>将数字、公式、引文和限定语与原文比较。先返回的方案可先采纳，预览完整替换内容后再写入。迟到的方案只能供对照。关闭当前交接不会撤回已被第三方接收的文本。</p>
 <h2>对照与历史</h2>
 <p>阅读、修订、对照、双语在当前页面切换。对照状态选择 A 和 B，随时交换。若暂无译文，需配置智能体并授权翻译。Ctrl+K 打开命令面板，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 或 Ctrl+Shift+Z 重做。编辑器内优先处理输入栈。日常修改保留草稿步骤，用「存为版本」创建里程碑。历史版本中可查看全部操作、对照和恢复整版。撤销后继续编辑将形成分支。</p>
@@ -34,7 +35,7 @@ img{width:100%;height:auto;border:1px solid #dedcd6;border-radius:8px;background
 <p>- Word 的 DOCX 可预览段落、表格和修订。选「Word 原生编辑」在副本上修改，保存并关闭 Word 后返回看板核对差异，再决定是否导入。Word 校样和旧格式转换依赖 Windows 桌面 Word。XLSX、PPTX 按可识别对象读取和编辑。</p>
 <p>- PDF 可逐页阅读并定位文字，源文匹配需要相应原稿。扫描件可按需安装 OCR。实际排版、扫描误差与复杂公式需要人工复核。批注导出后请重开确认。</p>
 <p>- CSV、TSV、SVG、位图及参考资料在文件栏选择。按对象类型查看和导出。位图替换、源数据重绘和手动文本候选分别核对。引文卡可定位题录，选择本地文献或发起联网查询。题录命中不能证明一句话得到原文支持。</p>
-<p>- Windows 首次安装完成后，本地阅读、批注和版本管理可离线使用。可选 OCR 从 PyPI 安装，大小取决于平台，可能达数百 MB。各包和模型按其自身许可使用。Pandoc、Office、完整 TeX、第三方模型另行提供。联网前确认资料允许发送。</p>
+<p>- Windows 和 Linux 平台包首次安装完成后，本地阅读、批注和版本管理可离线使用。可选 OCR 从 PyPI 安装，大小取决于平台，可能达数百 MB。各包和模型按其自身许可使用。Pandoc、Office、完整 TeX、第三方模型另行提供。联网前确认资料允许发送。</p>
 <h2>升级、退出与备份</h2>
 <p>保存旧版草稿并停止旧服务。启动器选「导入旧版项目」，选择包含 projects、md_sessions 或 desks 的旧状态目录。导入程序复制并核对数据库、版本对象、工作副本与已写盘草稿。冲突不覆盖。仅存在浏览器的内容需先在旧版保存。移动原始项目后需重新核实绑定。</p>
 <p>Windows 默认状态位于本机应用数据目录下的 FolioArc/folioarc，Linux 默认为 ~/.local/state/FolioArc/folioarc。可用 FOLIOARC_HOME 指定独立父目录。备份时保留原资料和状态目录，停止服务后再复制。移动软件之前先移除旧连接器，移动后重新登记。关闭标签不会自动停止本地服务，Windows 可用 folioarc/Stop.cmd，Linux 可用 ./FolioArc.sh --stop。分享时只发送经过复查的导出文件。</p>

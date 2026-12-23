@@ -4,11 +4,11 @@
 
 ## 下载和启动
 
-Ubuntu 20.04、22.04、24.04 的 **x86-64** 电脑共用 [FolioArc-3.2.0-linux-x64.tar.gz](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/FolioArc-3.2.0-linux-x64.tar.gz)。在本人的可写目录解压。请使用普通用户，保留整个目录结构。
+Ubuntu 20.04、22.04、24.04 的 **x86-64** 电脑共用 [FolioArc-3.3.0-linux-x64.tar.gz](https://github.com/Supernova239/FolioArc/releases/download/v3.3.0/FolioArc-3.3.0-linux-x64.tar.gz)。在本人的可写目录解压。请使用普通用户，保留整个目录结构。
 
 ```bash
-tar -xzf FolioArc-3.2.0-linux-x64.tar.gz
-cd FolioArc-3.2.0
+tar -xzf FolioArc-3.3.0-linux-x64.tar.gz
+cd FolioArc-3.3.0
 ./FolioArc.sh
 ```
 
@@ -18,7 +18,7 @@ cd FolioArc-3.2.0
 
 首次启动会校验随包提供的 CPython 3.12.16 和 21 个依赖包，在解压目录内创建 `.folioarc-linux/`，后续启动复用该环境。安装无需网络、管理员权限、系统 Python 或虚拟环境管理器。也可先单独运行 `./FolioArc.sh --setup`，确认系统版本、解释器位置和依赖检查结果。
 
-下载时可另存 [SHA256SUMS.txt](https://github.com/Supernova239/FolioArc/releases/download/v3.2.0/SHA256SUMS.txt)，在下载目录执行 `sha256sum -c --ignore-missing SHA256SUMS.txt`，核对 Linux 压缩包一行显示 `OK`。GitHub 自动生成的 Source code 压缩包只包含源码，若从源码使用 `bash FolioArc.sh`，需联网获取运行环境并备好 curl。
+下载时可另存 [SHA256SUMS.txt](https://github.com/Supernova239/FolioArc/releases/download/v3.3.0/SHA256SUMS.txt)，在下载目录执行 `sha256sum -c --ignore-missing SHA256SUMS.txt`，核对 Linux 压缩包一行显示 `OK`。GitHub 自动生成的 Source code 压缩包只包含源码，若从源码使用 `bash FolioArc.sh`，需联网获取运行环境并备好 curl。
 
 ## 打开自己的文件
 
@@ -43,7 +43,7 @@ cd FolioArc-3.2.0
 
 ## 向智能体交接
 
-在桌面启动器点「接入智能体」，选择项目根目录并检查连接配置。手动配置 stdio MCP 时，运行 `./FolioArc.sh --setup` 后将 `command` 设为安装目录下 `.folioarc-linux/bin/python` 的绝对路径，`args` 见[接入指南](INTEGRATIONS.md)。无桌面会话可为 MCP 进程设置 `FOLIOARC_NO_OPEN=1`。
+在桌面启动器点「接入智能体」，或运行 `./FolioArc.sh --connect`。勾选客户端，选择项目根目录，点「一键接入 / 切换项目」。核对 MCP 与 Skill 路径后确认。手动配置 stdio MCP 时，运行 `./FolioArc.sh --setup` 后将 `command` 设为安装目录下 `.folioarc-linux/bin/python` 的绝对路径，`args` 见[接入指南](INTEGRATIONS.md)。无桌面会话可为 MCP 进程设置 `FOLIOARC_NO_OPEN=1`。
 
 1. 让智能体调用 `folioarc_open`，传入项目内的相对路径。
 2. 在看板核对选文和要求，点「交给原对话」。浏览器禁用剪贴板时，可手动复制选中的交接指令。
@@ -77,4 +77,4 @@ cd FolioArc-3.2.0
 
 ![Ubuntu 上的文件组版本对照](linux-compare.png)
 
-复现命令见[开发说明](https://github.com/Supernova239/FolioArc/blob/v3.2.0/CONTRIBUTING.md)。
+复现命令见[开发说明](https://github.com/Supernova239/FolioArc/blob/v3.3.0/CONTRIBUTING.md)。

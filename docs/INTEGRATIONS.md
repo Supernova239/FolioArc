@@ -8,9 +8,9 @@
 
 ## 1　从对话打开项目
 
-1. 启动 FolioArc，在「接入智能体」中选择客户端，例如 Codex。
-2. 点「选择项目并预览」，选择**论文根目录**。如果入口是 `论文目录/latex/main.tex`，这一步选「论文目录」。
-3. 核对程序路径、项目范围和要写入的 MCP 配置，确认并重启该客户端。打开新对话，检查工具列表中有 `folioarc_open`。
+1. 点启动器的「接入智能体」，也可从安装目录运行 `FolioArc.cmd --connect` 或 `./FolioArc.sh --connect`。它会按常见安装位置、PATH 和已有配置查找 Codex、Antigravity、Claude Code、Cursor、Gemini CLI。可同时勾选多个，也可手动勾选。
+2. 点「选择目录」，选择**论文根目录**。如果入口是 `论文目录/latex/main.tex`，这一步选「论文目录」。
+3. 点「一键接入 / 切换项目」，预览项目、解释器、各客户端的 MCP 配置和 Skill 位置。确认后会自动自检，也可点「连接自检」重查本机工具和 Skill。首次接入或移动安装目录后，重启所选客户端并允许使用 FolioArc。自检不调用云模型。
 4. 用下面这句话打开入口文件。
 
 > 请调用 folioarc_open 打开 latex/main.tex。先打开看板，等我选段。
@@ -19,11 +19,15 @@
 
 > 用 FolioArc 打开 draft.md。
 
-使用已授权目录内的相对路径。可以通过本机启动器再次预览配置来切换项目。移除连接时选择相同客户端，点「移除 FolioArc 接入」。
+使用已授权目录内的相对路径。需要换稿时，勾选要切换的客户端，从下拉列表选择最近目录，或指定新目录。再次点击「一键接入 / 切换项目」，下一次调用即生效。未勾选的客户端继续使用原目录。换项目后重新交接选文，原项目看板保留。移除时勾选客户端并点「移除接入」，保留自管 Skill 与文稿。
+
+自动检测只提供安装线索。遇到同名自定义配置或接入前配置发生变化时，先核实冲突再操作。手工使用下方 `--root` 配置时，目录固定在配置中。
 
 ## 2　把选文交给当前对话
 
 在看板选中正文，点「AI 分析」，填入要求。在对应请求中点「交给原对话」，核对选文、意见与选填的邻文或上一轮方案。点「确认并复制交接指令」，粘贴到刚才的对话。自动复制不可用时，在弹窗中手动复制已选中的指令。
+
+弹窗显示等待读取、已读取和已提交状态。可点「再次复制」「查看候选」或撤销本次交接。关闭弹窗后，在同一页面的本轮请求点「交给原对话」→「继续上次交接」。请为每个对话单独生成一次交接。多份方案会出现在同一请求中，供作者并排对照。
 
 下面是一段可以附在交接指令后的要求。
 
@@ -71,4 +75,4 @@
 }
 ```
 
-**English quick start**　In the launcher, select 接入智能体, pick your client and preview a single project root. Confirm and restart the client. Ask it to call `folioarc_open` with a relative filename. To hand off a selection, choose 交给原对话 in the review board, inspect the context and paste the generated instruction into that conversation. Use `folioarc_read` with the ticket and return proposals with `folioarc_submit`. The author approves edits in the board.
+**English quick start**　In the launcher, select 接入智能体, select one or more clients and preview the project root, MCP and Skill paths. Confirm and restart the client. Ask it to call `folioarc_open` with a relative filename. To hand off a selection, choose 交给原对话 in the review board, inspect the context and paste the generated instruction into that conversation. Use `folioarc_read` with the ticket and return proposals with `folioarc_submit`. The author approves edits in the board.

@@ -31,6 +31,8 @@ for version in 20.04 22.04 24.04; do
 done
 ```
 
+Windows CI verifies the two supplied lockfiles through the cold installer and then exercises the bundled runtime in Edge. To reproduce, run `./tests/windows_offline.ps1 -Archive <path-to-zip> -Folder <new-test-directory>` in PowerShell 7 with SHA256SUMS.txt beside the ZIP. The test removes system Python from the process PATH, sets unusable proxies, rejects a damaged runtime, then verifies cold setup and reuse.
+
 Inspect the screenshots in `build/`. The fixture processes simulate two streaming CLI clients. On Windows, install `requirements-dev.txt` and `playwright==1.56.0`. Use `FOLIOARC_TEST_BROWSER=msedge` and run `python -B tests/browser_flow.py <extracted-app-directory>` to verify shared review flows.
 
 ## Distribution
