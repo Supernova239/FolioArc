@@ -236,6 +236,9 @@ def attach(server,state,folder,*,generate=model,comment_check=authorized,mode='l
     from bridge import Grants
     grants=Grants(service,validate)
     def post(cmd,d):
+        if cmd=='handoff':
+            check(d.get('action') in ('status','cancel'),'无效交接操作')
+            return grants.access(d)
         if cmd=='grant':return grants.issue(d,'http://127.0.0.1:'+str(server.server_port)+'/')
         if cmd=='cancel':
             key=(d['id'],d['job'],int(d['index']))

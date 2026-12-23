@@ -349,22 +349,57 @@ function optionalScope(t,clear){
  }
  return {wrap,selected:()=>Object.keys(fields).filter(k=>fields[k].checked)}
 }
+const handoffs=new Map();
 async function grantTask(t){
  const a=modal('交给原对话');
  const scope=optionalScope(t);
- const label='仅授权本轮选段、意见与勾选的补充材料。持有授权码的本机智能体可在 30 分钟内读取并提交一次候选，不能代为采纳。';
- a.append(small(label),p(t.before,'ra-quote'),p([t.comment_body,t.rounds.at(-1)].filter(Boolean).join('\n'),'ra-note'),
- scope.wrap,btn('确认并复制交接指令',async()=>{
-   const {ticket}=await api('/grant',{id:t.id,rev:t.rev,scope:scope.selected()});
-   const command='请用 folioarc_read 读取授权码 '+ticket+'，只处理返回的意见，不调用其他工具，不修改文件。请以同一授权码用 folioarc_submit 提交两份候选，留给作者采纳。';
-   const text=field('交接指令',0);text.readOnly=true;text.value=command;a.replaceChildren(small('粘贴至已连接 FolioArc 的原对话。'),text);
+ const label='仅授权本轮选段、意见与勾选的补充材料。每条交接指令有效 30 分钟，可提交一次候选，采纳由你确认。';
+ const key=t.id+':'+t.rounds.length;
+ async function resume(h,autoCopy){
+  if(!a.isConnected||!dialog.open)return;
+  const status=small('等待原对话读取…');status.setAttribute('role','status');
+  const minutes=Math.max(1,Math.ceil((h.until-Date.now())/60000));
+  const command='请用 FolioArc MCP 在本对话接续。授权码 '+h.ticket+'。先用 folioarc_status 查重，再用 folioarc_read 读取本轮选文和要求。只按授权意见处理，保留数字和引文，用同一授权码调用 folioarc_submit 返回两份候选及理由，提交后查询状态。不要改写文件或代为采纳。';
+  const text=field('交接指令',0);text.readOnly=true;text.value=command;
+  const copyAgain=async()=>{
    try{await navigator.clipboard.writeText(command);tip('已复制')}
    catch{
-     if(dialog.open&&text.isConnected){
-       a.prepend(small('浏览器未能自动复制，请手动复制下方交接指令。'));
-       text.focus();text.select()
-     }
+    if(dialog.open&&text.isConnected){
+     text.focus();text.select();hint.textContent='浏览器未能自动复制，请手动复制下方交接指令。'
+    }
    }
+  };
+  const hint=small('粘贴至已接入 FolioArc 的原对话即可接续。可先关闭此窗口，回到同一请求查看进度。');
+  const stop=btn('撤销交接',async()=>{
+   await api('/handoff',{ticket:h.ticket,action:'cancel'});
+   handoffs.delete(key);a.replaceChildren(small('已撤销本次交接，已收到的候选仍保留。'));
+  });
+  a.replaceChildren(hint,text,status,row(btn('再次复制',copyAgain,'solid'),stop,btn('查看候选',()=>dialog.close())));
+  async function poll(){
+   if(!dialog.open||!status.isConnected)return;
+   try{
+    const s=await api('/handoff',{ticket:h.ticket,action:'status'});
+    if(!status.isConnected)return;
+    status.textContent=s.stale?'原文已变化，请重新选取。':s.submitted?'本次已提交 · 当前共 '+s.count+' 份候选':(s.read?'原对话已读取':'等待原对话读取')+' · 剩余 '+Math.ceil(s.remaining/60)+' 分钟';
+    if(s.submitted||s.stale||s.status!=='open'){handoffs.delete(key);return}
+   }catch(e){
+    if(!status.isConnected)return;
+    status.textContent='暂时无法查询，请检查是否已换轮或授权过期。';
+    if(Date.now()>h.until){handoffs.delete(key);return}
+   }
+   if(dialog.open&&status.isConnected)setTimeout(poll,2500)
+  }
+  if(autoCopy)await copyAgain();
+  poll()
+ }
+ const prior=handoffs.get(key);
+ a.append(small(label),p(t.before,'ra-quote'),p([t.comment_body,t.rounds.at(-1)].filter(Boolean).join('\n'),'ra-note'));
+ if(prior&&Date.now()<prior.until)a.append(btn('继续上次交接',()=>resume(prior,false)));
+ a.append(scope.wrap,btn('确认并复制交接指令',async()=>{
+   const {ticket}=await api('/grant',{id:t.id,rev:t.rev,scope:scope.selected()});
+   const h={ticket,until:Date.now()+1800000};
+   handoffs.set(key,h);
+   await resume(h,true)
  },'solid'));
 }
 async function copyTask(t){

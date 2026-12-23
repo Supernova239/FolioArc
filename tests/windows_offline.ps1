@@ -25,7 +25,7 @@ try {
     [IO.File]::Move($runtime,"$runtime.original")
     [IO.File]::WriteAllText($runtime,'damaged')
     & $entry --setup *> "$unpack\negative.txt"
-    if($LASTEXITCODE -eq 0 -or (Test-Path "$Folder\runtime\python.exe") -or !(Select-String -LiteralPath "$unpack\negative.txt" -SimpleMatch 'Python checksum mismatch')){throw 'Failed to reject a damaged runtime'}
+    if($LASTEXITCODE -eq 0 -or (Test-Path "$Folder\runtime\python.exe") -or !(Select-String -LiteralPath "$unpack\negative.txt" -SimpleMatch 'Python checksum mismatch')){Get-Content -LiteralPath "$unpack\negative.txt"; throw 'Failed to reject a damaged runtime'}
     [IO.File]::Move("$runtime.original",$runtime,$true)
     & $entry --setup
     if($LASTEXITCODE){throw 'Cold launch failed'}

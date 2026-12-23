@@ -50,7 +50,10 @@ class Grants:
                 self.items.pop(d['ticket'])
                 grant_path(d['ticket']).unlink(missing_ok=True)
                 return {'cancelled':True}
-            if d['action']=='status':return {'status':t['status'],'count':len(t['options']),'stale':t['stale']}
+            if d['action']=='status':
+                return dict(status=t['status'],count=len(t['options']),stale=t['stale'],
+                            read=bool(a.get('read')),submitted='receipt' in a,
+                            remaining=max(0,int(a['until']-time.time())))
             if d['action']=='submit':
                 fingerprint=hashlib.sha256(json.dumps(d,sort_keys=True).encode()).hexdigest()
                 if a.get("receipt")==fingerprint:return {"saved":True,"duplicate":True}
@@ -60,6 +63,7 @@ class Grants:
             if d['action']=='comments':
                 return {'comments':[{'id':t['comment_id'],'text':t.get('comment_body','')}] if t.get('comment_id') else []}
             if d['action']=='read':
+                a['read']=True
                 return dict(id=t['id'],context=a['context'],before=t['before'],request=t['rounds'][-1],comment=t.get('comment_body',''),
                             base=t['base'],round=a['round'],analysis_only=bool(t.get('note_only')))
             require(d['action']=='submit','无此操作')
@@ -142,12 +146,26 @@ def rpc(request,root):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('--root',type=Path)
+    source=parser.add_mutually_exclusive_group()
+    source.add_argument('--root',type=Path)
+    source.add_argument('--profile')
     args=parser.parse_args()
     root=args.root.resolve() if args.root else None
     for raw in sys.stdin.buffer:
         try:
-            data=rpc(json.loads(raw),root)
+            request=json.loads(raw)
+            if args.profile and request.get('method')=='tools/call':
+                # Resolve each invocation against the current grant, including long-lived hosts.
+                root=None
+                try:
+                    require(re.fullmatch('[0-9a-f]{64}',args.profile),'无效配置')
+                    profile=json.loads((SPACE/'connectors'/args.profile).read_bytes())
+                    p=Path(profile['root'])
+                    if p.is_absolute() and p.is_dir() and p.resolve()==p:
+                        root=p
+                except (OSError,ValueError,KeyError,TypeError):
+                    pass
+            data=rpc(request,root)
             if data is None:continue
         except Exception:data={'jsonrpc':'2.0','id':None,'error':{'code':-32600,'message':'Invalid request'}}
         print(json.dumps(data),flush=True)

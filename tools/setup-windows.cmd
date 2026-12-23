@@ -18,7 +18,7 @@ set "PIP_CONFIG_FILE=NUL"
 set "PYTHONHOME="
 set "PYTHONPATH="
 echo [1/3] Verifying bundled Python...
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';$expected=((Get-Content -LiteralPath 'tools\windows-runtime.lock' -Encoding ASCII -First 1) -split '\s+')[0];if($expected -notmatch '^[a-f0-9]{64}$' -or (Get-FileHash -LiteralPath $env:ARCHIVE -Algorithm SHA256).Hash -ne $expected){throw 'Python checksum mismatch'}"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';$expected=([IO.File]::ReadAllText('tools\windows-runtime.lock') -split '\s+')[0];$file=[IO.File]::OpenRead($env:ARCHIVE);$sha=[Security.Cryptography.SHA256]::Create();try{$digest=[BitConverter]::ToString($sha.ComputeHash($file)).Replace('-','')}finally{$file.Dispose();$sha.Dispose()};if($expected -notmatch '^[a-f0-9]{64}$' -or $digest -ne $expected){throw 'Python checksum mismatch'}"
 if errorlevel 1 goto failed
 echo [2/3] Extracting private Python...
 "%SystemRoot%\System32\tar.exe" -xzf "%ARCHIVE%" -C "%STAGE%"
@@ -30,7 +30,7 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 "%STAGE%\python\python.exe" -B -I -c "import tkinter,tomlkit,latex2mathml,pypdfium2,pypdf,matplotlib,win32com.client,lxml.etree,pdfminer.high_level; from PIL import Image"
 if errorlevel 1 goto failed
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';$base=(Get-Location).Path;if($env:STAGE -notmatch '^\.folioarc-setup-[0-9]+-[0-9]+-[0-9]+$'){throw 'Invalid staging path'};[IO.Directory]::Move([IO.Path]::Combine($base,$env:STAGE,'python'),[IO.Path]::Combine($base,'runtime'))"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';$base=[IO.Directory]::GetCurrentDirectory();if($env:STAGE -notmatch '^\.folioarc-setup-[0-9]+-[0-9]+-[0-9]+$'){throw 'Invalid staging path'};[IO.Directory]::Move([IO.Path]::Combine($base,$env:STAGE,'python'),[IO.Path]::Combine($base,'runtime'))"
 if errorlevel 1 goto failed
 rmdir "%STAGE%"
 :ready

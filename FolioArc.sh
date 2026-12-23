@@ -11,7 +11,7 @@ offline="$root/offline"
 case "${1:-}" in
     -h|--help)
         printf '%s\n' 'FolioArc.sh [--no-open] [--demo | FILE ...]' \
-          'FolioArc.sh --setup | --status | --stop' \
+          'FolioArc.sh --setup | --connect | --status | --stop' \
           'No arguments: open the desktop chooser or print a local sample URL without a display.'
         exit 0 ;;
 esac

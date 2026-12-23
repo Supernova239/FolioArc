@@ -196,14 +196,22 @@ def handoff(board, page):
             expect(page.locator('#ra-dialog')).to_contain_text('手动复制')
         text = page.locator('#ra-dialog textarea[readonly]').input_value()
         ticket = re.search('[0-9a-f]{48}', text)[0]
-        page.keyboard.press('Escape')
+        assert not call('status', ticket=ticket)['read']
         assert call('read', ticket=ticket)['before'] == ORIGINAL
+        expect(page.locator('#ra-dialog')).to_contain_text('原对话已读取', timeout=8000)
+        page.keyboard.press('Escape')
+        page.get_by_role('button', name='交给原对话', exact=True).click()
+        page.get_by_role('button', name='继续上次交接').click()
+        assert ticket in page.locator('#ra-dialog textarea[readonly]').input_value()
         assert call('comments', ticket=ticket)['comments'] == []
         options = [dict(title='A', after=REVISED, why='Clarify', recommended=True),
                    dict(title='B', after='We examined 3 samples [1].', why='Alternative', recommended=False)]
         args = dict(ticket=ticket, agent='Fixture', options=options)
         assert call('submit', **args)['saved']
         assert call('submit', **args)['duplicate']
+        assert call('status', ticket=ticket)['submitted']
+        expect(page.locator('#ra-dialog')).to_contain_text('本次已提交', timeout=8000)
+        page.get_by_role('button', name='查看候选', exact=True).click()
         assert call('status', ticket=ticket)['count'] == 2
         page.locator('#ra-panel').get_by_role('button', name='选择采纳').first.click()
         dialog = page.locator('#ra-dialog')

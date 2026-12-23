@@ -17,6 +17,9 @@ def open_files(files, auto=True):
 
 def main():
     args=sys.argv[1:]
+    if args==['--connect']:
+        import connect
+        return connect.main()
     if args in (['--status'],['--stop']):
         if not (SPACE/'active').is_file():
             print('尚未打开项目。')

@@ -128,6 +128,66 @@ class TestBoard(unittest.TestCase):
             connect.prepare(n,None,remove=True,home=home)[2]()
             self.assertNotIn(b'bridge.py',dest.read_bytes())
 
+    def test_batch_profiles_and_live_switch(self):
+        home=self.base/'user'
+        pair=['Codex','Antigravity']
+        paths=connect.locations(home)
+        config=paths['Codex'][0]
+        config.parent.mkdir(parents=True)
+        config.write_bytes(b'[mcp_servers.other]\ncommand="keep"\n')
+        agy=paths['Antigravity'][0]
+        self.assertEqual(agy,home/'.gemini/config/mcp_config.json')
+        agy.parent.mkdir(parents=True)
+        agy.write_bytes(b'')
+        note,apply=connect.plan(pair,self.folder,home=home)
+        self.assertIn('Antigravity',note)
+        self.assertEqual(agy.read_bytes(),b'')
+        apply()
+        self.assertIn('command="keep"',config.read_text())
+        before=config.read_bytes()
+        for n in pair:
+            self.assertIn('6',connect.probe(n,home))
+            self.assertIn('folioarc_submit',connect.skills(home)[n].read_text('utf8'))
+        other=self.base/'next'
+        other.mkdir()
+        self.assertEqual(connect.plan(pair,self.folder,home=home)[1](),0)
+        marker=connect.target(config)
+        self.assertEqual(connect.plan(['Codex'],other,home=home)[1](),1)
+        self.assertEqual(config.read_bytes(),before)
+        self.assertEqual(json.loads(marker.read_bytes())['root'],str(other))
+        self.assertEqual(json.loads(connect.target(agy).read_bytes())['root'],str(self.folder))
+        custom=connect.skills(home)['Antigravity']
+        custom.write_bytes(b'custom')
+        with self.assertRaises(ValueError):connect.plan(pair,other,home=home)
+        connect.plan(pair,remove=True,home=home)[1]()
+        self.assertEqual(custom.read_bytes(),b'custom')
+        self.assertIn('command="keep"',config.read_text())
+        self.assertFalse(connect.skills(home)['Codex'].exists())
+
+    def test_batch_rolls_back_without_clobber(self):
+        home=self.base/'user'
+        pair=['Codex','Antigravity']
+        paths=connect.locations(home)
+        codex,agy=[paths[k][0] for k in pair]
+        _,apply=connect.plan(pair,self.folder,home=home)
+        agy.parent.mkdir(parents=True)
+        agy.write_bytes(b'{}')
+        with self.assertRaises(ValueError):apply()
+        self.assertFalse(codex.exists())
+        _,apply=connect.plan(pair,self.folder,home=home)
+        change=connect.change
+        def fail(path,old,new):
+            if path==agy:raise OSError('conflict')
+            change(path,old,new)
+        with patch.object(connect,'change',side_effect=fail):
+            with self.assertRaises(OSError):apply()
+        self.assertFalse(codex.exists())
+        self.assertFalse(connect.skills(home)['Codex'].exists())
+        self.assertEqual(agy.read_bytes(),b'{}')
+        agy.write_bytes(b'{"mcpServers":{"folioarc":{"command":"custom"}}}')
+        with self.assertRaises(ValueError):connect.plan(pair,self.folder,home=home)
+        self.assertFalse(codex.exists())
+
     def test_cancel(self):
         import threading
         flag=platform_io.local_task.stop=threading.Event()
