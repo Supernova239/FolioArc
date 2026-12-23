@@ -358,7 +358,13 @@ async function grantTask(t){
    const {ticket}=await api('/grant',{id:t.id,rev:t.rev,scope:scope.selected()});
    const command='请用 folioarc_read 读取授权码 '+ticket+'，只处理返回的意见，不调用其他工具，不修改文件。请以同一授权码用 folioarc_submit 提交两份候选，留给作者采纳。';
    const text=field('交接指令',0);text.readOnly=true;text.value=command;a.replaceChildren(small('粘贴至已连接 FolioArc 的原对话。'),text);
-   await copy(command)
+   try{await navigator.clipboard.writeText(command);tip('已复制')}
+   catch{
+     if(dialog.open&&text.isConnected){
+       a.prepend(small('浏览器未能自动复制，请手动复制下方交接指令。'));
+       text.focus();text.select()
+     }
+   }
  },'solid'));
 }
 async function copyTask(t){

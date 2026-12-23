@@ -10,6 +10,7 @@ NAMES={'codex':'Codex','agy':'Antigravity','claude':'Claude Code','cursor':'Curs
 def names(k):
     keys={'cursor':('cursor-agent','agent','cursor-agent-cli'),'gemini':('gemini','gemini-cli','gemini-cli-core')}.get(k,(k,))
     if os.name=='nt':return [name+'.exe' for name in keys]+(['gemini.js'] if k=='gemini' else ['index.js'] if k=='cursor' else ['cli.js'] if k=='claude' else [])
+    if k=='codex':return ['codex','codex.js']
     return list(keys)+(['gemini.js','index.js'] if k=='gemini' else ['cli.js'] if k=='claude' else [])
 
 AGLIST=TOOLS/'agy-models.json'
@@ -76,6 +77,10 @@ def inspect_exe(k,p):
     if not local_file(p) or not p.is_file() or p.name.lower() not in names(k):raise ValueError('请核对命令行入口')
     if os.name!='nt' or p.suffix=='.js':
         if p.suffix=='.js':
+            if k=='codex' and os.name!='nt':
+                if p.parts[-4:]!=('@openai','codex','bin','codex.js') or not os.access(p,os.X_OK):
+                    raise ValueError('请核对 Codex 命令行入口及执行权限')
+                return p,stamp(p.stat())
             if not (k=='gemini' and 'gemini-cli' in p.parts or k=='claude' and 'claude-code' in p.parts or k=='cursor' and (p.parent/'cursor-agent.ps1').is_file() and (p.parent/'node.exe').is_file()): raise ValueError('请选择官方命令行入口')
         elif not os.access(p,os.X_OK): raise ValueError('程序不可执行')
         return p,stamp(p.stat())

@@ -180,9 +180,16 @@ def handoff(board, page):
         assert call('cancel', ticket=cancelled)['cancelled']
         call('read', ticket=cancelled, reject=True)
         page.goto(url)
+        if LINUX:
+            # Headless browsers may have no clipboard permission.
+            page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
         page.locator('[data-drawer-tab=ai]').click()
         page.get_by_role('button', name='交给原对话', exact=True).click()
-        page.get_by_role('button', name='确认并复制交接指令').click()
+        with page.expect_response('**/api/ai/grant') as grant:
+            page.get_by_role('button', name='确认并复制交接指令').click()
+        assert grant.value.ok, grant.value.status
+        if LINUX:
+            expect(page.locator('#ra-dialog')).to_contain_text('手动复制')
         text = page.locator('#ra-dialog textarea[readonly]').input_value()
         ticket = re.search('[0-9a-f]{48}', text)[0]
         page.keyboard.press('Escape')
@@ -214,6 +221,52 @@ def handoff(board, page):
         page.locator('[data-history-action=undo]:visible').first.click()
         eventually(lambda: file.read_bytes() == ORIGINAL.encode())
         print('PASS stdio MCP, scoped handoff, author approval, undo/redo, restart')
+
+
+def parallel_clients(board, page):
+    """Exercise actual child processes with synthetic, credential-free responses."""
+    root = board.folder / 'cli-test'
+    root.mkdir()
+    draft = root / 'file.md'
+    original = (ORIGINAL + '\n\nunselected marker').encode()
+    draft.write_bytes(original)
+    signals = board.folder / 'release'
+    bin_dir = board.folder / 'cli tools'
+    bin_dir.mkdir()
+    fixture = Path(__file__).with_name('linux_client_fixture.py').read_bytes()
+    for dest in (bin_dir / 'agy', bin_dir / '@openai/codex/bin/codex.js'):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(fixture)
+        dest.chmod(0o700)
+    (bin_dir / 'codex').symlink_to('@openai/codex/bin/codex.js')
+    board.env.update(PATH=str(bin_dir) + os.pathsep + board.env['PATH'], FOLIOARC_TEST_RELEASE=str(signals))
+    board.start(draft)
+    found = board.post('detect-clients')
+    choices = {}
+    for name in ('codex', 'agy'):
+        target = (bin_dir / name).resolve()
+        choices[name] = next(opt['ticket'] for opt in found[name]['options'] if Path(opt['path']) == target)
+    board.post('set-clients', choices=choices)
+    board.post('refresh')
+    row = board.request()
+    profiles = [dict(provider='Codex', model='default', effort='default'),
+                dict(provider='Antigravity', model='example', effort='low')]
+    board.post('generate', id=row['id'], rev=row['rev'], profiles=profiles, stream=True)
+    url = board.url + 'api/ai/'
+    try:
+        def both_partial():
+            values = read_json(url + 'partial?id=' + row['id'])
+            return set(values.values()) == {'We examined', 'We assessed'}
+        eventually(both_partial)
+        assert draft.read_bytes() == original
+    finally:
+        signals.touch()
+    task = url + '?id=' + row['id']
+    eventually(lambda: not read_json(task)['job'])
+    saved = read_json(task)
+    assert len(saved['options']) == 4, [run['status'] for run in saved['runs']]
+    assert draft.read_bytes() == original
+    print('PASS two concurrent CLI fixtures, streamed text, four candidates, unchanged source')
 
 
 def documents(board, page):
@@ -274,7 +327,7 @@ if __name__ == '__main__':
         try:
             print('Browser', browser.version, flush=True)
             failures = []
-            for test in (sample, handoff, documents):
+            for test in (sample, handoff, documents) + ((parallel_clients,) if LINUX else ()):
                 print('Running', test.__name__, flush=True)
                 try:
                     with session(browser) as (board, page):
